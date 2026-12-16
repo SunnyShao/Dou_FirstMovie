@@ -4,6 +4,11 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="一个用于《查无此户》短剧的桌面引擎原型。画面是一台 2009 年风格的电脑，OO 聊天窗口和网窗缴费页面在 1080×1920 的竖屏里自动播放开场两分半：偷菜、钥匙、七块钱水费、查无此户、楼道照片。带时间轴拖动和播放暂停，用来检验字体、窗口比例与阅读节奏。同题材的规则怪谈短剧、中文桌面电影、OO 聊天叙事。">
 <style>
+@font-face{font-family:"FM Song";src:url("fonts/NotoSerifSC.ttf") format("truetype");font-weight:200 900;font-display:block}
+@font-face{font-family:"FM Hei";src:url("fonts/NotoSansSC.ttf") format("truetype");font-weight:100 900;font-display:block}
+/* 成片只用开源可商用字体（SIL OFL）：思源宋体代替系统宋体，思源黑体代替系统黑体与雅黑 */
+#screen{--song:"FM Song","Noto Serif SC",serif;--hei:"FM Hei","Noto Sans SC",sans-serif;--ui:"FM Hei","Noto Sans SC",sans-serif}
+
 :root{
   --bg:#0b0c0f;
   --panel:#14161b;
@@ -46,7 +51,7 @@ body{
   transform-origin:top left;
   overflow:hidden;
   background:#1b4664;
-  font-family:"SimSun","宋体","Songti SC","Noto Serif CJK SC",serif;
+  font-family:var(--song);
   color:#000;
   user-select:none;
   -webkit-font-smoothing:antialiased;
@@ -87,7 +92,7 @@ body{
   filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
 .ico svg{width:56px;height:52px;display:block}
 /* 系统图标名走英文——Beta 版只有英文版，这一层是"这台机器不是中文系统"的唯一证据 */
-.ico span{font:18px/1.2 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#f0f6fc;
+.ico span{font:18px/1.2 var(--ui);color:#f0f6fc;
   text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.55);
   white-space:nowrap;letter-spacing:.01em}
 
@@ -96,13 +101,13 @@ body{
   background:linear-gradient(180deg,rgba(246,250,255,.98),rgba(228,238,250,.98));
   border-radius:8px 8px 3px 3px;overflow:hidden;
   box-shadow:0 14px 32px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.40),0 0 0 2px rgba(0,0,0,.26);
-  font:19px/1.3 "SimSun","宋体",serif;color:#1d3550}
+  font:19px/1.3 var(--song);color:#1d3550}
 #xunlei .xh{height:40px;display:flex;align-items:center;padding:0 12px;
   background:
     linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.28) 45%,rgba(208,228,248,.30) 46%,rgba(190,214,238,.44) 100%),
     linear-gradient(180deg,rgba(140,180,220,.34),rgba(100,145,192,.42));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35);
-  color:#1a1a1a;font:19px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;
+  color:#1a1a1a;font:19px/1 var(--ui);
   letter-spacing:.01em;text-shadow:0 0 6px rgba(255,255,255,.9)}
 #xunlei .xb{padding:9px 12px 12px}
 #xunlei .fname{font-size:18px;color:#243b57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -132,7 +137,7 @@ body{
 .win:not(.act) .tb{background:
     linear-gradient(180deg,rgba(247,250,254,.58),rgba(228,234,242,.46)),
     linear-gradient(180deg,rgba(146,158,174,.28),rgba(120,132,150,.34))}
-.tb .tt{flex:1;min-width:0;font:25px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;
+.tb .tt{flex:1;min-width:0;font:25px/1.35 var(--ui);
   font-weight:400;color:#1a1a1a;
   text-shadow:0 0 7px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.75);
   letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -157,48 +162,55 @@ body{
   box-shadow:inset 0 0 0 1px rgba(122,22,12,.9)}
 .ctl i.x:hover::after,.ctl i.x:hover::before{background:#fff;opacity:1}
 
-/* ---------- OO ---------- */
-#qq{left:28px;top:230px;width:1024px;height:1520px}
-.qtools{flex:0 0 52px;display:flex;align-items:center;gap:18px;padding:0 20px;
-  background:linear-gradient(180deg,#f7fafd,#e6eef7);border-bottom:1px solid #b9c8da;
-  font:20px/1 "SimSun","宋体",serif;color:#2b4a6b}
-.qtools b{font-family:"SimHei","黑体",sans-serif;font-size:22px;letter-spacing:.02em;font-weight:400}
+/* ---------- OO（按 2009 年即时通讯聊天窗的版式：无气泡、无行内头像、全部左对齐） ----------
+   对方昵称行蓝色、自己绿色，正文黑色宋体缩进一格；头像只在窗口顶部出现一次；
+   "对方正在输入…" 写在顶部签名的位置，不在消息区里 */
+#qq{left:28px;top:200px;width:1024px;height:1560px}
+.qhead{flex:0 0 108px;display:flex;align-items:center;gap:16px;padding:0 20px;
+  background:linear-gradient(180deg,#f4f9fe 0%,#e3eef9 100%);border-bottom:1px solid #b5c9de}
+.qav{width:76px;height:76px;flex:0 0 76px;border-radius:4px;display:flex;align-items:center;justify-content:center;
+  color:#fff;font:700 40px/1 var(--hei);box-shadow:0 0 0 1px #8ea6bf,0 0 0 3px #fff,0 0 0 4px #c3d3e3}
+.qwho{min-width:0;flex:1}
+.qn{font:700 28px/1.2 var(--hei);color:#13283d;white-space:nowrap}
+.qn .qst{font:400 19px/1 var(--song);color:#4b8a3b;margin-left:10px}
+.qsig{margin-top:8px;font:20px/1.2 var(--song);color:#6f8297;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qsig.typing{color:#2e6db0}
+.qfun{flex:0 0 46px;display:flex;align-items:center;gap:6px;padding:0 14px;
+  background:linear-gradient(180deg,#eef5fc,#e2ecf6);border-bottom:1px solid #c3d3e3}
+.qfun i{width:40px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.qfun svg{width:26px;height:24px}
+.qfun .sep{width:1px;height:24px;background:#b8c9da;margin:0 6px}
+.qbody{flex:1;min-height:0;overflow:hidden;background:#fff;
+  padding:18px 22px 14px;display:flex;flex-direction:column;justify-content:flex-end;
+  border-bottom:1px solid #c3d3e3}
+#qmsgs,#wmsgs{display:flex;flex-direction:column;gap:14px}
+.m .meta{font:21px/1.3 var(--song);white-space:nowrap}
+.m.them .meta{color:#1f4fbf}
+.m.me .meta{color:#1e7b2e}
+.m .meta .ts{margin-left:14px}
+.m .txt{margin:4px 0 0 22px;font:31px/1.48 var(--song);color:#000;word-break:break-word}
+.fcard{display:inline-flex;gap:14px;align-items:center;background:#f7fafd;border:1px solid #b9c8da;
+  padding:10px 18px 10px 12px}
+.fcard svg{width:40px;height:46px;flex:0 0 40px}
+.fcard .fn{font:25px/1.3 var(--song);color:#000}
+.fcard .fs{font:19px/1.6 var(--song);color:#6f8297}
+.lnk{color:#1400c8;text-decoration:underline;cursor:default}
+.qtools{flex:0 0 46px;display:flex;align-items:center;gap:20px;padding:0 18px;
+  background:linear-gradient(180deg,#f7fafd,#e6eef7);border-bottom:1px solid #c3d3e3;
+  font:20px/1 var(--song);color:#2b4a6b}
+.qtools b{font-family:var(--hei);font-size:22px;font-weight:400}
 .qtools .sp{flex:1}
 .qtools span{white-space:nowrap}
-#qbody{flex:1;min-height:0;overflow:hidden;background:#f4f8fc;
-  background-image:radial-gradient(80% 60% at 50% 0%,#ffffff,#eef4fa 70%,#e7eff7 100%);
-  padding:22px 22px 10px;display:flex;flex-direction:column;justify-content:flex-end}
-#qmsgs{display:flex;flex-direction:column;gap:20px}
-.m{display:flex;gap:16px;align-items:flex-start}
-.m.r{flex-direction:row-reverse}
-.av{width:58px;height:58px;flex:0 0 58px;border-radius:5px;overflow:hidden;
-  box-shadow:0 0 0 1px #b9c8da;background:#dce8f4}
-.m .b{max-width:820px;min-width:0}
-.m.r .b{text-align:right}
-.meta{font:20px/1.2 "SimSun","宋体",serif;margin-bottom:5px;white-space:nowrap}
-.nick{color:#1c5fa8}
-.ts{color:#9aa8b8;margin-left:10px;font-size:18px}
-.txt{font:31px/1.5 "SimSun","宋体",serif;color:#12212f;word-break:break-word}
-.m.r .nick{color:#1c5fa8}
-
-.fcard{display:inline-flex;gap:14px;align-items:center;background:#fff;border:1px solid #b9c8da;
-  border-radius:4px;padding:12px 18px 12px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.fcard svg{width:44px;height:50px;flex:0 0 44px}
-.fcard .fn{font:26px/1.3 "SimSun","宋体",serif;color:#12212f}
-.fcard .fs{font:19px/1.5 "SimSun","宋体",serif;color:#7c8fa3}
-#qtype{height:34px;display:flex;align-items:center;justify-content:flex-end;
-  font:20px/1 "SimSun","宋体",serif;color:#8ba0b5;padding:0 8px}
-#qtype .dots::after{content:"";animation:d 1.2s steps(4,end) infinite}
-@keyframes d{0%{content:""}25%{content:"·"}50%{content:"··"}75%{content:"···"}100%{content:"···"}}
-#qin{flex:0 0 172px;display:flex;flex-direction:column;gap:10px;padding:12px 20px 16px;
-  background:linear-gradient(180deg,#e8eff7,#dfe8f2);border-top:1px solid #b9c8da}
-#qin .bx{flex:1;background:#fff;border:2px solid #a8b9cc;border-radius:4px;
-  box-shadow:inset 1px 1px 2px rgba(0,0,0,.13);padding:10px 12px;
-  font:29px/1.4 "SimSun","宋体",serif;color:#12212f;white-space:pre-wrap;overflow:hidden}
-#qin .row{display:flex;justify-content:flex-end;gap:10px;align-items:center}
-#qin .row em{font:18px/1 "SimSun","宋体",serif;color:#7c8fa3;font-style:normal;margin-right:auto}
-#qin button{font:22px/1 "SimSun","宋体",serif;padding:9px 26px;color:#1c3a58;
-  background:linear-gradient(180deg,#ffffff,#dfe7f1);border:1px solid #8fa6bd;border-radius:3px}
+#qin{flex:0 0 150px;display:flex;background:#fff;padding:12px 16px}
+#qin .bx{flex:1;font:30px/1.4 var(--song);color:#000;white-space:pre-wrap;overflow:hidden}
+#qin .bx .caret{display:inline-block;width:2px;height:30px;background:#000;vertical-align:-4px;margin-left:1px}
+.qbtns{flex:0 0 64px;display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:linear-gradient(180deg,#e9f1f9,#dce7f2);border-top:1px solid #c3d3e3}
+.qbtns .hist{font:19px/1 var(--song);color:#2b4a6b;margin-right:auto}
+.qbtns button{font:21px/1 var(--song);padding:10px 22px;color:#13283d;
+  background:linear-gradient(180deg,#ffffff,#dfe8f2);border:1px solid #8fa6bd;border-radius:3px}
+.qbtns button.send{padding-right:12px}
+.qbtns button.send em{font-style:normal;border-left:1px solid #a9bccd;margin-left:14px;padding-left:9px;font-size:15px;color:#41505f}
 
 /* ---------- 网窗（Win7 自带浏览器那一款：标签页 + 命令栏 + 地址栏 + 搜索框） ---------- */
 #ie{left:16px;top:120px;width:1048px;height:1664px}
@@ -208,27 +220,27 @@ body{
 .tab{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;
   border-radius:6px 6px 0 0;border:1px solid #9db2c7;border-bottom:none;
   background:linear-gradient(180deg,#ffffff,#f0f6fb);
-  font:19px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#18222e;
+  font:19px/1 var(--ui);color:#18222e;
   max-width:560px;white-space:nowrap;overflow:hidden}
 .tab:not(.on){height:34px;background:linear-gradient(180deg,#dae5f1,#c4d4e5);
   color:#3f4e5d;border-color:#a9bccd}
 .tab svg{width:18px;height:18px;flex:0 0 18px}
 .tab i{font-style:normal;font-size:17px;opacity:.55;margin-left:6px}
 .tabnew{width:34px;height:34px;flex:0 0 34px;border-radius:4px;display:flex;
-  align-items:center;justify-content:center;font:20px/1 "Segoe UI",sans-serif;
+  align-items:center;justify-content:center;font:20px/1 var(--ui);
   color:#41505f;opacity:.6}
 .cmds{margin-left:auto;display:flex;align-items:center;gap:20px;padding-bottom:10px;
-  font:16px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#2f3d4c}
+  font:16px/1 var(--ui);color:#2f3d4c}
 .ietool{flex:0 0 64px;display:flex;align-items:center;gap:8px;padding:0 12px;
   background:linear-gradient(180deg,#f8fbfe,#e1ebf5);border-bottom:1px solid #a9bccd}
 .ietool .btn{display:flex;align-items:center;gap:6px;height:46px;padding:0 9px;border-radius:3px;
-  font:16px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#31404f;opacity:.5}
+  font:16px/1 var(--ui);color:#31404f;opacity:.5}
 .ietool .btn.on{opacity:1}
 .ietool .btn svg{width:22px;height:20px}
 .ietool .addr{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 .ietool .addr .box{flex:1;min-width:0;height:44px;background:#fff;border:1px solid #7f9db9;
   display:flex;align-items:center;padding:0 8px;gap:8px;
-  font:20px/1 "SimSun","宋体",serif;color:#1a1a1a;
+  font:20px/1 var(--song);color:#1a1a1a;
   overflow:hidden;white-space:nowrap}
 .ietool .addr .box svg{width:22px;height:22px;flex:0 0 22px}
 .ietool .addr .box #url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -238,40 +250,40 @@ body{
 .search{display:flex;align-items:center;gap:0;flex:0 0 auto}
 .search .sbox{width:260px;height:44px;background:#fff;border:1px solid #7f9db9;border-right:none;
   display:flex;align-items:center;padding:0 10px;
-  font:18px/1 "SimSun","宋体",serif;color:#8a97a4}
+  font:18px/1 var(--song);color:#8a97a4}
 .search .sbtn{height:46px;padding:0 16px;display:flex;align-items:center;
   background:linear-gradient(180deg,#fdfefe,#e3ecf6);border:1px solid #7f9db9;
-  font:17px/1 "Microsoft YaHei","微软雅黑",sans-serif;color:#22303e}
+  font:17px/1 var(--ui);color:#22303e}
 .iebody{flex:1;min-height:0;overflow:auto;background:#fff}
 .iebody::-webkit-scrollbar{width:0}
 #iestatbar{flex:0 0 40px;display:flex;align-items:center;gap:0;padding:0 16px;
   background:linear-gradient(180deg,#eef4fa,#e0e9f3);border-top:1px solid #a9bccd;
-  font:17px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#41505f}
+  font:17px/1 var(--ui);color:#41505f}
 #iestat{white-space:nowrap;overflow:hidden}
 #iestatbar .zs{margin-left:auto;display:flex;align-items:center;gap:7px;padding-right:16px;
   border-right:1px solid #b9c8d6}
 #iestatbar .zm{padding-left:16px;opacity:.85}
 
 /* ---------- IE 页面 ---------- */
-#iepage{font:24px/1.7 "SimSun","宋体",serif;color:#000;padding-bottom:60px}
+#iepage{font:24px/1.7 var(--song);color:#000;padding-bottom:60px}
 #iepage a{color:#0000cc;text-decoration:underline}
 .lnk{color:#1400c8;text-decoration:underline;cursor:default}
 .banner{background:linear-gradient(180deg,#2f5f96,#1d3f6b);color:#fff;padding:26px 34px 22px}
-.banner h1{font:34px/1.25 "SimHei","黑体",sans-serif;margin:0;letter-spacing:.04em;font-weight:400}
+.banner h1{font:34px/1.25 var(--hei);margin:0;letter-spacing:.04em;font-weight:400}
 .banner p{margin:10px 0 0;font-size:19px;color:#c9dbf0;letter-spacing:.06em}
 .ticker{background:#f4f0d8;border-bottom:1px solid #d9d2ad;padding:9px 34px;
   font-size:19px;color:#6a5a18}
 .wrap{padding:30px 34px}
 .hr{height:1px;background:#cfcfcf;margin:22px 0}
 .formline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:25px}
-.formline select,.formline input{font:24px/1 "SimSun","宋体",serif;padding:7px 10px;
+.formline select,.formline input{font:24px/1 var(--song);padding:7px 10px;
   border:1px solid #7f9db9;background:#fff}
 .formline input{width:190px}
-.gobtn{font:24px/1 "SimSun","宋体",serif;padding:8px 30px;
+.gobtn{font:24px/1 var(--song);padding:8px 30px;
   background:linear-gradient(180deg,#fdfdfd,#dcdcdc);border:1px solid #7f9db9;border-radius:3px;color:#111}
 .gobtn:active{background:linear-gradient(180deg,#dcdcdc,#f0f0f0)}
 .result{margin-top:26px;border:1px solid #cccccc;background:#ffffe8;padding:26px 28px}
-.result .big{font:30px/1.4 "SimHei","黑体",sans-serif;letter-spacing:.06em}
+.result .big{font:30px/1.4 var(--hei);letter-spacing:.06em}
 .red{color:#b30000}
 table{border-collapse:collapse;width:100%;margin-top:20px;font-size:23px}
 #screen table{color:#000}
@@ -290,27 +302,27 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------- 图片查看器 ---------- */
 #viewer{left:60px;top:330px;width:960px;height:1180px;background:#1a1a1a}
-#viewer .tb{background:linear-gradient(180deg,#2a8ef0,#0d54cd);flex:0 0 56px}
+#viewer .tb{flex:0 0 56px}
 #viewer .body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
   background:#111;padding:18px;overflow:hidden}
 #photo{width:100%;height:100%;position:relative;overflow:hidden;opacity:0;transition:none}
-#photo svg{width:100%;height:100%;display:block}
+#photo img{width:100%;height:100%;object-fit:contain;display:block}
 #viewer .foot{flex:0 0 54px;
   background:linear-gradient(180deg,#f7fafd,#e2ebf5);border-top:1px solid #a9bccd;
   display:flex;align-items:center;gap:12px;padding:0 16px}
-#viewer .foot button{font:19px/1 "Microsoft YaHei","微软雅黑",sans-serif;padding:7px 16px;color:#1f2a36;
+#viewer .foot button{font:19px/1 var(--ui);padding:7px 16px;color:#1f2a36;
   background:linear-gradient(180deg,#fdfefe,#e6eef7);border:1px solid #93a9bf;border-radius:3px}
-#viewer .foot span{font:17px/1 "Microsoft YaHei","微软雅黑",sans-serif;color:#41505f;margin-left:auto}
+#viewer .foot span{font:17px/1 var(--ui);color:#41505f;margin-left:auto}
 
 /* ---------- 输入法候选 ---------- */
 #ime{position:absolute;display:none;
   background:linear-gradient(180deg,rgba(250,253,255,.99),rgba(232,241,250,.99));
   border:1px solid #8fa6bb;border-radius:4px;
   box-shadow:0 6px 16px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.55);
-  padding:6px 0;font:22px/1.5 "SimSun","宋体",serif;color:#111;z-index:70}
+  padding:6px 0;font:22px/1.5 var(--song);color:#111;z-index:70}
 #ime.on{display:block}
 #ime .pin{padding:2px 14px 6px;color:#33507a;border-bottom:1px solid #c3d2e0;letter-spacing:.06em;
-  font:16px/1.4 "Microsoft YaHei","微软雅黑",sans-serif}
+  font:16px/1.4 var(--ui)}
 #ime .cands{display:flex;padding:6px 8px 0}
 #ime .cands b{display:inline-block;width:52px;text-align:center;font-weight:400}
 #ime .cands b.sel{background:#2f6fa8;color:#fff;border-radius:2px}
@@ -340,7 +352,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   border-radius:4px;
   background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);
-  font:19px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#e9f2fc;
+  font:19px/1 var(--ui);color:#e9f2fc;
   text-shadow:0 1px 2px rgba(0,0,0,.75);
   white-space:nowrap;overflow:hidden}
 .tbtn.act{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(140,190,240,.16));
@@ -350,7 +362,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .tbtn svg{width:26px;height:26px;flex:0 0 26px}
 .tray{margin-left:auto;display:flex;align-items:center;gap:14px;padding-right:16px}
 .tray .ic{width:26px;height:26px;opacity:.95}
-#clock{font:20px/1 "Segoe UI","Microsoft YaHei","微软雅黑",sans-serif;color:#eef6ff;
+#clock{font:20px/1 var(--ui);color:#eef6ff;
   font-variant-numeric:tabular-nums;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.65)}
 
 /* ---------- 光标与成像 ---------- */
@@ -367,8 +379,11 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   background:radial-gradient(120% 100% at 50% 42%,transparent 46%,rgba(6,10,16,.42) 100%)}
 #edge{position:absolute;inset:0;pointer-events:none;z-index:96;
   box-shadow:inset 0 0 110px 26px rgba(0,0,0,.55)}
+#flick{position:absolute;inset:0;pointer-events:none;z-index:92;background:#000;opacity:0}
 #dim{position:absolute;inset:0;pointer-events:none;z-index:93;background:#000;opacity:0}
 #black{position:absolute;inset:0;z-index:99;background:#000;pointer-events:none}
+#credits{position:absolute;left:0;right:0;top:760px;z-index:100;text-align:center;opacity:0;pointer-events:none;color:#9aa3ad;font:28px/1.6 var(--hei)}
+#credits p{margin:0 0 6px}#credits p.s{font-size:20px;color:#6b737c;margin-bottom:28px}
 </style>
 
 <div id="device"><div id="screen">
@@ -384,7 +399,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   <div id="xunlei">
     <div class="xh">迅点</div>
     <div class="xb">
-      <div class="fname">[电影].DVDRip.rmvb</div>
+      <div class="fname">毕业晚会录像.rmvb</div>
       <div class="track"><div class="fill" id="xlfill"></div></div>
       <div class="meta"><span id="xlpct">91.2%</span><span id="xlspeed">· 210 KB/s</span></div>
     </div>
@@ -392,31 +407,26 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- OO -->
   <div class="win act on" id="qq">
-    <div class="tb"><div class="tbic"></div><div class="tt">小满</div>
+    <div class="tb"><div class="tbic"></div><div class="tt">与 小满 交谈中</div>
       <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
-    <div class="qtools">
-      <b>A</b><span>字体</span><span>表情</span><span>图片</span><span>截图</span>
-      <span class="sp"></span><span>窗口抖动</span>
-    </div>
-    <div id="qbody"><div id="qmsgs"></div><div id="qtype"><span></span></div></div>
-    <div id="qin">
-      <div class="bx" id="qinput"></div>
-      <div class="row"><em>Enter 发送</em><button>发送(S)</button></div>
-    </div>
+    <div class="qhead"><div class="qav" style="background:#b5473a">满</div><div class="qwho"><div class="qn">小满<span class="qst">在线</span></div><div class="qsig" id="qqsig">菜熟了记得收，别让我偷光</div></div></div>
+    <div class="qfun"><i><svg viewBox="0 0 26 24"><rect x="2" y="6" width="15" height="12" rx="2" fill="#4d8fd0"/><path d="M17 10l7-4v12l-7-4z" fill="#2f6fa8"/></svg></i><i><svg viewBox="0 0 26 24"><rect x="9" y="2" width="8" height="13" rx="4" fill="#4d8fd0"/><path d="M5 11a8 8 0 0 0 16 0M13 19v3M9 22h8" stroke="#2f6fa8" stroke-width="2" fill="none"/></svg></i><i><svg viewBox="0 0 26 24"><path d="M2 6h8l2 3h12v12H2z" fill="#e9b949"/><path d="M2 10h22v11H2z" fill="#f4d27a"/></svg></i><span class="sep"></span><i><svg viewBox="0 0 26 24"><rect x="7" y="2" width="12" height="20" rx="2" fill="#5d7590"/><rect x="9" y="5" width="8" height="11" fill="#cfe2f6"/></svg></i><i><svg viewBox="0 0 26 24"><circle cx="9" cy="8" r="4" fill="#4d8fd0"/><circle cx="18" cy="9" r="3.4" fill="#7fb0de"/><path d="M2 21a7 7 0 0 1 14 0zM13 21a6 6 0 0 1 11 0z" fill="#4d8fd0"/></svg></i></div>
+    <div class="qbody"><div id="qmsgs"></div></div>
+    <div class="qtools"><b>A</b><span>表情</span><span>图片</span><span>截图</span><span>窗口抖动</span><span class="sp"></span></div>
+    <div id="qin" ><div class="bx" id="qinput"></div></div>
+    <div class="qbtns"><span class="hist">消息记录</span><button>关闭(C)</button><button class="send">发送(S)<em>▼</em></button></div>
   </div>
 
   <!-- 王姐 -->
-  <div class="win" id="wang" style="left:300px;top:520px;width:860px;height:560px">
-    <div class="tb"><div class="tbic"></div><div class="tt" id="wangtt">王姐（对门）</div>
+  <div class="win" id="wang" style="left:150px;top:470px;width:900px;height:760px">
+    <div class="tb"><div class="tbic"></div><div class="tt">与 王姐（对门） 交谈中</div>
       <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
-    <div class="qtools"><b>A</b><span>字体</span><span>表情</span><span>图片</span><span>截图</span><span class="sp"></span></div>
-    <div id="wbody" style="flex:1;min-height:0;overflow:hidden;background:#f4f8fc;padding:22px">
-      <div id="wmsgs" style="display:flex;flex-direction:column;gap:20px"></div>
-    </div>
-    <div style="flex:0 0 150px;background:linear-gradient(180deg,#e8eff7,#dfe8f2);border-top:1px solid #b9c8da;display:flex;flex-direction:column;gap:10px;padding:12px 20px 16px">
-      <div style="flex:1;background:#fff;border:2px solid #a8b9cc;border-radius:4px"></div>
-      <div style="display:flex;justify-content:flex-end"><button style="font:22px/1 'SimSun',serif;padding:9px 26px;color:#1c3a58;background:linear-gradient(180deg,#fff,#dfe7f1);border:1px solid #8fa6bd;border-radius:3px">发送(S)</button></div>
-    </div>
+    <div class="qhead"><div class="qav" style="background:#7a6a3a">王</div><div class="qwho"><div class="qn">王姐（对门）<span class="qst">在线</span></div><div class="qsig" id="wangsig">卖保险 有事留言</div></div></div>
+    <div class="qfun"><i><svg viewBox="0 0 26 24"><rect x="2" y="6" width="15" height="12" rx="2" fill="#4d8fd0"/><path d="M17 10l7-4v12l-7-4z" fill="#2f6fa8"/></svg></i><i><svg viewBox="0 0 26 24"><rect x="9" y="2" width="8" height="13" rx="4" fill="#4d8fd0"/><path d="M5 11a8 8 0 0 0 16 0M13 19v3M9 22h8" stroke="#2f6fa8" stroke-width="2" fill="none"/></svg></i><i><svg viewBox="0 0 26 24"><path d="M2 6h8l2 3h12v12H2z" fill="#e9b949"/><path d="M2 10h22v11H2z" fill="#f4d27a"/></svg></i><span class="sep"></span><i><svg viewBox="0 0 26 24"><rect x="7" y="2" width="12" height="20" rx="2" fill="#5d7590"/><rect x="9" y="5" width="8" height="11" fill="#cfe2f6"/></svg></i><i><svg viewBox="0 0 26 24"><circle cx="9" cy="8" r="4" fill="#4d8fd0"/><circle cx="18" cy="9" r="3.4" fill="#7fb0de"/><path d="M2 21a7 7 0 0 1 14 0zM13 21a6 6 0 0 1 11 0z" fill="#4d8fd0"/></svg></i></div>
+    <div class="qbody"><div id="wmsgs"></div></div>
+    <div class="qtools"><b>A</b><span>表情</span><span>图片</span><span>截图</span><span>窗口抖动</span><span class="sp"></span></div>
+    <div id="win_wang" style="flex:0 0 96px;background:#fff"><div class="bx" ></div></div>
+    <div class="qbtns"><span class="hist">消息记录</span><button>关闭(C)</button><button class="send">发送(S)<em>▼</em></button></div>
   </div>
 
   <!-- IE -->
@@ -451,14 +461,14 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     <div class="tb"><div class="tbic"></div><div class="tt">IMG_0417.JPG - 图像查看器</div>
       <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
     <div class="body"><div id="photo"></div></div>
-    <div class="foot"><button>◀</button><button>▶</button><button>+</button><button>−</button><button>实际大小</button><span>IMG_0417.JPG　1600×1200　1.2 MB</span></div>
+    <div class="foot"><button>◀</button><button>▶</button><button id="vw-plus">+</button><button>−</button><button>实际大小</button><span>IMG_0417.JPG　1600×1200　612 KB</span></div>
   </div>
 
   <div id="ime"><div class="pin" id="imepin">qiao</div><div class="cands" id="imec"></div></div>
 
   <div id="taskbar">
-    <div id="start"><svg viewBox="0 0 34 34"><rect x="2" y="2" width="14" height="14" rx="2" fill="#f2fbff"/><rect x="18" y="2" width="14" height="14" rx="2" fill="#d3e9f6"/><rect x="2" y="18" width="14" height="14" rx="2" fill="#d3e9f6"/><rect x="18" y="18" width="14" height="14" rx="2" fill="#a6cfdd"/></svg></div>
-    <div class="tbtn" id="tq"><span style="width:26px;height:26px;flex:0 0 26px;border-radius:4px;background:#b5473a;color:#fff;font:700 17px/26px SimHei,sans-serif;text-align:center">满</span>小满</div>
+    <div id="start"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="10.5" fill="none" stroke="#f2fbff" stroke-width="3.2"/><circle cx="17" cy="17" r="4" fill="#d3e9f6"/></svg></div>
+    <div class="tbtn" id="tq"><span style="width:26px;height:26px;flex:0 0 26px;border-radius:4px;background:#b5473a;color:#fff;font:700 17px/26px var(--hei);text-align:center">满</span>小满</div>
     <div class="tbtn act" id="ti"><svg viewBox="0 0 26 26"><rect x="2" y="3" width="22" height="20" rx="2" fill="#2f6fa8"/><path d="M5 8h16M5 12h16M5 16h10" stroke="#cfe2ff" stroke-width="1.6"/></svg>生活缴费</div>
     <div class="tray">
       <svg class="ic" viewBox="0 0 26 26"><path d="M3 22 12 6l4 7 3-5 6 14z" fill="#8fdcff" opacity=".85"/></svg>
@@ -474,6 +484,8 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   <div id="grain"></div>
   <div id="edge"></div>
   <div id="black" style="opacity:1"></div>
+  <div id="credits"><p>楼道照片　Artem Svetlov</p><p class="s">“Moscow Sudakova Street 30 2013-02 301”　CC BY 4.0　经 Wikimedia Commons　本片已修改</p><p>字体　思源宋体　思源黑体</p><p class="s">SIL Open Font License 1.1</p><p class="s">剧中软件、网站、品牌均为虚构</p></div>
+  <div id="flick"></div>
 </div></div>
 
 <div id="bar">
@@ -491,7 +503,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
    确定性时间轴：renderAt(t) 是 t 的纯函数，任何一帧可重放。
    ========================================================== */
 
-var W=1080,H=1920,END=352;
+var W=1080,H=1920,END=352, TYPE_LEAD=1.6, ENDTYPE=341.4;
 
 /* ---------- 聊天数据 ---------- */
 var T0=16*3600+41*60; /* 16:41 起 */
@@ -530,6 +542,7 @@ var MAN=[
  [82.4,'m','往里推一下 再拧锁'],
  [84.2,'t','试过了'],
  [85.8,'m','别动 我出去看'],
+ [88.4,'t','楼道灯坏了 你踩空过一回'],
  [92.2,'m','门在啊'],
  [93.6,'m','我刚在楼道里转了一圈 好好的'],
  [105.8,'m','小满'],
@@ -549,14 +562,20 @@ var MAN=[
  [132.6,'m','蓝边那个'],
  [134.0,'m','盖子掉瓷了'],
  [136.2,'t','我锅里还炖着东西'],
+ [138.4,'t','你快点'],
  [141.0,'m','你门先别关'],
  [143.0,'m','我拿钥匙过去'],
  [146.0,'m','等我'],
+ [149.2,'t','你出门了没'],
+ [152.8,'t','我在门后面听着呢'],
+ [156.6,'t','楼道里一点动静都没有'],
+ [158.8,'t','你说话啊'],
  [166.0,'m','我把钥匙插进去了'],
  [169.0,'m','插不进去'],
  [171.5,'m','不是拧不动'],
  [173.0,'m','是插不进去'],
  [176.0,'m','墙上没有孔'],
+ [178.4,'t','你别吓我'],
  [181.0,'t','你那把是缠红胶布的'],
  [183.0,'m','是'],
  [185.0,'t','那我锁上的是哪一把'],
@@ -565,6 +584,7 @@ var MAN=[
  [201.0,'t','酱油瓶底下压着呢'],
  [204.0,'m','翻出来 报右上角那串数'],
  [208.0,'t','等会儿'],
+ [210.2,'t','压在最底下'],
  [213.0,'t','找到了 0217'],
  [216.0,'m','我这张是 0083'],
  [232.0,'m','两串都填进去了'],
@@ -575,6 +595,7 @@ var MAN=[
  [241.8,'t','钥匙还在你那儿吧'],
  [243.4,'m','在'],
  [252.6,'m','按了'],
+ [254.6,'t','……'],
  [258.0,'t','开了'],
  [260.0,'t','对面窗户还开着呢 冷死了'],
  [263.0,'m','你先别出来 我过去'],
@@ -584,6 +605,7 @@ var MAN=[
  [298.0,'m','302  303'],
  [301.0,'m','还有一个 304'],
  [304.0,'m','后面写的 1998 年'],
+ [306.2,'t','1998'],
  [309.0,'t','304 是谁家'],
  [312.0,'m','我不知道'],
  [316.0,'m','我们院没有 304'],
@@ -606,7 +628,7 @@ var focusEv=[
  [4.4,'qq'],[38.6,'ie'],[58.2,'qq'],[66.6,'ie'],[72.6,'qq'],
  [95.0,'wang'],[97.6,'qq'],[100.0,'viewer'],[104.4,'qq'],
  [187.0,'ie'],[195.4,'qq'],[217.6,'ie'],[230.0,'qq'],
- [244.6,'ie'],[251.0,'qq'],[270.0,'ie'],[289.0,'qq']
+ [244.6,'ie'],[251.0,'qq'],[270.0,'ie'],[281.4,'qq']
 ];
 var qqFirst=4.4, wangFirst=95.0, wangLast=104.4, ieFirst=38.6;
 
@@ -615,7 +637,7 @@ var pageEv=[
  [53.6,'res'],[55.2,'detail'],[66.8,'hist'],
  [189.0,'blank'],[189.8,'board'],
  [219.2,'blank'],[220.0,'check'],[227.0,'checked'],
- [248.2,'restoring'],[250.2,'restored'],
+ [247.4,'restoring'],[249.6,'restored'],
  [273.6,'blank'],[275.4,'res2']
 ];
 var pageOpen=38.6, pageClose=999;
@@ -641,9 +663,14 @@ var CUR=[
  [57.0,null,{x:560,y:1640},0],
  [66.4,'#lnk-hist',0],
  [67.0,'#lnk-hist',1],
+ [68.2,'#h-r1',0],
+ [69.4,'#h-r2',0],
+ [70.8,'#h-r5',0],
  [72.4,null,{x:560,y:1640},0],
  [96.8,'#wfile',0],
  [97.4,'#wfile',1],
+ [100.6,'#vw-plus',0],
+ [101.0,'#vw-plus',1],
  [103.8,null,{x:1000,y:360},0],
  [104.2,null,{x:1000,y:360},1],
  [105.0,null,{x:560,y:1640},0],
@@ -651,6 +678,10 @@ var CUR=[
  [187.0,null,{x:350,y:1880},1],
  [188.4,'#lnk-board',0],
  [188.8,'#lnk-board',1],
+ [190.6,'#bd-l1',0],
+ [191.8,'#bd-l2',0],
+ [192.8,'#bd-l3',0],
+ [194.0,'#bd-l4',0],
  [195.0,null,{x:210,y:1880},0],
  [195.4,null,{x:210,y:1880},1],
  [196.4,null,{x:560,y:1640},0],
@@ -658,6 +689,10 @@ var CUR=[
  [217.6,null,{x:350,y:1880},1],
  [218.6,'#lnk-check',0],
  [219.0,'#lnk-check',1],
+ [220.4,'#chk-in1',0],
+ [220.8,'#chk-in1',1],
+ [222.0,'#chk-in2',0],
+ [222.4,'#chk-in2',1],
  [225.8,'#chk-btn',0],
  [226.6,'#chk-btn',1],
  [229.6,null,{x:210,y:1880},0],
@@ -666,7 +701,7 @@ var CUR=[
  [244.2,null,{x:350,y:1880},0],
  [244.6,null,{x:350,y:1880},1],
  [245.4,'#rst-btn',0],
- [247.9,'#rst-btn',1],
+ [246.6,'#rst-btn',1],
  [250.6,null,{x:210,y:1880},0],
  [251.0,null,{x:210,y:1880},1],
  [252.0,null,{x:560,y:1640},0],
@@ -675,6 +710,9 @@ var CUR=[
  [272.4,'#lnk-res2',0],
  [273.2,'#lnk-res2',1],
  [279.0,'#row304',0],
+ [281.6,null,{x:210,y:1880},0],
+ [282.0,null,{x:210,y:1880},1],
+ [287.0,null,{x:350,y:1880},0],
  [288.6,null,{x:210,y:1880},0],
  [289.0,null,{x:210,y:1880},1],
  [290.0,null,{x:560,y:1640},0]
@@ -721,16 +759,16 @@ function pageAt(t){
 var $=function(s){return document.querySelector(s)};
 var screenEl=$('#screen'), qqEl=$('#qq'), ieEl=$('#ie'), wangEl=$('#wang'),
     viewerEl=$('#viewer'), photoEl=$('#photo'), qmsgs=$('#qmsgs'), wmsgs=$('#wmsgs'),
-    qtype=$('#qtype'), qinput=$('#qinput'), iepage=$('#iepage'), iestat=$('#iestat'),
+    qsig=$('#qqsig'), qinput=$('#qinput'), iepage=$('#iepage'), iestat=$('#iestat'),
     urlEl=$('#url'), iett=$('#iett'), clockEl=$('#clock'), cursorEl=$('#cursor'),
-    imeEl=$('#ime'), darkEl=$('#dim'), blackEl=$('#black'),
+    imeEl=$('#ime'), darkEl=$('#dim'), flickEl=$('#flick'), blackEl=$('#black'), creditsEl=$('#credits'),
     xlfill=$('#xlfill'), xlpct=$('#xlpct');
 
 var AV='';
 
 var sig='';
 
-function renderChat(host,t,data,meName,themName,first){
+function renderChat(host,t,data,meName,themName){
   var out='', n=0, lastT=-99;
   for(var i=0;i<data.length;i++){
     var d=data[i];
@@ -742,17 +780,15 @@ function renderChat(host,t,data,meName,themName,first){
       body='<a class="lnk" id="lnk-shufei">'+esc(body)+'</a>';
     } else if(body.indexOf('FILE:')===0){
       body='<div class="fcard" id="wfile"><svg viewBox="0 0 40 46"><path d="M4 2h22l10 10v32H4z" fill="#fff" stroke="#7d8fa6" stroke-width="2"/><path d="M26 2v10h10" fill="#e3ebf4" stroke="#7d8fa6" stroke-width="2"/><rect x="9" y="20" width="22" height="16" fill="#6c8fb0"/><path d="M9 36l7-8 5 5 4-4 6 7z" fill="#3e5f80"/></svg>'
-        +'<div><div class="fn">'+esc(body.slice(5))+'</div><div class="fs">1.2 MB　<span class="lnk">打开</span>　<span class="lnk">另存为</span></div></div></div>';
+        +'<div><div class="fn">'+esc(body.slice(5))+'　(612KB)</div><div class="fs">文件接收完毕　<span class="lnk">打开</span>　<span class="lnk">打开文件夹</span></div></div></div>';
     } else {
       body=esc(body);
     }
-    out+='<div class="m'+(mine?' r':'')+'">'
-      +'<div class="av">'+avatarFor(mine?meName:themName)+'</div>'
-      +'<div class="b"><div class="meta"><span class="nick">'+(mine?meName:themName)+'</span>'
-      +'<span class="ts">'+chatTime(d[0])+'</span></div>'
-      +'<div class="txt">'+body+'</div></div></div>';
+    out+='<div class="m '+(mine?'me':'them')+'">'
+      +'<div class="meta">'+(mine?meName:themName)+'<span class="ts">'+chatTime(d[0])+'</span></div>'
+      +'<div class="txt">'+body+'</div></div>';
   }
-  var s=n+'|'+Math.round(t*2);
+  var s=n+'';
   if(s!==host._sig){ host.innerHTML=out; host._sig=s; }
   return {n:n,lastT:lastT};
 }
@@ -760,8 +796,9 @@ function renderChat(host,t,data,meName,themName,first){
 function avatarFor(n){
   var ch={'陆遥':'遥','小满':'满','王姐':'王'}[n]||n.charAt(0);
   var bg={'遥':'#2f6f8f','满':'#b5473a','王':'#7a6a3a'}[ch]||'#556';
-  return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:'+bg+';color:#fff;font:700 34px/1 SimHei,sans-serif">'+ch+'</div>';
+  return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:'+bg+';color:#fff;font:700 34px/1 var(--hei)">'+ch+'</div>';
 }
+function typedAt(t,a,b,str,done){ if(done||t>=b) return str; if(t<a) return ''; return str.slice(0,Math.max(1,Math.ceil(str.length*(t-a)/(b-a)))); }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
 /* ---------- IE 页面 ---------- */
@@ -802,14 +839,14 @@ function pageHTML(id,t){
     }
     if(id==='res'){
       body+='<div class="result"><div class="big">302</div>'
-        +'<div style="margin-top:14px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:SimHei;color:#b30000">16.00</span> 元</div>'
+        +'<div style="margin-top:14px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:var(--hei);color:#b30000">16.00</span> 元</div>'
         +'<div style="margin-top:10px;font-size:21px">缴费状态：<span style="color:#b30000">未缴</span>　出账日期 2009-04-15</div>'
         +'<div class="gray"><a id="lnk-detail">展开用水明细 ▾</a></div></div></div>';
       return banner+body;
     }
     if(id==='detail'){
       body+='<div class="result"><div class="big">302</div>'
-        +'<div style="margin-top:14px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:SimHei;color:#b30000">16.00</span> 元</div>'
+        +'<div style="margin-top:14px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:var(--hei);color:#b30000">16.00</span> 元</div>'
         +'<table><tr><th style="width:34%">分摊来源</th><th>分摊前门牌</th><th style="text-align:right">金额</th></tr>'
         +'<tr><td>水表 017</td><td>302 陆文英</td><td class="num">9.00 元</td></tr>'
         +'<tr><td>水表 017</td><td>303 陈丽华</td><td class="num">7.00 元</td></tr>'
@@ -820,32 +857,32 @@ function pageHTML(id,t){
   }
   if(id==='hist'){
     return banner+'<div class="wrap">'
-      +'<div style="font-size:26px;font-family:SimHei">水表 017　变更记录</div><div class="hr"></div>'
+      +'<div style="font-size:26px;font-family:var(--hei)">水表 017　变更记录</div><div class="hr"></div>'
       +'<div class="hist">'
-      +'<div><span class="t">2009-04-17 09:14</span><span class="arrow">重复登记自动归并　303 → 302</span></div>'
-      +'<div><span class="t">2009-04-15 09:02</span>本月出账　302 应缴 16.00 元</div>'
+      +'<div id="h-r1"><span class="t">2009-04-17 09:14</span><span class="arrow">重复登记自动归并　303 → 302</span></div>'
+      +'<div id="h-r2"><span class="t">2009-04-15 09:02</span>本月出账　302 应缴 16.00 元</div>'
       +'<div><span class="t">2009-03-16 20:41</span>本月出账　302 应缴 16.00 元</div>'
       +'<div><span class="t">2009-02-16 19:55</span>本月出账　302 应缴 15.50 元</div>'
-      +'<div><span class="t">1998-06-11 00:00</span>该表末次停计（西头周转）　操作人：已归档</div>'
+      +'<div id="h-r5"><span class="t">1998-06-11 00:00</span>该表末次停计（西头周转）　操作人：已归档</div>'
       +'</div><div class="gray">变更记录不可修改。如对归并有异议，请携带两户原始缴费凭证办理分户核对。<br><br><a id="lnk-board">旧留言板</a></div>'
       +'</div>';
   }
   if(id==='board'){
     return banner+'<div class="wrap">'
-      +'<div style="font-family:SimHei;font-size:28px">旧留言板　&gt;　水表与抄表</div><div class="hr"></div>'
+      +'<div style="font-family:var(--hei);font-size:28px">旧留言板　&gt;　水表与抄表</div><div class="hr"></div>'
       +'<div style="font-size:22px;line-height:2.5">'
       +'<div>·　<a>105 的钥匙是不是换过</a>　<span style="color:#999;font-size:19px">黄师傅　2006-11-03</span></div>'
       +'<div>·　<a>二号楼东头水压不稳，夜里没水</a>　<span style="color:#999;font-size:19px">老李　2007-08-12</span></div>'
       +'<div>·　<a>关于共用表分摊的疑问</a>　<span style="color:#999;font-size:19px">匿名　2008-03-01</span></div>'
       +'</div><div class="hr"></div>'
       +'<div style="border:1px solid #ccc;background:#fafafa;padding:20px 24px;font-size:22px;line-height:2.05">'
-      +'<div style="font-family:SimHei;font-size:26px">105 的钥匙是不是换过</div>'
+      +'<div style="font-family:var(--hei);font-size:26px">105 的钥匙是不是换过</div>'
       +'<div style="color:#999;font-size:18px;margin:6px 0 16px">黄师傅　2006-11-03 21:40</div>'
-      +'下班回来找不到门。我爸在屋里给我打电话，非说我走错楼了。<br><br>'
+      +'<span id="bd-l1">下班回来找不到门。</span>我爸在屋里给我打电话，非说我走错楼了。<br><br>'
       +'<span style="color:#1c5fa8">黄师傅（抄表）　2006-11-03 22:15</span><br>'
-      +'查表号。以前分摊的纸底单别丢，两户的编号都对上，就能撤回归并。<br><br>'
+      +'<span id="bd-l2">查表号。</span>以前分摊的纸底单别丢，<span id="bd-l3">两户的编号都对上，就能撤回归并。</span><br><br>'
       +'<span style="color:#1c5fa8">楼主　2006-11-04 08:02</span><br>'
-      +'找到了。还用的原来那把钥匙。'
+      +'<span id="bd-l4">找到了。还用的原来那把钥匙。</span>'
       +'</div>'
       +'<div class="gray">下面有人问「门怎么会找不到」。最后一次回复是三年前，没有回音。<br><br>'
       +'<a id="lnk-check">共用表分户核对</a></div>'
@@ -854,10 +891,10 @@ function pageHTML(id,t){
   if(id==='check'||id==='checked'){
     var done = id==='checked';
     var h2='<div class="wrap">'
-      +'<div style="font-family:SimHei;font-size:28px">共用表 017　分户凭证核对</div><div class="hr"></div>'
+      +'<div style="font-family:var(--hei);font-size:28px">共用表 017　分户凭证核对</div><div class="hr"></div>'
       +'<div style="font-size:23px;line-height:2.6">'
-      +'凭证一　门牌 <b>302</b>　<input readonly value="0083" style="font:23px SimSun,serif;width:210px;padding:6px 10px;border:1px solid #7f9db9;background:#fff">'
-      +'<br>凭证二　门牌 <b>303</b>　<input readonly value="0217" style="font:23px SimSun,serif;width:210px;padding:6px 10px;border:1px solid #7f9db9;background:#fff">'
+      +'凭证一　门牌 <b>302</b>　<input id="chk-in1" readonly value="'+typedAt(t,221.0,222.0,'0083',done)+'" style="font:23px var(--song);width:210px;padding:6px 10px;border:1px solid #7f9db9;background:#fff">'
+      +'<br>凭证二　门牌 <b>303</b>　<input id="chk-in2" readonly value="'+typedAt(t,222.6,223.6,'0217',done)+'" style="font:23px var(--song);width:210px;padding:6px 10px;border:1px solid #7f9db9;background:#fff">'
       +'</div>';
     if(!done){
       h2+='<div style="margin-top:24px"><button class="gobtn" id="chk-btn">核 对</button></div>';
@@ -872,9 +909,9 @@ function pageHTML(id,t){
   }
   if(id==='restoring'){
     return banner+'<div class="wrap">'
-      +'<div style="font-size:26px;font-family:SimHei">正在撤回，请稍候…</div>'
+      +'<div style="font-size:26px;font-family:var(--hei)">正在撤回，请稍候…</div>'
       +'<div style="margin-top:22px;height:26px;border:1px solid #7f9db9;background:#f0f0f0">'
-      +'<div style="height:100%;background:#3b7fd4;width:'+Math.max(4,Math.min(100,(t-248.2)*50)).toFixed(0)+'%"></div></div>'
+      +'<div style="height:100%;background:#3b7fd4;width:'+Math.max(4,Math.min(100,(t-247.4)*60)).toFixed(0)+'%"></div></div>'
       +'<div class="gray">正在更新门牌对应关系，请勿关闭页面。</div></div>';
   }
   if(id==='restored'){
@@ -886,12 +923,12 @@ function pageHTML(id,t){
   if(id==='res2'){
     return banner+'<div class="wrap">'
       +'<div class="result"><div class="big">302</div>'
-      +'<div style="margin-top:12px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:SimHei;color:#b30000">9.00</span> 元</div>'
+      +'<div style="margin-top:12px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:var(--hei);color:#b30000">9.00</span> 元</div>'
       +'<div style="margin-top:8px;font-size:21px">缴费状态：未缴　出账日期 2009-04-15</div></div>'
       +'<table><tr><th style="width:46%">恢复后门牌</th><th>关联归并日期</th></tr>'
       +'<tr><td>302</td><td>2009-04-17</td></tr>'
       +'<tr><td>303</td><td>2009-04-17</td></tr>'
-      +'<tr id="row304" style="background:'+(t>278.4?'#fff3d6':'transparent')+'"><td style="font-family:SimHei">304</td><td style="color:#b30000">1998-06-11</td></tr>'
+      +'<tr id="row304" style="background:'+(t>278.4?'#fff3d6':'transparent')+'"><td style="font-family:var(--hei)">304</td><td style="color:#b30000">1998-06-11</td></tr>'
       +'</table>'
       +'<div class="gray">本表共 3 个门牌。如有异议请携带原始凭证到物业窗口核对。</div></div>';
   }
@@ -925,56 +962,8 @@ function renderIE(t){
 }
 
 /* ---------- 照片 ---------- */
-photoEl.innerHTML='<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">'
- +'<defs>'
- +'<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8madd"/><stop offset="1" stop-color="#6b6355"/></linearGradient>'
- +'<linearGradient id="wlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a89e8a"/><stop offset=".55" stop-color="#8e8471"/><stop offset="1" stop-color="#5f5748"/></linearGradient>'
- +'<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57503f"/><stop offset="1" stop-color="#2a261d"/></linearGradient>'
- +'<radialGradient id="flash" cx=".42" cy=".3" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>'
- +'<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>'
- +'<filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter>'
- +'</defs>'
- +'<g filter="url(#soft)">'
- +'<rect width="800" height="1000" fill="url(#wlg)"/>'
- /* 天花板 */
- +'<rect x="0" y="0" width="800" height="120" fill="#6d6555"/>'
- +'<ellipse cx="380" cy="70" rx="60" ry="26" fill="#f2ead4" opacity=".55"/>'
- /* 地面 */
- +'<path d="M0 1000 L0 800 L800 770 L800 1000 Z" fill="url(#fl)"/>'
- +'<path d="M0 860 L800 826" stroke="#6a6252" stroke-width="2" opacity=".5"/>'
- +'<path d="M0 930 L800 900" stroke="#6a6252" stroke-width="2" opacity=".4"/>'
- /* 左：302 门 */
- +'<rect x="60" y="150" width="250" height="700" fill="#3b3428"/>'
- +'<rect x="76" y="164" width="218" height="686" fill="#8a7050"/>'
- +'<rect x="76" y="164" width="218" height="686" fill="none" stroke="#5c4c34" stroke-width="4"/>'
- +'<rect x="96" y="200" width="178" height="60" fill="#7a6246" opacity=".75"/>'
- +'<rect x="96" y="300" width="178" height="60" fill="#7a6246" opacity=".6"/>'
- +'<circle cx="268" cy="520" r="9" fill="#e8dcbe" opacity=".85"/>'
- /* 302 门牌 */
- +'<rect x="120" y="205" width="96" height="46" rx="3" fill="#1d4f8c"/>'
- +'<text x="168" y="239" font-family="SimSun,serif" font-size="32" fill="#fff" text-anchor="middle">302</text>'
- /* 右：墙面 */
- +'<rect x="330" y="120" width="470" height="720" fill="#a2977f"/>'
- +'<rect x="330" y="120" width="470" height="720" fill="url(#wlg)" opacity=".35"/>'
- /* 门框位置残留的干净漆面 */
- +'<rect x="352" y="168" width="230" height="660" fill="#b4a992" opacity=".55"/>'
- +'<rect x="352" y="168" width="230" height="660" fill="none" stroke="#8d8270" stroke-width="3"/>'
- /* 四颗螺丝孔 */
- +'<circle cx="372" cy="196" r="5" fill="#4a4335"/><circle cx="562" cy="196" r="5" fill="#4a4335"/>'
- +'<circle cx="372" cy="800" r="5" fill="#4a4335"/><circle cx="562" cy="800" r="5" fill="#4a4335"/>'
- /* 电表箱 */
- +'<rect x="620" y="150" width="140" height="180" fill="#8d8b80" stroke="#5d5b52" stroke-width="3"/>'
- +'<circle cx="690" cy="240" r="42" fill="#c9c3ae" stroke="#6a685e" stroke-width="2"/>'
- +'<path d="M690 240 L714 214" stroke="#3a382f" stroke-width="3"/>'
- /* 墙裙 */
- +'<rect x="330" y="700" width="470" height="140" fill="#4f5a4a" opacity=".55"/>'
- +'<rect width="800" height="1000" fill="url(#flash)"/>'
- +'</g>'
- +'<rect width="800" height="1000" fill="#3a3630" opacity=".18"/>'
- +'<rect width="800" height="1000" filter="url(#grain)" opacity=".34"/>'
- +'<rect width="800" height="1000" fill="url(#flash)" opacity=".55"/>'
- +'<rect width="800" height="1000" fill="#000" opacity=".12"/>'
- +'</svg>';
+/* 照片：CC BY 4.0 实拍改制，见 photo/CREDITS.md */
+photoEl.innerHTML='<img src="assets/IMG_0417.JPG" alt="" style="width:100%;height:100%;object-fit:contain;display:block">';
 
 /* ---------- 光标解析 ---------- */
 var curCache={};
@@ -1015,8 +1004,9 @@ function renderAt(t){
   /* 黑场 */
   var bo=0;
   if(t<1.2) bo=1-t/1.2;
-  if(t>348.6) bo=Math.min(1,(t-348.6)/3.0);
+  if(t>342.6) bo=Math.min(1,(t-342.6)/5.4);
   blackEl.style.opacity=bo;
+  creditsEl.style.opacity=t<348.6?0:Math.min(1,(t-348.6)/0.8).toFixed(3);
 
   /* 壁纸呼吸（用不透明度而非缩放，避免文字重采样） */
   var resp=0.5+0.5*Math.sin(t*0.55);
@@ -1047,18 +1037,20 @@ function renderAt(t){
 
   /* 聊天 */
   var r=renderChat(qmsgs,t,MAN,'陆遥','小满');
-  /* 正在输入 */
-  var typing='';
+  /* 正在输入：写在窗口顶部签名的位置 */
+  var typing=false;
   for(var i=0;i<MAN.length;i++){
     var d=MAN[i];
-    if(d[1]==='t' && d[0]-1.6<t && t<d[0]-0.05){ typing='小满 正在输入'; break; }
+    if(d[1]==='t' && d[0]-TYPE_LEAD<t && t<d[0]-0.05){ typing=true; break; }
   }
-  if(t>344) typing='小满 正在输入';
-  qtype.firstChild.textContent=typing;
-  qtype.style.visibility=typing?'visible':'hidden';
+  if(t>ENDTYPE) typing=true;
+  var sigTxt=typing?'对方正在输入…':'菜熟了记得收，别让我偷光';
+  if(qsig.textContent!==sigTxt){ qsig.textContent=sigTxt; qsig.classList.toggle('typing',typing); }
 
   /* 阿遥输入框 */
-  qinput.textContent=inputAt(t);
+  var it=inputAt(t), blink=(w==='qq') && !window.__noBlink && (Math.floor(t*1.9)%2===0 || it.length>0);
+  var ih=esc(it)+(blink?'<span class="caret"></span>':'');
+  if(qinput._h!==ih){ qinput.innerHTML=ih; qinput._h=ih; }
 
   renderChat(wmsgs,t,WANG,'陆遥','王姐');
 
@@ -1068,6 +1060,11 @@ function renderAt(t){
   /* 照片 */
   var po = t<97.9?0 : Math.min(1,(t-97.9)/2.6);
   photoEl.style.opacity=po;
+  /* 101 秒点一下放大：慢慢推近，观众跟着看清那四个螺丝孔 */
+  var zu = t<101.1?0 : Math.min(1,(t-101.1)/2.6); zu=zu*zu*(3-2*zu);
+  var z = 1+0.85*zu;
+  photoEl.style.transformOrigin='39% 31%';
+  photoEl.style.transform='scale('+z.toFixed(4)+')';
   photoEl.style.filter='saturate('+(0.72+0.1*po)+')';
 
   /* 输入法 */
@@ -1097,6 +1094,8 @@ function renderAt(t){
     var u=(t-44.6)/2.6;
     dim=0.30*Math.sin(u*Math.PI);
   }
+  /* 显像管的不均匀刷新：幅度很小，但整幅画面因此没有一帧是完全静止的 */
+  flickEl.style.opacity=(0.012+0.009*Math.sin(t*0.75)+0.005*Math.sin(t*2.1)).toFixed(4);
   var ks=[322.0,322.34,323.25];
   for(var q=0;q<ks.length;q++){
     var dd=t-ks[q], len=q===2?0.55:0.22;
@@ -1110,6 +1109,9 @@ var imePin=$('#imepin'), imeC=$('#imec');
 /* 删掉不发的半句 */
 var DRAFTS=[
   [161.2,164.6,'你的锁没'],
+  [281.8,285.6,'等一下 我数数'],
+  [337.8,340.8,'我'],
+  [324.6,328.4,'你们楼道有回音'],
   [317.0,320.4,'你那边门牌是303吧']
 ];
 function inputAt(t){
@@ -1185,6 +1187,7 @@ function fireSounds(a,b){
 }
 window.renderAt=function(t){ renderAt(t); };
 window.EP_END=END;
+window.EP_SND=SND;
 
 /* ---------- 播放与缩放 ---------- */
 var playing=true, now=0, lastTs=0;

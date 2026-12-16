@@ -1,0 +1,1153 @@
+<title>查无此户 · 桌面原型</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="一个用于《查无此户》短剧的桌面引擎原型。画面是一台 2009 年的 Windows XP 电脑，QQ 聊天窗口和 IE 缴费页面在 1080×1920 的竖屏里自动播放开场两分半：偷菜、钥匙、七块钱水费、查无此户、楼道照片。带时间轴拖动和播放暂停，用来检验字体、窗口比例与阅读节奏。同题材的规则怪谈短剧、中文桌面电影、QQ 聊天叙事。">
+<style>
+:root{
+  --bg:#0b0c0f;
+  --panel:#14161b;
+  --line:#262a32;
+  --fg:#c9ced8;
+  --dim:#6b7383;
+  --hot:#e4572e;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:14px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) 18px max(16px,env(safe-area-inset-right,0px));
+  overflow-x:hidden;
+}
+
+/* ---------- 外框：预览台 ---------- */
+#device{
+  width:min(100%, calc((100dvh - 180px) * 0.5625));
+  aspect-ratio:9/16;
+  position:relative;
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 0 0 1px #23262d, 0 30px 80px -20px #000;
+}
+#screen{
+  width:1080px;height:1920px;
+  position:absolute;top:0;left:0;
+  transform-origin:top left;
+  overflow:hidden;
+  background:#1b4664;
+  font-family:"SimSun","宋体","Songti SC","Noto Serif CJK SC",serif;
+  color:#000;
+  user-select:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+#bar{
+  width:min(100%, calc((100dvh - 180px) * 0.5625));
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;color:var(--dim);
+  letter-spacing:.02em;
+}
+#bar button{
+  font:inherit;color:var(--fg);background:var(--panel);
+  border:1px solid var(--line);border-radius:4px;
+  padding:5px 10px;cursor:pointer;min-width:52px;
+}
+#bar button:hover{border-color:#3a404c}
+#bar button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#bar input[type=range]{flex:1;min-width:0;accent-color:var(--hot)}
+#tc{font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+
+/* ---------- 壁纸 ---------- */
+#wp{position:absolute;inset:0;
+  background:
+    radial-gradient(120% 70% at 18% 4%, rgba(255,244,214,.20), transparent 55%),
+    radial-gradient(90% 60% at 78% 82%, rgba(8,26,42,.55), transparent 60%),
+    linear-gradient(163deg,#3a6b85 0%,#4e8398 34%,#578f9e 55%,#2c4f6b 84%,#17324a 100%);
+}
+#wp::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px);
+  opacity:.55}
+
+/* ---------- 桌面图标 ---------- */
+#icons{position:absolute;left:30px;top:44px;display:flex;flex-direction:column;gap:26px}
+.ico{width:104px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.ico svg{width:56px;height:52px;display:block}
+.ico span{font:20px/1.2 "SimSun","宋体",serif;color:#eef4fa;text-shadow:0 1px 2px rgba(0,0,0,.85);
+  white-space:nowrap;letter-spacing:.02em}
+
+/* ---------- 迅雷悬浮窗 ---------- */
+#xunlei{position:absolute;right:24px;top:120px;width:372px;
+  background:linear-gradient(180deg,#f2f7fd,#dfe9f4);
+  border:1px solid #6a86a8;border-radius:6px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.42);
+  font:19px/1.3 "SimSun","宋体",serif;color:#1d3550}
+#xunlei .xh{height:36px;background:linear-gradient(180deg,#3d7bc4,#1f5799);
+  color:#fff;font-size:18px;display:flex;align-items:center;padding:0 12px;letter-spacing:.06em}
+#xunlei .xb{padding:9px 12px 12px}
+#xunlei .fname{font-size:18px;color:#243b57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xunlei .track{height:12px;margin-top:8px;background:#c6d4e4;border:1px solid #9db2c9;border-radius:2px;overflow:hidden}
+#xunlei .fill{height:100%;width:91%;background:linear-gradient(180deg,#7fd45a,#41a521)}
+#xunlei .meta{margin-top:6px;font-size:16px;color:#5a7390;display:flex;justify-content:space-between}
+
+/* ---------- 窗口通用 ---------- */
+.win{position:absolute;border-radius:9px 9px 3px 3px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5), 0 0 0 1px #0a2a9e;
+  display:none;flex-direction:column;overflow:hidden;
+  background:#ECE9D8}
+.win.on{display:flex}
+.tb{height:56px;flex:0 0 56px;display:flex;align-items:center;
+  padding:0 8px 0 18px;gap:10px;cursor:default}
+.win.act .tb{background:linear-gradient(180deg,#2a8ef0 0%,#1b6fdd 10%,#135dd4 46%,#0d54cd 82%,#0a49bd 100%)}
+.win:not(.act) .tb{background:linear-gradient(180deg,#8fa6d6 0%,#7b93c8 48%,#6d85bd 100%)}
+.tb .tt{flex:1;min-width:0;font:26px/1 "SimSun","宋体",serif;font-weight:700;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.45);letter-spacing:.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tbic{width:30px;height:30px;flex:0 0 30px;border-radius:4px;
+  background:linear-gradient(180deg,#7fd0ff,#2f86d8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.ctl{display:flex;gap:4px}
+.ctl i{width:44px;height:40px;border-radius:4px;display:block;
+  background:linear-gradient(180deg,#5aa6ef,#1d5fc6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1px #14429c;
+  position:relative}
+.ctl i.x{background:linear-gradient(180deg,#f08a5e,#c8401a);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 1px #9a2c0c}
+.ctl i::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:#fff;opacity:.92}
+.ctl i.m::after{width:16px;height:3px;margin-top:7px}
+.ctl i.f::after{width:14px;height:11px;border:3px solid #fff;background:transparent}
+.ctl i.x::after{width:18px;height:3px;transform:translate(-50%,-50%) rotate(45deg)}
+.ctl i.x::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;
+  background:#fff;opacity:.92;transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* ---------- QQ ---------- */
+#qq{left:28px;top:230px;width:1024px;height:1520px}
+.qtools{flex:0 0 52px;display:flex;align-items:center;gap:18px;padding:0 20px;
+  background:linear-gradient(180deg,#f7fafd,#e6eef7);border-bottom:1px solid #b9c8da;
+  font:20px/1 "SimSun","宋体",serif;color:#2b4a6b}
+.qtools b{font-family:"SimHei","黑体",sans-serif;font-size:22px;letter-spacing:.02em;font-weight:400}
+.qtools .sp{flex:1}
+.qtools span{white-space:nowrap}
+#qbody{flex:1;min-height:0;overflow:hidden;background:#f4f8fc;
+  background-image:radial-gradient(80% 60% at 50% 0%,#ffffff,#eef4fa 70%,#e7eff7 100%);
+  padding:22px 22px 10px;display:flex;flex-direction:column;justify-content:flex-end}
+#qmsgs{display:flex;flex-direction:column;gap:20px}
+.m{display:flex;gap:16px;align-items:flex-start}
+.m.r{flex-direction:row-reverse}
+.av{width:58px;height:58px;flex:0 0 58px;border-radius:5px;overflow:hidden;
+  box-shadow:0 0 0 1px #b9c8da;background:#dce8f4}
+.m .b{max-width:820px;min-width:0}
+.m.r .b{text-align:right}
+.meta{font:20px/1.2 "SimSun","宋体",serif;margin-bottom:5px;white-space:nowrap}
+.nick{color:#1c5fa8}
+.ts{color:#9aa8b8;margin-left:10px;font-size:18px}
+.txt{font:31px/1.5 "SimSun","宋体",serif;color:#12212f;word-break:break-word}
+.m.r .nick{color:#1c5fa8}
+
+.fcard{display:inline-flex;gap:14px;align-items:center;background:#fff;border:1px solid #b9c8da;
+  border-radius:4px;padding:12px 18px 12px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.fcard svg{width:44px;height:50px;flex:0 0 44px}
+.fcard .fn{font:26px/1.3 "SimSun","宋体",serif;color:#12212f}
+.fcard .fs{font:19px/1.5 "SimSun","宋体",serif;color:#7c8fa3}
+#qtype{height:34px;display:flex;align-items:center;justify-content:flex-end;
+  font:20px/1 "SimSun","宋体",serif;color:#8ba0b5;padding:0 8px}
+#qtype .dots::after{content:"";animation:d 1.2s steps(4,end) infinite}
+@keyframes d{0%{content:""}25%{content:"·"}50%{content:"··"}75%{content:"···"}100%{content:"···"}}
+#qin{flex:0 0 172px;display:flex;flex-direction:column;gap:10px;padding:12px 20px 16px;
+  background:linear-gradient(180deg,#e8eff7,#dfe8f2);border-top:1px solid #b9c8da}
+#qin .bx{flex:1;background:#fff;border:2px solid #a8b9cc;border-radius:4px;
+  box-shadow:inset 1px 1px 2px rgba(0,0,0,.13);padding:10px 12px;
+  font:29px/1.4 "SimSun","宋体",serif;color:#12212f;white-space:pre-wrap;overflow:hidden}
+#qin .row{display:flex;justify-content:flex-end;gap:10px;align-items:center}
+#qin .row em{font:18px/1 "SimSun","宋体",serif;color:#7c8fa3;font-style:normal;margin-right:auto}
+#qin button{font:22px/1 "SimSun","宋体",serif;padding:9px 26px;color:#1c3a58;
+  background:linear-gradient(180deg,#ffffff,#dfe7f1);border:1px solid #8fa6bd;border-radius:3px}
+
+/* ---------- IE ---------- */
+#ie{left:16px;top:120px;width:1048px;height:1664px}
+.iemenu{flex:0 0 44px;display:flex;align-items:center;gap:26px;padding:0 20px;
+  background:#ECE9D8;border-bottom:1px solid #ACA899;font:21px/1 "SimSun","宋体",serif;color:#1a1a1a}
+.ietool{flex:0 0 62px;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:linear-gradient(180deg,#fbfbf7,#e8e6d8);border-bottom:1px solid #ACA899}
+.ietool .btn{display:flex;flex-direction:column;align-items:center;gap:2px;
+  font:15px/1 "SimSun","宋体",serif;color:#3b3b3b;width:66px;opacity:.55}
+.ietool .btn.on{opacity:1}
+.ietool .btn svg{width:30px;height:26px}
+.ietool .addr{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.ietool .addr .box{flex:1;min-width:0;height:44px;background:#fff;border:1px solid #7f9db9;
+  display:flex;align-items:center;padding:0 10px;gap:8px;font:20px/1 "SimSun","宋体",serif;color:#1a1a1a;
+  overflow:hidden;white-space:nowrap}
+.ietool .addr .box svg{width:24px;height:24px;flex:0 0 24px}
+.iebody{flex:1;min-height:0;overflow:auto;background:#fff}
+.iebody::-webkit-scrollbar{width:0}
+#iestat{flex:0 0 40px;display:flex;align-items:center;padding:0 18px;
+  background:#ECE9D8;border-top:1px solid #ACA899;font:18px/1 "SimSun","宋体",serif;color:#4a4a4a;
+  white-space:nowrap;overflow:hidden}
+
+/* ---------- IE 页面 ---------- */
+#iepage{font:24px/1.7 "SimSun","宋体",serif;color:#000;padding-bottom:60px}
+#iepage a{color:#0000cc;text-decoration:underline}
+.lnk{color:#1400c8;text-decoration:underline;cursor:default}
+.banner{background:linear-gradient(180deg,#2f5f96,#1d3f6b);color:#fff;padding:26px 34px 22px}
+.banner h1{font:34px/1.25 "SimHei","黑体",sans-serif;margin:0;letter-spacing:.04em;font-weight:400}
+.banner p{margin:10px 0 0;font-size:19px;color:#c9dbf0;letter-spacing:.06em}
+.ticker{background:#f4f0d8;border-bottom:1px solid #d9d2ad;padding:9px 34px;
+  font-size:19px;color:#6a5a18}
+.wrap{padding:30px 34px}
+.hr{height:1px;background:#cfcfcf;margin:22px 0}
+.formline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:25px}
+.formline select,.formline input{font:24px/1 "SimSun","宋体",serif;padding:7px 10px;
+  border:1px solid #7f9db9;background:#fff}
+.formline input{width:190px}
+.gobtn{font:24px/1 "SimSun","宋体",serif;padding:8px 30px;
+  background:linear-gradient(180deg,#fdfdfd,#dcdcdc);border:1px solid #7f9db9;border-radius:3px;color:#111}
+.gobtn:active{background:linear-gradient(180deg,#dcdcdc,#f0f0f0)}
+.result{margin-top:26px;border:1px solid #cccccc;background:#ffffe8;padding:26px 28px}
+.result .big{font:30px/1.4 "SimHei","黑体",sans-serif;letter-spacing:.06em}
+.red{color:#b30000}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:23px}
+#screen table{color:#000}
+#screen th,#screen td{border:1px solid #bfbfbf;padding:9px 14px;text-align:left;color:inherit}
+#screen input{color:#000}
+th{background:#e8e8e8;font-weight:400;color:#222}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.gray{color:#8a8a8a;font-size:19px;margin-top:16px}
+.gray a{color:#8a8a8a}
+.hist{margin-top:18px;font-size:22px;line-height:2.1}
+.hist .t{color:#8a8a8a;font-variant-numeric:tabular-nums;display:inline-block;width:110px}
+.arrow{color:#b30000}
+.pfoot{margin:0 34px;padding:22px 0 40px;border-top:1px solid #cfcfcf;
+  font-size:19px;line-height:2.1;color:#8a8a8a}
+.pfoot b{display:block;color:#5a5a5a;font-weight:400;margin-bottom:6px}
+
+/* ---------- 图片查看器 ---------- */
+#viewer{left:60px;top:330px;width:960px;height:1180px;background:#1a1a1a}
+#viewer .tb{background:linear-gradient(180deg,#2a8ef0,#0d54cd);flex:0 0 56px}
+#viewer .body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  background:#111;padding:18px;overflow:hidden}
+#photo{width:100%;height:100%;position:relative;overflow:hidden;opacity:0;transition:none}
+#photo svg{width:100%;height:100%;display:block}
+#viewer .foot{flex:0 0 54px;background:#ECE9D8;border-top:1px solid #ACA899;
+  display:flex;align-items:center;gap:12px;padding:0 16px}
+#viewer .foot button{font:20px/1 "SimSun","宋体",serif;padding:6px 16px;color:#1a1a1a;
+  background:linear-gradient(180deg,#fff,#dcdcdc);border:1px solid #7f9db9;border-radius:3px}
+#viewer .foot span{font:19px/1 "SimSun","宋体",serif;color:#333;margin-left:auto}
+
+/* ---------- 输入法候选 ---------- */
+#ime{position:absolute;display:none;background:#ECE9D8;border:1px solid #7f9db9;
+  border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.35);padding:6px 0;
+  font:22px/1.5 "SimSun","宋体",serif;color:#111;z-index:70}
+#ime.on{display:block}
+#ime .pin{padding:2px 14px 6px;color:#33507a;border-bottom:1px solid #cfcabb;letter-spacing:.06em}
+#ime .cands{display:flex;padding:6px 8px 0}
+#ime .cands b{display:inline-block;width:52px;text-align:center;font-weight:400}
+#ime .cands b.sel{background:#33507a;color:#fff}
+
+/* ---------- 任务栏 ---------- */
+#taskbar{position:absolute;left:0;right:0;bottom:0;height:80px;
+  background:linear-gradient(180deg,#4a90ee 0%,#2760d8 8%,#1d55cd 88%,#1643b4 100%);
+  display:flex;align-items:center;gap:8px;padding:0 8px;
+  box-shadow:0 -1px 0 #7bb0f5 inset}
+#start{display:flex;align-items:center;gap:8px;height:66px;padding:0 22px 0 14px;
+  border-radius:0 22px 22px 0;
+  background:linear-gradient(180deg,#4cba37 0%,#3a9c22 46%,#2b7d12 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  font:26px/1 "SimHei","黑体",sans-serif;color:#fff;font-style:italic;letter-spacing:.04em}
+#start svg{width:34px;height:34px}
+.tbtn{display:flex;align-items:center;gap:9px;height:60px;padding:0 18px;max-width:300px;
+  border-radius:3px;background:linear-gradient(180deg,#3f80e2,#1f57c6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  font:19px/1 "SimSun","宋体",serif;color:#fff;white-space:nowrap;overflow:hidden}
+.tbtn.act{background:linear-gradient(180deg,#175ec4,#2a6fd0);box-shadow:inset 1px 1px 3px rgba(0,0,0,.45)}
+.tbtn.hot{background:linear-gradient(180deg,#ffb347,#e07a12)}
+.tbtn svg{width:26px;height:26px;flex:0 0 26px}
+.tray{margin-left:auto;display:flex;align-items:center;gap:14px;padding-right:16px}
+.tray .ic{width:26px;height:26px;opacity:.95}
+#clock{font:20px/1 "SimSun","宋体",serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+/* ---------- 光标与成像 ---------- */
+#cursor{position:absolute;width:34px;height:34px;left:600px;top:900px;z-index:90;pointer-events:none;
+  display:none}
+#cursor.on{display:block}
+#cursor svg{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+#cursor.down svg{transform:scale(.9) rotate(-8deg)}
+
+#grain{position:absolute;inset:0;pointer-events:none;z-index:95;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:94;
+  background:radial-gradient(120% 100% at 50% 42%,transparent 46%,rgba(6,10,16,.42) 100%)}
+#edge{position:absolute;inset:0;pointer-events:none;z-index:96;
+  box-shadow:inset 0 0 110px 26px rgba(0,0,0,.55)}
+#dim{position:absolute;inset:0;pointer-events:none;z-index:93;background:#000;opacity:0}
+#black{position:absolute;inset:0;z-index:99;background:#000;pointer-events:none}
+</style>
+
+<div id="device"><div id="screen">
+
+  <div id="wp"></div>
+
+  <div id="icons">
+    <div class="ico"><svg viewBox="0 0 28 26"><rect x="1" y="3" width="26" height="17" rx="1.5" fill="#cfd8e4" stroke="#7d8fa6"/><rect x="3" y="5" width="22" height="13" fill="#2f6fa8"/><rect x="10" y="21" width="8" height="3" fill="#a9b6c6"/><rect x="6" y="24" width="16" height="2" rx="1" fill="#a9b6c6"/></svg><span>我的电脑</span></div>
+    <div class="ico"><svg viewBox="0 0 28 26"><path d="M7 4h14l-1.6 18H8.6z" fill="#dfe8f2" stroke="#7d8fa6"/><path d="M9.5 7h9l-.5 5h-8z" fill="#2f6fa8" opacity=".7"/><rect x="11" y="14" width="1.6" height="6" fill="#9fb0c4"/><rect x="15.4" y="14" width="1.6" height="6" fill="#9fb0c4"/></svg><span>回收站</span></div>
+    <div class="ico"><svg viewBox="0 0 28 26"><path d="M2 9h8l2-3h14v16H2z" fill="#f0c96a" stroke="#a8873b"/><path d="M2 11h24v11H2z" fill="#f7dd9c" stroke="#a8873b"/></svg><span>水费单</span></div>
+  </div>
+
+  <div id="xunlei">
+    <div class="xh">迅雷 5</div>
+    <div class="xb">
+      <div class="fname">[电影].DVDRip.rmvb</div>
+      <div class="track"><div class="fill" id="xlfill"></div></div>
+      <div class="meta"><span id="xlpct">91.2%</span><span id="xlspeed">· 210 KB/s</span></div>
+    </div>
+  </div>
+
+  <!-- QQ -->
+  <div class="win act on" id="qq">
+    <div class="tb"><div class="tbic"></div><div class="tt">小满</div>
+      <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
+    <div class="qtools">
+      <b>A</b><span>字体</span><span>表情</span><span>图片</span><span>截图</span>
+      <span class="sp"></span><span>窗口抖动</span>
+    </div>
+    <div id="qbody"><div id="qmsgs"></div><div id="qtype"><span></span></div></div>
+    <div id="qin">
+      <div class="bx" id="qinput"></div>
+      <div class="row"><em>Enter 发送</em><button>发送(S)</button></div>
+    </div>
+  </div>
+
+  <!-- 王姐 -->
+  <div class="win" id="wang" style="left:300px;top:520px;width:860px;height:560px">
+    <div class="tb"><div class="tbic"></div><div class="tt" id="wangtt">王姐（对门）</div>
+      <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
+    <div class="qtools"><b>A</b><span>字体</span><span>表情</span><span>图片</span><span>截图</span><span class="sp"></span></div>
+    <div id="wbody" style="flex:1;min-height:0;overflow:hidden;background:#f4f8fc;padding:22px">
+      <div id="wmsgs" style="display:flex;flex-direction:column;gap:20px"></div>
+    </div>
+    <div style="flex:0 0 150px;background:linear-gradient(180deg,#e8eff7,#dfe8f2);border-top:1px solid #b9c8da;display:flex;flex-direction:column;gap:10px;padding:12px 20px 16px">
+      <div style="flex:1;background:#fff;border:2px solid #a8b9cc;border-radius:4px"></div>
+      <div style="display:flex;justify-content:flex-end"><button style="font:22px/1 'SimSun',serif;padding:9px 26px;color:#1c3a58;background:linear-gradient(180deg,#fff,#dfe7f1);border:1px solid #8fa6bd;border-radius:3px">发送(S)</button></div>
+    </div>
+  </div>
+
+  <!-- IE -->
+  <div class="win" id="ie">
+    <div class="tb"><div class="tbic"></div><div class="tt" id="iett">松岚县棉纺厂家属院 · 生活缴费</div>
+      <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
+    <div class="iemenu"><span>文件</span><span>编辑</span><span>查看</span><span>收藏</span><span>工具</span><span>帮助</span></div>
+    <div class="ietool">
+      <div class="btn" id="nk-back"><svg viewBox="0 0 30 26"><path d="M12 5 2 13l10 8v-5h16V10H12z" fill="#3b7fd4" stroke="#1c4f92"/></svg>后退</div>
+      <div class="btn"><svg viewBox="0 0 30 26"><path d="M18 5l10 8-10 8v-5H2V10h16z" fill="#9aa8b8" stroke="#7a8797"/></svg>前进</div>
+      <div class="btn on"><svg viewBox="0 0 30 26"><rect x="3" y="4" width="24" height="18" rx="2" fill="#dfe8f2" stroke="#6b7d92"/><path d="M6 8h18" stroke="#6b7d92"/></svg>刷新</div>
+      <div class="addr">
+        <div class="box"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" fill="#3b7fd4"/><rect x="5" y="7" width="14" height="2" fill="#cfe2ff"/><rect x="5" y="11" width="14" height="2" fill="#cfe2ff"/><rect x="5" y="15" width="9" height="2" fill="#cfe2ff"/></svg>
+          <span id="url">http://wy.songlan.gov.cn/shufei/</span></div>
+        <div class="btn on" style="width:auto;opacity:1"><span style="font:20px/1 'SimSun',serif">转到</span></div>
+      </div>
+    </div>
+    <div class="iebody"><div id="iepage"></div></div>
+    <div id="iestat">完成</div>
+  </div>
+
+  <!-- 图片查看器 -->
+  <div class="win" id="viewer">
+    <div class="tb"><div class="tbic"></div><div class="tt">IMG_0417.JPG - Windows 图片和传真查看器</div>
+      <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
+    <div class="body"><div id="photo"></div></div>
+    <div class="foot"><button>◀</button><button>▶</button><button>+</button><button>−</button><button>实际大小</button><span>IMG_0417.JPG　1600×1200　1.2 MB</span></div>
+  </div>
+
+  <div id="ime"><div class="pin" id="imepin">qiao</div><div class="cands" id="imec"></div></div>
+
+  <div id="taskbar">
+    <div id="start"><svg viewBox="0 0 34 34"><rect x="2" y="2" width="14" height="14" fill="#f35325"/><rect x="18" y="2" width="14" height="14" fill="#81bc06"/><rect x="2" y="18" width="14" height="14" fill="#05a6f0"/><rect x="18" y="18" width="14" height="14" fill="#ffba08"/></svg>开始</div>
+    <div class="tbtn" id="tq"><svg viewBox="0 0 26 26"><ellipse cx="13" cy="15" rx="8" ry="9" fill="#1b1b1b"/><ellipse cx="13" cy="17" rx="5" ry="6" fill="#fff"/><circle cx="10" cy="10" r="2.4" fill="#fff"/><circle cx="16" cy="10" r="2.4" fill="#fff"/><circle cx="10" cy="10" r="1.1" fill="#111"/><circle cx="16" cy="10" r="1.1" fill="#111"/></svg>小满</div>
+    <div class="tbtn act" id="ti"><svg viewBox="0 0 26 26"><rect x="2" y="3" width="22" height="20" rx="2" fill="#2f6fa8"/><path d="M5 8h16M5 12h16M5 16h10" stroke="#cfe2ff" stroke-width="1.6"/></svg>生活缴费</div>
+    <div class="tray">
+      <svg class="ic" viewBox="0 0 26 26"><path d="M3 22 12 6l4 7 3-5 6 14z" fill="#8fdcff" opacity=".85"/></svg>
+      <svg class="ic" viewBox="0 0 26 26"><rect x="2" y="6" width="10" height="8" fill="#dce8f4" stroke="#5d7590"/><rect x="14" y="12" width="10" height="8" fill="#dce8f4" stroke="#5d7590"/></svg>
+      <svg class="ic" viewBox="0 0 26 26"><path d="M4 9h5l6-5v18l-6-5H4z" fill="#fff"/><path d="M18 8a7 7 0 0 1 0 10" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      <span id="clock">16:41</span>
+    </div>
+  </div>
+
+  <div id="cursor"><svg viewBox="0 0 32 32"><path d="M6 2l18 15-8 1.4 4.6 9-3.4 1.7-4.6-9.1L6 26z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+  <div id="dim"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="edge"></div>
+  <div id="black" style="opacity:1"></div>
+</div></div>
+
+<div id="bar">
+  <button id="pp" aria-label="播放或暂停">暂停</button>
+  <button id="snd" aria-label="开关声音">声音 关</button>
+  <input id="scrub" type="range" min="0" max="352" step="0.05" value="0" aria-label="时间轴">
+  <span id="tc">00:00 / 05:52</span>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ==========================================================
+   确定性时间轴：renderAt(t) 是 t 的纯函数，任何一帧可重放。
+   ========================================================== */
+
+var W=1080,H=1920,END=352;
+
+/* ---------- 聊天数据 ---------- */
+var T0=16*3600+41*60; /* 16:41 起 */
+
+var MAN=[
+ [4.9,'t','我把你那三块地偷了'],
+ [6.7,'t','你菜都熟透了还不收'],
+ [8.4,'m','我这不是在收吗'],
+ [10.0,'m','手也太快了'],
+ [11.5,'t','哈哈'],
+ [12.4,'t','手快有手慢无'],
+ [14.2,'t','对了 钥匙你给我放哪了'],
+ [16.4,'m','显示器底下 缠红胶布那把'],
+ [18.4,'t','我下午要出去一趟'],
+ [19.6,'t','我妈不在家 我回来进不去'],
+ [21.4,'m','那你过来拿啊'],
+ [22.6,'t','一会儿的'],
+ [23.4,'t','别又给成你家那把'],
+ [24.8,'m','你敲门 两短一长 别喊我 我戴耳机'],
+ [27.0,'t','记着呢'],
+ [28.6,'t','我妈让你顺手查个水费'],
+ [30.0,'t','她说上回多收了两块'],
+ [31.4,'m','多少号'],
+ [33.0,'t','……你隔壁'],
+ [34.6,'m','逗我 303 我知道'],
+ [35.8,'t','http://wy.songlan.gov.cn/shufei/'],
+ [58.4,'m','找着了 你家七块 记我家账上了'],
+ [61.2,'t','那你别替我交'],
+ [62.6,'t','我妈回来看见更说不清'],
+ [64.8,'m','我看看变更记录'],
+ [72.8,'m','是不是罗姨把咱们两家合一起了'],
+ [75.2,'t','罗姨昨天还来抄表'],
+ [76.4,'t','她说我家表有点怪'],
+ [78.8,'t','等下'],
+ [80.4,'t','我门拉不开'],
+ [82.4,'m','往里推一下 再拧锁'],
+ [84.2,'t','试过了'],
+ [85.8,'m','别动 我出去看'],
+ [92.2,'m','门在啊'],
+ [93.6,'m','我刚在楼道里转了一圈 好好的'],
+ [105.8,'m','小满'],
+ [107.0,'m','你家门没了'],
+ [109.2,'t','什么没了'],
+ [110.6,'t','我门在这儿啊'],
+ [113.2,'m','我站在楼道里'],
+ [114.2,'m','你家这边是一堵墙'],
+ [117.2,'t','我把门开了一条缝'],
+ [119.8,'t','外面不是你家的墙'],
+ [121.4,'m','……'],
+ [122.8,'t','是灶台'],
+ [125.8,'t','你家的灶台'],
+ [127.4,'m','我家灶台在厨房'],
+ [128.6,'t','我门一开就是'],
+ [130.0,'t','你那个水壶也在'],
+ [132.6,'m','蓝边那个'],
+ [134.0,'m','盖子掉瓷了'],
+ [136.2,'t','我锅里还炖着东西'],
+ [141.0,'m','你门先别关'],
+ [143.0,'m','我拿钥匙过去'],
+ [146.0,'m','等我'],
+ [166.0,'m','我把钥匙插进去了'],
+ [169.0,'m','插不进去'],
+ [171.5,'m','不是拧不动'],
+ [173.0,'m','是插不进去'],
+ [176.0,'m','墙上没有孔'],
+ [181.0,'t','你那把是缠红胶布的'],
+ [183.0,'m','是'],
+ [185.0,'t','那我锁上的是哪一把'],
+ [196.0,'m','你上个月那张小票还在不在'],
+ [200.0,'t','在'],
+ [201.0,'t','酱油瓶底下压着呢'],
+ [204.0,'m','翻出来 报右上角那串数'],
+ [208.0,'t','等会儿'],
+ [213.0,'t','找到了 0217'],
+ [216.0,'m','我这张是 0083'],
+ [232.0,'m','两串都填进去了'],
+ [234.2,'m','它说核对通过'],
+ [236.4,'m','底下有个撤回的按钮'],
+ [238.8,'m','你站离门远一点'],
+ [240.6,'t','我坐餐桌这儿'],
+ [241.8,'t','钥匙还在你那儿吧'],
+ [243.4,'m','在'],
+ [252.6,'m','按了'],
+ [258.0,'t','开了'],
+ [260.0,'t','对面窗户还开着呢 冷死了'],
+ [263.0,'m','你先别出来 我过去'],
+ [266.0,'t','我换鞋'],
+ [292.0,'m','等一下'],
+ [294.0,'m','恢复结果下面还有三行'],
+ [298.0,'m','302  303'],
+ [301.0,'m','还有一个 304'],
+ [304.0,'m','后面写的 1998 年'],
+ [309.0,'t','304 是谁家'],
+ [312.0,'m','我不知道'],
+ [316.0,'m','我们院没有 304'],
+ [330.0,'m','听见了 这就来'],
+ [335.0,'t','听见啥'],
+ [337.0,'t','我还没换鞋']
+];
+
+var WANG=[
+ [95.2,'t','拍好了'],
+ [95.8,'t','就你家门口 你自己看'],
+ [96.4,'t','FILE:IMG_0417.JPG']
+];
+
+/* 打字中的那条（会显示输入法候选） */
+var IME_PINYIN='qiao men', IME_CANDS=['敲门','桥门','巧','敲','瞧'], IME_SEL=0;
+
+/* ---------- 窗口与页面事件 ---------- */
+var focusEv=[
+ [4.4,'qq'],[38.6,'ie'],[58.2,'qq'],[66.6,'ie'],[72.6,'qq'],
+ [95.0,'wang'],[97.6,'qq'],[100.0,'viewer'],[104.4,'qq'],
+ [187.0,'ie'],[195.4,'qq'],[217.6,'ie'],[230.0,'qq'],
+ [244.6,'ie'],[251.0,'qq'],[270.0,'ie'],[289.0,'qq']
+];
+var qqFirst=4.4, wangFirst=95.0, wangLast=104.4, ieFirst=38.6;
+
+var pageEv=[
+ [38.6,'blank'],[40.2,'form'],[44.2,'nf'],[50.4,'form'],
+ [53.6,'res'],[55.2,'detail'],[66.8,'hist'],
+ [189.0,'blank'],[189.8,'board'],
+ [219.2,'blank'],[220.0,'check'],[227.0,'checked'],
+ [248.2,'restoring'],[250.2,'restored'],
+ [273.6,'blank'],[275.4,'res2']
+];
+var pageOpen=38.6, pageClose=999;
+
+/* IE 输入框里的 302，逐字出现在 50.6–52.0 */
+var typeStart=50.6, typeEnd=52.2, typedText='302';
+
+/* 光标关键帧：sel 为 CSS 选择器，坐标在 render 时解析到屏幕空间 */
+var CUR=[
+ [0.4,null, {x:640,y:1000},0],
+ [4.2,null, {x:640,y:1000},0],
+ [16.0,'#qinput',0],
+ [24.4,'#qinput',0],
+ [36.2,'#lnk-shufei',0],
+ [38.4,'#lnk-shufei',1],
+ [42.8,'#gobtn',0],
+ [43.4,'#gobtn',1],
+ [50.2,'#homeno',0],
+ [53.2,'#gobtn',0],
+ [53.8,'#gobtn',1],
+ [55.0,'#lnk-detail',0],
+ [55.6,'#lnk-detail',1],
+ [57.0,null,{x:560,y:1640},0],
+ [66.4,'#lnk-hist',0],
+ [67.0,'#lnk-hist',1],
+ [72.4,null,{x:560,y:1640},0],
+ [96.8,'#wfile',0],
+ [97.4,'#wfile',1],
+ [103.8,null,{x:1000,y:360},0],
+ [104.2,null,{x:1000,y:360},1],
+ [105.0,null,{x:560,y:1640},0],
+ [186.6,null,{x:350,y:1880},0],
+ [187.0,null,{x:350,y:1880},1],
+ [188.4,'#lnk-board',0],
+ [188.8,'#lnk-board',1],
+ [195.0,null,{x:210,y:1880},0],
+ [195.4,null,{x:210,y:1880},1],
+ [196.4,null,{x:560,y:1640},0],
+ [217.2,null,{x:350,y:1880},0],
+ [217.6,null,{x:350,y:1880},1],
+ [218.6,'#lnk-check',0],
+ [219.0,'#lnk-check',1],
+ [225.8,'#chk-btn',0],
+ [226.6,'#chk-btn',1],
+ [229.6,null,{x:210,y:1880},0],
+ [230.0,null,{x:210,y:1880},1],
+ [231.0,null,{x:560,y:1640},0],
+ [244.2,null,{x:350,y:1880},0],
+ [244.6,null,{x:350,y:1880},1],
+ [245.4,'#rst-btn',0],
+ [247.9,'#rst-btn',1],
+ [250.6,null,{x:210,y:1880},0],
+ [251.0,null,{x:210,y:1880},1],
+ [252.0,null,{x:560,y:1640},0],
+ [269.6,null,{x:350,y:1880},0],
+ [270.0,null,{x:350,y:1880},1],
+ [272.4,'#lnk-res2',0],
+ [273.2,'#lnk-res2',1],
+ [279.0,'#row304',0],
+ [288.6,null,{x:210,y:1880},0],
+ [289.0,null,{x:210,y:1880},1],
+ [290.0,null,{x:560,y:1640},0]
+];
+
+/* 声音事件：消息提示、点击、敲门 */
+var SND=[];
+(function(){
+  for(var i=0;i<MAN.length;i++) if(MAN[i][1]==='t') SND.push([MAN[i][0],'msg']);
+  SND.push([95.2,'msg'],[95.8,'msg'],[96.4,'msg']);
+  for(var j=0;j<CUR.length;j++) if(CUR[j][3]===1) SND.push([CUR[j][0],'click']);
+  SND.push([87.0,'leave'],[91.4,'leave'],[146.6,'leave'],[160.4,'leave'],[322.0,'knock'],[44.4,'thud'],[278.4,'thud'],[250.2,'thud']);
+  SND.sort(function(a,b){return a[0]-b[0]});
+})();
+
+/* ---------- 状态推导 ---------- */
+function clockStr(t){
+  var s=T0+Math.floor(t*0.55); /* 剧内时间走得比片子慢一点 */
+  var h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,sec=s%60;
+  function p(n){return n<10?'0'+n:''+n}
+  return p(h)+':'+p(m);
+}
+function chatTime(t){
+  var s=T0+Math.floor(t*0.55);
+  var h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60,sec=s%60;
+  function p(n){return n<10?'0'+n:''+n}
+  return p(h)+':'+p(m)+':'+p(sec);
+}
+function lastEv(list,t){
+  var v=null;
+  for(var i=0;i<list.length;i++){ if(list[i][0]<=t) v=list[i]; }
+  return v;
+}
+function activeWin(t){
+  var e=lastEv(focusEv,t);
+  return e?e[1]:null;
+}
+function pageAt(t){
+  var e=lastEv(pageEv,t);
+  return e?e[1]:null;
+}
+
+/* ---------- DOM ---------- */
+var $=function(s){return document.querySelector(s)};
+var screenEl=$('#screen'), qqEl=$('#qq'), ieEl=$('#ie'), wangEl=$('#wang'),
+    viewerEl=$('#viewer'), photoEl=$('#photo'), qmsgs=$('#qmsgs'), wmsgs=$('#wmsgs'),
+    qtype=$('#qtype'), qinput=$('#qinput'), iepage=$('#iepage'), iestat=$('#iestat'),
+    urlEl=$('#url'), iett=$('#iett'), clockEl=$('#clock'), cursorEl=$('#cursor'),
+    imeEl=$('#ime'), darkEl=$('#dim'), blackEl=$('#black'),
+    xlfill=$('#xlfill'), xlpct=$('#xlpct');
+
+var AV='<svg viewBox="0 0 26 26"><ellipse cx="13" cy="15.5" rx="8" ry="9" fill="#1b1b1b"/><ellipse cx="13" cy="17.5" rx="5" ry="6" fill="#fff"/><circle cx="10" cy="10.5" r="2.4" fill="#fff"/><circle cx="16" cy="10.5" r="2.4" fill="#fff"/><circle cx="10" cy="10.5" r="1.1" fill="#111"/><circle cx="16" cy="10.5" r="1.1" fill="#111"/><path d="M11 13.4h4l-2 1.8z" fill="#f0a020"/></svg>';
+
+var sig='';
+
+function renderChat(host,t,data,meName,themName,first){
+  var out='', n=0, lastT=-99;
+  for(var i=0;i<data.length;i++){
+    var d=data[i];
+    if(d[0]>t) break;
+    n++; lastT=d[0];
+    var mine = d[1]==='m';
+    var body=d[2];
+    if(body.indexOf('http')===0){
+      body='<a class="lnk" id="lnk-shufei">'+esc(body)+'</a>';
+    } else if(body.indexOf('FILE:')===0){
+      body='<div class="fcard" id="wfile"><svg viewBox="0 0 40 46"><path d="M4 2h22l10 10v32H4z" fill="#fff" stroke="#7d8fa6" stroke-width="2"/><path d="M26 2v10h10" fill="#e3ebf4" stroke="#7d8fa6" stroke-width="2"/><rect x="9" y="20" width="22" height="16" fill="#6c8fb0"/><path d="M9 36l7-8 5 5 4-4 6 7z" fill="#3e5f80"/></svg>'
+        +'<div><div class="fn">'+esc(body.slice(5))+'</div><div class="fs">1.2 MB　<span class="lnk">打开</span>　<span class="lnk">另存为</span></div></div></div>';
+    } else {
+      body=esc(body);
+    }
+    out+='<div class="m'+(mine?' r':'')+'">'
+      +'<div class="av">'+AV+'</div>'
+      +'<div class="b"><div class="meta"><span class="nick">'+(mine?meName:themName)+'</span>'
+      +'<span class="ts">'+chatTime(d[0])+'</span></div>'
+      +'<div class="txt">'+body+'</div></div></div>';
+  }
+  var s=n+'|'+Math.round(t*2);
+  if(s!==host._sig){ host.innerHTML=out; host._sig=s; }
+  return {n:n,lastT:lastT};
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ---------- IE 页面 ---------- */
+function pageHTML(id,t){
+  var head='';
+  if(id==='blank') return '';
+
+  var banner='<div class="banner"><h1>松岚县棉纺厂家属院 · 生活缴费</h1>'
+    +'<p>物业服务中心　服务电话 0371-8827xxx　查询时间 8:00—18:00</p></div>'
+    +'<div class="ticker">通知：二号楼管网改造期间水费照常结算，如有疑问请到物业窗口核对原始底单。</div>';
+
+  if(id==='form'||id==='res'||id==='detail'||id==='nf'){
+    var val='';
+    if(t>typeStart){
+      var k=Math.min(typedText.length, Math.floor((t-typeStart)/((typeEnd-typeStart)/typedText.length))+1);
+      if(id==='form'||id==='nf') val=typedText.slice(0,k);
+      else val='302';
+    }
+    var body='<div class="wrap">'
+      +'<div class="formline"><span>楼号</span>'
+      +'<select><option>一号楼</option><option selected>二号楼</option><option>三号楼</option></select>'
+      +'<span>房号</span>'
+      +'<input id="homeno" value="'+val+'" readonly>'
+      +'<button class="gobtn" id="gobtn">查 询</button>'
+      +'<span style="font-size:20px;color:#666">（例：302）</span></div>';
+
+    if(id==='form'){
+      body+='<div class="hr"></div><div class="gray">本页仅显示当前在册住户的本月应缴金额。原始底单请到物业窗口查阅。</div>';
+      return banner+body+'</div>';
+    }
+    if(id==='nf'){
+      body+='<div class="result"><div class="big red">303　查无此户</div>'
+        +'<div style="margin-top:16px;font-size:23px;line-height:2">原登记水表 <b>017</b>。<br>'
+        +'该表当前登记于 <b>302</b> 户。</div></div>'
+        +'<div class="gray">如门牌有误，请由产权人携带缴费凭证到物业窗口办理分户核对。<br>'
+        +'<a>返回查询</a></div></div>';
+      return banner+body;
+    }
+    if(id==='res'){
+      body+='<div class="result"><div class="big">302</div>'
+        +'<div style="margin-top:14px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:SimHei;color:#b30000">16.00</span> 元</div>'
+        +'<div style="margin-top:10px;font-size:21px">缴费状态：<span style="color:#b30000">未缴</span>　出账日期 2009-04-15</div>'
+        +'<div class="gray"><a id="lnk-detail">展开用水明细 ▾</a></div></div></div>';
+      return banner+body;
+    }
+    if(id==='detail'){
+      body+='<div class="result"><div class="big">302</div>'
+        +'<div style="margin-top:14px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:SimHei;color:#b30000">16.00</span> 元</div>'
+        +'<table><tr><th style="width:34%">分摊来源</th><th>分摊前门牌</th><th style="text-align:right">金额</th></tr>'
+        +'<tr><td>水表 017</td><td>302 陆文英</td><td class="num">9.00 元</td></tr>'
+        +'<tr><td>水表 017</td><td>303 陈丽华</td><td class="num">7.00 元</td></tr>'
+        +'<tr><td colspan="2" style="color:#666">合计</td><td class="num"><b>16.00 元</b></td></tr></table>'
+        +'<div class="gray"><a id="lnk-hist">本表变更记录</a></div></div></div>';
+      return banner+body;
+    }
+  }
+  if(id==='hist'){
+    return banner+'<div class="wrap">'
+      +'<div style="font-size:26px;font-family:SimHei">水表 017　变更记录</div><div class="hr"></div>'
+      +'<div class="hist">'
+      +'<div><span class="t">2009-04-17 09:14</span><span class="arrow">重复登记自动归并　303 → 302</span></div>'
+      +'<div><span class="t">2009-04-15 09:02</span>本月出账　302 应缴 16.00 元</div>'
+      +'<div><span class="t">2009-03-16 20:41</span>本月出账　302 应缴 16.00 元</div>'
+      +'<div><span class="t">2009-02-16 19:55</span>本月出账　302 应缴 15.50 元</div>'
+      +'<div><span class="t">1998-06-11 00:00</span>该表末次停计（西头周转）　操作人：已归档</div>'
+      +'</div><div class="gray">变更记录不可修改。如对归并有异议，请携带两户原始缴费凭证办理分户核对。<br><br><a id="lnk-board">旧留言板</a></div>'
+      +'</div>';
+  }
+  if(id==='board'){
+    return banner+'<div class="wrap">'
+      +'<div style="font-family:SimHei;font-size:28px">旧留言板　&gt;　水表与抄表</div><div class="hr"></div>'
+      +'<div style="font-size:22px;line-height:2.5">'
+      +'<div>·　<a>105 的钥匙是不是换过</a>　<span style="color:#999;font-size:19px">黄师傅　2006-11-03</span></div>'
+      +'<div>·　<a>二号楼东头水压不稳，夜里没水</a>　<span style="color:#999;font-size:19px">老李　2007-08-12</span></div>'
+      +'<div>·　<a>关于共用表分摊的疑问</a>　<span style="color:#999;font-size:19px">匿名　2008-03-01</span></div>'
+      +'</div><div class="hr"></div>'
+      +'<div style="border:1px solid #ccc;background:#fafafa;padding:20px 24px;font-size:22px;line-height:2.05">'
+      +'<div style="font-family:SimHei;font-size:26px">105 的钥匙是不是换过</div>'
+      +'<div style="color:#999;font-size:18px;margin:6px 0 16px">黄师傅　2006-11-03 21:40</div>'
+      +'下班回来找不到门。我爸在屋里给我打电话，非说我走错楼了。<br><br>'
+      +'<span style="color:#1c5fa8">黄师傅（抄表）　2006-11-03 22:15</span><br>'
+      +'查表号。以前分摊的纸底单别丢，两户的编号都对上，就能撤回归并。<br><br>'
+      +'<span style="color:#1c5fa8">楼主　2006-11-04 08:02</span><br>'
+      +'找到了。还用的原来那把钥匙。'
+      +'</div>'
+      +'<div class="gray">下面有人问「门怎么会找不到」。最后一次回复是三年前，没有回音。<br><br>'
+      +'<a id="lnk-check">共用表分户核对</a></div>'
+      +'</div>';
+  }
+  if(id==='check'||id==='checked'){
+    var done = id==='checked';
+    var h2='<div class="wrap">'
+      +'<div style="font-family:SimHei;font-size:28px">共用表 017　分户凭证核对</div><div class="hr"></div>'
+      +'<div style="font-size:23px;line-height:2.6">'
+      +'凭证一　门牌 <b>302</b>　<input readonly value="0083" style="font:23px SimSun,serif;width:210px;padding:6px 10px;border:1px solid #7f9db9;background:#fff">'
+      +'<br>凭证二　门牌 <b>303</b>　<input readonly value="0217" style="font:23px SimSun,serif;width:210px;padding:6px 10px;border:1px solid #7f9db9;background:#fff">'
+      +'</div>';
+    if(!done){
+      h2+='<div style="margin-top:24px"><button class="gobtn" id="chk-btn">核 对</button></div>';
+    }else{
+      h2+='<div class="result"><div class="big">分户凭证核对通过</div>'
+        +'<div style="margin-top:12px;font-size:22px">凭证一　302　有效<br>凭证二　303　有效</div>'
+        +'<div style="margin-top:14px;font-size:22px;color:#444">操作范围：恢复此表归并前的门牌</div></div>'
+        +'<div style="margin-top:22px"><button class="gobtn" id="rst-btn">撤回归并</button></div>'
+        +'<div class="gray">撤回后，本表的历史分摊关系一并恢复，不可再次单独撤回。</div>';
+    }
+    return banner+h2+'</div>';
+  }
+  if(id==='restoring'){
+    return banner+'<div class="wrap">'
+      +'<div style="font-size:26px;font-family:SimHei">正在撤回，请稍候…</div>'
+      +'<div style="margin-top:22px;height:26px;border:1px solid #7f9db9;background:#f0f0f0">'
+      +'<div style="height:100%;background:#3b7fd4;width:'+Math.max(4,Math.min(100,(t-248.2)*50)).toFixed(0)+'%"></div></div>'
+      +'<div class="gray">正在更新门牌对应关系，请勿关闭页面。</div></div>';
+  }
+  if(id==='restored'){
+    return banner+'<div class="wrap">'
+      +'<div class="result"><div class="big">归并已撤回</div>'
+      +'<div style="margin-top:12px;font-size:23px">原门牌已恢复，请核对门牌信息。</div></div>'
+      +'<div class="gray"><a id="lnk-res2">返回查询 302</a>　|　<a>打印缴费单</a></div></div>';
+  }
+  if(id==='res2'){
+    return banner+'<div class="wrap">'
+      +'<div class="result"><div class="big">302</div>'
+      +'<div style="margin-top:12px;font-size:23px">本月应缴　<span style="font-size:34px;font-family:SimHei;color:#b30000">9.00</span> 元</div>'
+      +'<div style="margin-top:8px;font-size:21px">缴费状态：未缴　出账日期 2009-04-15</div></div>'
+      +'<table><tr><th style="width:46%">恢复后门牌</th><th>关联归并日期</th></tr>'
+      +'<tr><td>302</td><td>2009-04-17</td></tr>'
+      +'<tr><td>303</td><td>2009-04-17</td></tr>'
+      +'<tr id="row304" style="background:'+(t>278.4?'#fff3d6':'transparent')+'"><td style="font-family:SimHei">304</td><td style="color:#b30000">1998-06-11</td></tr>'
+      +'</table>'
+      +'<div class="gray">本表共 3 个门牌。如有异议请携带原始凭证到物业窗口核对。</div></div>';
+  }
+  return '';
+}
+
+var FOOT='<div class="pfoot">'
+  +'<b>常用链接</b>'
+  +'<a>物业公告</a>　|　<a>收费标准</a>　|　<a>报修登记</a>　|　<a>联系方式</a>　|　<a>站长信箱</a><br>'
+  +'<b>服务说明</b>'
+  +'本页数据每日 8:00 同步一次，以物业服务窗口的原始底单为准。<br>'
+  +'家属院二号楼管网改造期间，缴费查询如显示异常，请携原始凭证到东门物业窗口核对。<br>'
+  +'松岚县棉纺厂物业管理服务中心　地址：松岚县城关镇棉纺路 12 号　邮编：4735xx<br>'
+  +'建议使用 IE6.0 以上版本、1024×768 分辨率浏览'
+  +'</div>';
+
+function renderIE(t){
+  var p=pageAt(t);
+  if(t<pageOpen){ ieEl.classList.remove('on'); return; }
+  ieEl.classList.add('on');
+  var h=pageHTML(p,t);
+  if(p!=='blank') h+=FOOT;
+  if(iepage._sig!==p+'|'+Math.floor(t*4)){ iepage.innerHTML=h; iepage._sig=p+'|'+Math.floor(t*4); }
+  var u='http://wy.songlan.gov.cn/shufei/';
+  if(p==='nf'||p==='res'||p==='detail') u+='query.jsp?bld=2&room=302';
+  if(p==='hist') u+='change.jsp?meter=017';
+  urlEl.textContent=u;
+  if(p==='blank') iestat.textContent='正在打开网页…';
+  else if(p==='nf') iestat.textContent='完成';
+  else iestat.textContent='完成';
+}
+
+/* ---------- 照片 ---------- */
+photoEl.innerHTML='<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">'
+ +'<defs>'
+ +'<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8madd"/><stop offset="1" stop-color="#6b6355"/></linearGradient>'
+ +'<linearGradient id="wlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a89e8a"/><stop offset=".55" stop-color="#8e8471"/><stop offset="1" stop-color="#5f5748"/></linearGradient>'
+ +'<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57503f"/><stop offset="1" stop-color="#2a261d"/></linearGradient>'
+ +'<radialGradient id="flash" cx=".42" cy=".3" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>'
+ +'<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>'
+ +'<filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter>'
+ +'</defs>'
+ +'<g filter="url(#soft)">'
+ +'<rect width="800" height="1000" fill="url(#wlg)"/>'
+ /* 天花板 */
+ +'<rect x="0" y="0" width="800" height="120" fill="#6d6555"/>'
+ +'<ellipse cx="380" cy="70" rx="60" ry="26" fill="#f2ead4" opacity=".55"/>'
+ /* 地面 */
+ +'<path d="M0 1000 L0 800 L800 770 L800 1000 Z" fill="url(#fl)"/>'
+ +'<path d="M0 860 L800 826" stroke="#6a6252" stroke-width="2" opacity=".5"/>'
+ +'<path d="M0 930 L800 900" stroke="#6a6252" stroke-width="2" opacity=".4"/>'
+ /* 左：302 门 */
+ +'<rect x="60" y="150" width="250" height="700" fill="#3b3428"/>'
+ +'<rect x="76" y="164" width="218" height="686" fill="#8a7050"/>'
+ +'<rect x="76" y="164" width="218" height="686" fill="none" stroke="#5c4c34" stroke-width="4"/>'
+ +'<rect x="96" y="200" width="178" height="60" fill="#7a6246" opacity=".75"/>'
+ +'<rect x="96" y="300" width="178" height="60" fill="#7a6246" opacity=".6"/>'
+ +'<circle cx="268" cy="520" r="9" fill="#e8dcbe" opacity=".85"/>'
+ /* 302 门牌 */
+ +'<rect x="120" y="205" width="96" height="46" rx="3" fill="#1d4f8c"/>'
+ +'<text x="168" y="239" font-family="SimSun,serif" font-size="32" fill="#fff" text-anchor="middle">302</text>'
+ /* 右：墙面 */
+ +'<rect x="330" y="120" width="470" height="720" fill="#a2977f"/>'
+ +'<rect x="330" y="120" width="470" height="720" fill="url(#wlg)" opacity=".35"/>'
+ /* 门框位置残留的干净漆面 */
+ +'<rect x="352" y="168" width="230" height="660" fill="#b4a992" opacity=".55"/>'
+ +'<rect x="352" y="168" width="230" height="660" fill="none" stroke="#8d8270" stroke-width="3"/>'
+ /* 四颗螺丝孔 */
+ +'<circle cx="372" cy="196" r="5" fill="#4a4335"/><circle cx="562" cy="196" r="5" fill="#4a4335"/>'
+ +'<circle cx="372" cy="800" r="5" fill="#4a4335"/><circle cx="562" cy="800" r="5" fill="#4a4335"/>'
+ /* 电表箱 */
+ +'<rect x="620" y="150" width="140" height="180" fill="#8d8b80" stroke="#5d5b52" stroke-width="3"/>'
+ +'<circle cx="690" cy="240" r="42" fill="#c9c3ae" stroke="#6a685e" stroke-width="2"/>'
+ +'<path d="M690 240 L714 214" stroke="#3a382f" stroke-width="3"/>'
+ /* 墙裙 */
+ +'<rect x="330" y="700" width="470" height="140" fill="#4f5a4a" opacity=".55"/>'
+ +'<rect width="800" height="1000" fill="url(#flash)"/>'
+ +'</g>'
+ +'<rect width="800" height="1000" fill="#3a3630" opacity=".18"/>'
+ +'<rect width="800" height="1000" filter="url(#grain)" opacity=".34"/>'
+ +'<rect width="800" height="1000" fill="url(#flash)" opacity=".55"/>'
+ +'<rect width="800" height="1000" fill="#000" opacity=".12"/>'
+ +'</svg>';
+
+/* ---------- 光标解析 ---------- */
+var curCache={};
+function resolveXY(sel,fallback){
+  if(!sel) return fallback;
+  var el=document.querySelector(sel);
+  if(!el) return null;
+  var r=el.getBoundingClientRect(), s=screenEl.getBoundingClientRect();
+  var k=s.width/W;
+  return {x:(r.left-s.left)/k+r.width/k*0.35, y:(r.top-s.top)/k+r.height/k*0.62};
+}
+function cursorAt(t){
+  var prev=null,next=null;
+  for(var i=0;i<CUR.length;i++){
+    if(CUR[i][0]<=t) prev=CUR[i];
+    else { next=CUR[i]; break; }
+  }
+  if(!prev) return {x:640,y:1000,down:false};
+  var p=resolveXY(prev[1],prev[2])||{x:640,y:1000};
+  var down=prev[3]===1;
+  if(next){
+    var n=resolveXY(next[1],next[2]);
+    if(n){
+      var dt=next[0]-prev[0];
+      var u=Math.min(1,Math.max(0,(t-prev[0])/Math.max(.001,dt)));
+      u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+      /* 悬停前 0.25s 不移动，留出"瞄准" */
+      var hold=Math.max(0,(dt-0.35)/Math.max(.001,dt));
+      u=Math.min(1,Math.max(0,(u-hold)/(1-hold)));
+      return {x:p.x+(n.x-p.x)*u, y:p.y+(n.y-p.y)*u, down:false};
+    }
+  }
+  return {x:p.x,y:p.y,down:down};
+}
+
+/* ---------- 渲染 ---------- */
+function renderAt(t){
+  /* 黑场 */
+  var bo=0;
+  if(t<1.2) bo=1-t/1.2;
+  if(t>348.6) bo=Math.min(1,(t-348.6)/3.0);
+  blackEl.style.opacity=bo;
+
+  /* 壁纸呼吸（用不透明度而非缩放，避免文字重采样） */
+  var resp=0.5+0.5*Math.sin(t*0.55);
+
+  clockEl.textContent=clockStr(t);
+  var pct=(91.2+t/END*3.1);
+  xlfill.style.width=pct.toFixed(1)+'%';
+  xlpct.textContent=pct.toFixed(1)+'%';
+
+  /* 窗口显隐 */
+  var w=activeWin(t);
+  qqEl.classList.toggle('on', t>=qqFirst);
+  wangEl.classList.toggle('on', t>=wangFirst && t<wangLast);
+  qqEl.classList.toggle('act', w==='qq');
+  ieEl.classList.toggle('act', w==='ie');
+  wangEl.classList.toggle('act', w==='wang');
+  viewerEl.classList.toggle('act', w==='viewer');
+  viewerEl.classList.toggle('on', t>=97.6 && t<104.4);
+  qqEl.style.zIndex = w==='qq'?40:30;
+  wangEl.style.zIndex = w==='wang'?48:42;
+  ieEl.style.zIndex = w==='ie'?46:28;
+  viewerEl.style.zIndex = 60;
+
+  /* 任务栏按钮 */
+  $('#tq').classList.toggle('hot', t>=4.0 && t<11.0);
+  $('#tq').classList.toggle('act', w==='qq');
+  $('#ti').classList.toggle('act', w==='ie');
+
+  /* 聊天 */
+  var r=renderChat(qmsgs,t,MAN,'陆遥','小满');
+  /* 正在输入 */
+  var typing='';
+  for(var i=0;i<MAN.length;i++){
+    var d=MAN[i];
+    if(d[1]==='t' && d[0]-1.6<t && t<d[0]-0.05){ typing='小满 正在输入'; break; }
+  }
+  if(t>344) typing='小满 正在输入';
+  qtype.firstChild.textContent=typing;
+  qtype.style.visibility=typing?'visible':'hidden';
+
+  /* 阿遥输入框 */
+  qinput.textContent=inputAt(t);
+
+  renderChat(wmsgs,t,WANG,'陆遥','王姐');
+
+  /* IE */
+  renderIE(t);
+
+  /* 照片 */
+  var po = t<97.9?0 : Math.min(1,(t-97.9)/2.6);
+  photoEl.style.opacity=po;
+  photoEl.style.filter='saturate('+(0.72+0.1*po)+')';
+
+  /* 输入法 */
+  var imeOn = t>23.2 && t<24.3;
+  imeEl.classList.toggle('on', imeOn);
+  if(imeOn){
+    imeEl.style.left='300px';
+    imeEl.style.top='1470px';
+    imePin.innerHTML=IME_PINYIN;
+    var ch='';
+    for(var j=0;j<IME_CANDS.length;j++){
+      ch+='<b class="'+(j===IME_SEL?'sel':'')+'">'+(j+1)+'.'+IME_CANDS[j]+'</b>';
+    }
+    imeC.innerHTML=ch;
+  }
+
+  /* 光标 */
+  var c=cursorAt(t);
+  cursorEl.classList.toggle('on', t>3.0 && t<348);
+  cursorEl.classList.toggle('down', !!c.down);
+  cursorEl.style.left=(c.x-4)+'px';
+  cursorEl.style.top=(c.y-4)+'px';
+
+  /* 查无此户 的时刻：画面压暗一拍 */
+  var dim=0;
+  if(t>44.6&&t<47.2){
+    var u=(t-44.6)/2.6;
+    dim=0.30*Math.sin(u*Math.PI);
+  }
+  var ks=[322.0,322.34,323.25];
+  for(var q=0;q<ks.length;q++){
+    var dd=t-ks[q], len=q===2?0.55:0.22;
+    if(dd>=0&&dd<len) dim=Math.max(dim,(q===2?0.22:0.14)*(1-dd/len));
+  }
+  if(t>278.4&&t<281.4) dim=Math.max(dim,0.26*Math.sin((t-278.4)/3*Math.PI));
+  darkEl.style.opacity=dim.toFixed(3);
+}
+var imePin=$('#imepin'), imeC=$('#imec');
+
+/* 删掉不发的半句 */
+var DRAFTS=[
+  [161.2,164.6,'你的锁没'],
+  [317.0,320.4,'你那边门牌是303吧']
+];
+function inputAt(t){
+  for(var k=0;k<DRAFTS.length;k++){
+    var a=DRAFTS[k][0], b=DRAFTS[k][1], s=DRAFTS[k][2], mid=a+(b-a)*0.55;
+    if(t>=a&&t<b){
+      if(t<mid) return s.slice(0,Math.ceil(s.length*(t-a)/(mid-a)));
+      if(t<mid+0.7) return s;
+      return s.slice(0,Math.max(0,Math.floor(s.length*(1-(t-mid-0.7)/(b-mid-0.7)))));
+    }
+  }
+  for(var i=0;i<MAN.length;i++){
+    var d=MAN[i];
+    if(d[1]!=='m') continue;
+    var dur=Math.min(1.5,0.11*d[2].length+0.35);
+    if(t>=d[0]-dur && t<d[0]){
+      return d[2].slice(0,Math.ceil(d[2].length*(t-(d[0]-dur))/dur));
+    }
+  }
+  return '';
+}
+
+/* ---------- 声音（WebAudio 合成占位，正片替换为实录素材） ---------- */
+var AC=null, soundOn=false, hum=null;
+function ensureAC(){
+  if(AC) return AC;
+  try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; }
+  return AC;
+}
+function env(g,t0,a,peak,d){
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(peak,t0+a);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+a+d);
+}
+function tone(freq,t0,dur,type,vol){
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t0);
+  env(g,t0,0.005,vol||0.08,dur);
+  o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+dur+0.05);
+}
+function noiseHit(t0,dur,freq,vol){
+  var len=Math.floor(AC.sampleRate*dur), b=AC.createBuffer(1,len,AC.sampleRate), d=b.getChannelData(0);
+  for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+  var src=AC.createBufferSource(); src.buffer=b;
+  var f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=freq;
+  var g=AC.createGain(); g.gain.value=vol;
+  src.connect(f); f.connect(g); g.connect(AC.destination); src.start(t0);
+}
+function knockAt(t0,long){
+  noiseHit(t0,long?0.32:0.16,long?420:620,long?0.9:0.7);
+  tone(long?92:118,t0,long?0.28:0.12,'sine',long?0.22:0.16);
+}
+function playSnd(kind){
+  if(!soundOn||!ensureAC()) return;
+  var t0=AC.currentTime+0.01;
+  if(kind==='msg'){ tone(1318,t0,0.07,'square',0.025); tone(1760,t0+0.09,0.09,'square',0.022); }
+  else if(kind==='click'){ noiseHit(t0,0.025,3500,0.18); }
+  else if(kind==='leave'){ noiseHit(t0,0.5,260,0.35); noiseHit(t0+0.9,0.18,900,0.25); }
+  else if(kind==='thud'){ tone(46,t0,1.4,'sine',0.22); }
+  else if(kind==='knock'){ knockAt(t0,false); knockAt(t0+0.34,false); knockAt(t0+1.25,true); }
+}
+function startHum(){
+  if(!ensureAC()||hum) return;
+  var o=AC.createOscillator(), o2=AC.createOscillator(), g=AC.createGain();
+  o.frequency.value=58; o2.frequency.value=117; g.gain.value=0.018;
+  o.connect(g); o2.connect(g); g.connect(AC.destination); o.start(); o2.start();
+  hum={o:o,o2:o2,g:g};
+}
+function stopHum(){ if(hum){ hum.o.stop(); hum.o2.stop(); hum=null; } }
+function fireSounds(a,b){
+  if(b<a) return;
+  for(var i=0;i<SND.length;i++){ if(SND[i][0]>a && SND[i][0]<=b) playSnd(SND[i][1]); }
+}
+window.renderAt=function(t){ renderAt(t); };
+window.EP_END=END;
+
+/* ---------- 播放与缩放 ---------- */
+var playing=true, now=0, lastTs=0;
+var pp=$('#pp'), scrub=$('#scrub'), tcEl=$('#tc');
+
+function fmt(t){
+  var m=Math.floor(t/60), s=Math.floor(t%60);
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function fit(){
+  var r=$('#device').getBoundingClientRect();
+  screenEl.style.transform='scale('+(r.width/W)+')';
+}
+function tick(ts){
+  if(window.__frozen){ requestAnimationFrame(tick); return; }
+  if(!lastTs) lastTs=ts;
+  var dt=(ts-lastTs)/1000; lastTs=ts;
+  if(dt>0.25) dt=0.25;
+  if(playing){
+    var prev=now;
+    now+=dt;
+    if(now>=END){ now=0; }
+    else fireSounds(prev,now);
+  }
+  renderAt(now);
+  scrub.value=now;
+  tcEl.textContent=fmt(now)+' / '+fmt(END);
+  requestAnimationFrame(tick);
+}
+
+pp.addEventListener('click',function(){
+  playing=!playing;
+  pp.textContent=playing?'暂停':'播放';
+  lastTs=0;
+});
+scrub.addEventListener('input',function(){
+  now=parseFloat(scrub.value);
+  playing=false; pp.textContent='播放'; lastTs=0;
+  renderAt(now);
+});
+window.addEventListener('resize',fit);
+$('#snd').addEventListener('click',function(){
+  soundOn=!soundOn;
+  this.textContent=soundOn?'声音 开':'声音 关';
+  if(soundOn){ ensureAC(); if(AC&&AC.resume) AC.resume(); startHum(); } else stopHum();
+});
+
+if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  playing=false; pp.textContent='播放';
+}
+
+fit();
+renderAt(0);
+requestAnimationFrame(tick);
+
+})();
+</script>
+</body>
+</html>

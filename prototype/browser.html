@@ -1,89 +1,133 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>剧中浏览器样张</title>
-<!-- 剧中浏览器「网窗」：完全按 2009 年 XP 自带浏览器的版式自绘，不使用任何真实软件的图标、标志与名称。
-     ?site=home|result|snapshot|ba|news  内页由 sites.html 提供 -->
+<!-- 剧中浏览器「网窗」：按 Win7 自带浏览器那一版（标签页 + 命令栏 + 地址栏 + 搜索框）自绘，
+     不使用任何真实软件的名称、图标与标志。?site=home|result|snapshot|ba|news  内页由 sites.html 提供 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#3a6ea5}
-body{width:1100px;height:900px;padding:26px 38px;font:12px/1 "Noto Sans SC",sans-serif}
-.win{width:1024px;height:848px;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden;
-  box-shadow:0 0 0 1px #0831d9,0 10px 30px rgba(0,0,0,.45);background:#ece9d8}
-.tb{height:30px;flex:0 0 30px;display:flex;align-items:center;gap:7px;padding:0 5px 0 8px;
-  background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#06f 88%,#0055dd 100%);color:#fff;font:700 13px "Noto Sans SC",sans-serif;text-shadow:1px 1px #0f1089}
-.tb .ic{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bff4ff,#1d8bd8 60%,#0b4d93);box-shadow:inset 0 0 0 1px #fff4}
-.tb .tt{flex:1}
-.tb .b{width:21px;height:21px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#3c8cf7,#1b5fd8);position:relative}
-.tb .b.x{background:linear-gradient(#e7735b,#c1381a)}
-.tb .b.x::before,.tb .b.x::after{content:"";position:absolute;left:4px;top:9px;width:11px;height:2px;background:#fff;transform:rotate(45deg)}
-.tb .b.x::after{transform:rotate(-45deg)}
-.tb .b.mn::after{content:"";position:absolute;left:5px;bottom:4px;width:8px;height:3px;background:#fff}
-.tb .b.mx::after{content:"";position:absolute;left:4px;top:4px;width:11px;height:9px;border:1px solid #fff;border-top-width:3px}
-.menu{height:22px;flex:0 0 22px;display:flex;align-items:center;gap:16px;padding:0 8px;border-bottom:1px solid #fff;box-shadow:0 1px #aca899;font-size:12px}
-.menu .lg{margin-left:auto;width:36px;height:20px;background:#fff;border-left:1px solid #aca899;display:flex;align-items:center;justify-content:center}
-.tools{height:40px;flex:0 0 40px;display:flex;align-items:center;gap:2px;padding:0 4px;border-bottom:1px solid #fff;box-shadow:0 1px #aca899}
-.btn{display:flex;align-items:center;gap:4px;padding:3px 5px;font-size:12px;color:#000}
-.btn.dis{color:#aca899}
-.sep{width:1px;height:28px;background:#aca899;box-shadow:1px 0 #fff;margin:0 4px}
-.circ{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.back{background:radial-gradient(circle at 40% 30%,#9df58d,#2b9a19 70%)}
-.fwd{background:radial-gradient(circle at 40% 30%,#ddd,#9a9a9a 70%)}
-.circ::after{content:"";border:6px solid transparent}
-.back::after{border-right:8px solid #fff;margin-left:-6px}
-.fwd::after{border-left:8px solid #fff;margin-right:-6px}
-.sq{width:20px;height:20px;border-radius:3px}
-.addr{height:26px;flex:0 0 26px;display:flex;align-items:center;gap:5px;padding:0 4px;border-bottom:1px solid #fff;box-shadow:0 1px #aca899}
-.addr .box{flex:1;height:20px;background:#fff;border:1px solid #7f9db9;display:flex;align-items:center;gap:4px;padding:0 3px;font-size:12px;white-space:nowrap;overflow:hidden}
-.addr .pg{width:14px;height:14px;background:linear-gradient(#fff,#cfe0f8);border:1px solid #6b8fc4}
-.addr .go{display:flex;align-items:center;gap:3px;padding:0 6px}
-.addr .go i{width:14px;height:14px;background:linear-gradient(#7fd860,#2f9a1b);border-radius:2px}
-.addr .dd{width:16px;height:18px;background:linear-gradient(#c3d8fb,#9ab9ef);border-left:1px solid #7f9db9}
-.view{flex:1;min-height:0;background:#fff;border:1px solid #7f9db9;border-width:1px 0;position:relative;overflow:hidden}
+html,body{margin:0;background:#14304c}
+body{width:1100px;height:900px;padding:26px 38px;font:12px/1 "Noto Sans SC",sans-serif;
+  background:radial-gradient(70% 44% at 72% 18%,rgba(255,226,186,.18),transparent 62%),
+             linear-gradient(168deg,#12385c 0%,#1a4f79 26%,#24648f 46%,#1b4a70 68%,#0d2b45 100%)}
+.win{width:1024px;height:848px;display:flex;flex-direction:column;border-radius:7px 7px 0 0;overflow:hidden;
+  background:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.42),0 0 0 2px rgba(0,0,0,.28),0 12px 34px rgba(0,0,0,.6)}
+
+/* 标题栏：Aero 玻璃，深色字带白晕 */
+.tb{height:26px;flex:0 0 26px;display:flex;align-items:center;gap:6px;padding:0 4px 0 7px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.38) 44%,rgba(228,242,255,.32) 45%,rgba(208,230,252,.48) 100%),
+    linear-gradient(180deg,rgba(158,198,238,.42),rgba(112,158,208,.48));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(255,255,255,.40)}
+.tb .ic{width:14px;height:14px;border-radius:3px;background:linear-gradient(180deg,#8fd4ff,#2f7fc8);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.tb .tt{flex:1;font:12px/1 "Noto Sans SC",sans-serif;color:#1a1a1a;font-weight:400;
+  text-shadow:0 0 6px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.75);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .b{width:26px;height:19px;border-radius:3px;display:block;position:relative}
+.tb .b::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:#2b3642;opacity:.88}
+.tb .b.mn::after{width:9px;height:1.6px;margin-top:3px}
+.tb .b.mx::after{width:8px;height:6px;border:1.6px solid #2b3642;background:transparent}
+.tb .b.x::before,.tb .b.x::after{content:"";position:absolute;left:50%;top:50%;
+  width:10px;height:1.6px;background:#2b3642;opacity:.88}
+.tb .b.x::after{transform:translate(-50%,-50%) rotate(45deg)}
+.tb .b.x::before{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* 标签页行：左标签，右命令 */
+.tabs{height:28px;flex:0 0 28px;display:flex;align-items:flex-end;gap:3px;padding:0 10px;
+  background:linear-gradient(180deg,rgba(233,241,250,.96),rgba(205,221,238,.96));
+  border-bottom:1px solid #9db2c7}
+.tab{display:flex;align-items:center;gap:5px;height:22px;padding:0 7px;max-width:420px;
+  border-radius:4px 4px 0 0;border:1px solid #9db2c7;border-bottom:none;
+  background:linear-gradient(180deg,#fff,#f0f6fb);color:#18222e;white-space:nowrap;overflow:hidden}
+.tab i{font-style:normal;opacity:.55;margin-left:3px}
+.tabnew{width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  color:#41505f;opacity:.6;font-size:13px}
+.cmds{margin-left:auto;display:flex;align-items:center;gap:12px;padding-bottom:6px;
+  font-size:11px;color:#2f3d4c}
+.cmds span{white-space:nowrap}
+
+/* 地址栏行 */
+.addr{height:32px;flex:0 0 32px;display:flex;align-items:center;gap:6px;padding:0 8px;
+  background:linear-gradient(180deg,#f8fbfe,#e1ebf5);border-bottom:1px solid #a9bccd}
+.btn{display:flex;align-items:center;gap:4px;height:24px;border-radius:3px;padding:0 5px;
+  font-size:11px;color:#31404f}
+.btn.dis{opacity:.42}
+.circ{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 40% 30%,#dff0ff,#2f7fc8 72%)}
+.circ::after{content:"";border:4px solid transparent}
+.back::after{border-right:5px solid #fff;margin-left:-4px}
+.fwd::after{border-left:5px solid #fff;margin-right:-4px}
+.sq{width:14px;height:14px;border-radius:2px;display:block}
+.addr .box{flex:1;min-width:0;height:24px;background:#fff;border:1px solid #7f9db9;
+  display:flex;align-items:center;gap:5px;padding:0 5px;font-size:12px;white-space:nowrap;overflow:hidden}
+.addr .box .pg{width:12px;height:12px;flex:0 0 12px;background:linear-gradient(#dfeaf8,#a8c2e0);border:1px solid #6b8fc4}
+.addr .box .u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.addr .box .cr{flex:0 0 auto;width:0;height:0;border-left:4px solid transparent;
+  border-right:4px solid transparent;border-top:5px solid #54636f}
+.search{display:flex;align-items:center;flex:0 0 auto}
+.search .sbox{width:150px;height:24px;background:#fff;border:1px solid #7f9db9;border-right:none;
+  display:flex;align-items:center;padding:0 6px;font-size:11px;color:#8a97a4}
+.search .sbtn{height:26px;display:flex;align-items:center;padding:0 9px;font-size:11px;color:#22303e;
+  background:linear-gradient(180deg,#fdfefe,#e3ecf6);border:1px solid #7f9db9}
+
+.view{flex:1;min-height:0;background:#fff;position:relative;overflow:hidden}
 .view iframe{border:0;width:1024px;height:768px;display:block}
-.status{height:22px;flex:0 0 22px;display:flex;align-items:center;padding:0 4px;gap:4px;font-size:12px}
-.status .c{flex:1;border:1px solid #aca899;border-color:#aca899 #fff #fff #aca899;height:18px;display:flex;align-items:center;padding:0 4px}
-.status .s{width:26px;height:18px;border:1px solid #aca899;border-color:#aca899 #fff #fff #aca899}
-.status .z{width:150px;height:18px;border:1px solid #aca899;border-color:#aca899 #fff #fff #aca899;display:flex;align-items:center;gap:4px;padding:0 4px}
-.status .z i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe7ff,#2b87d0)}
+
+/* 状态栏 */
+.status{height:26px;flex:0 0 26px;display:flex;align-items:center;padding:0 9px;gap:10px;
+  background:linear-gradient(180deg,#eef4fa,#e0e9f3);border-top:1px solid #a9bccd;
+  font-size:11px;color:#41505f}
+.status .c{flex:1;white-space:nowrap;overflow:hidden}
+.status .z{display:flex;align-items:center;gap:5px;padding-right:9px;border-right:1px solid #b9c8d6}
+.status .z i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd0f0,#1f4e7c 72%)}
+.status .p{opacity:.85}
+
 .ann{position:absolute;background:#e07a1f;color:#fff;font:700 13px "Noto Sans SC",sans-serif;padding:3px 7px;border-radius:3px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .ann::after{content:"";position:absolute;border:6px solid transparent}
 .ann.u::after{border-bottom-color:#e07a1f;top:-12px;left:14px}
 .ann.d::after{border-top-color:#e07a1f;bottom:-12px;left:14px}
 </style></head><body>
 <div class="win">
-  <div class="tb"><span class="ic"></span><span class="tt" id="tt">摆渡一下，你就知道 - 网窗浏览器</span><span class="b mn"></span><span class="b mx"></span><span class="b x"></span></div>
-  <div class="menu"><span>文件(F)</span><span>编辑(E)</span><span>查看(V)</span><span>收藏(A)</span><span>工具(T)</span><span>帮助(H)</span><span class="lg"><span class="circ" style="width:14px;height:14px;background:radial-gradient(circle at 35% 35%,#bff4ff,#1d8bd8 60%,#0b4d93)"></span></span></div>
-  <div class="tools">
-    <span class="btn"><span class="circ back"></span>后退</span><span class="btn dis"><span class="circ fwd"></span></span>
-    <span class="btn"><span class="sq" style="background:linear-gradient(#fff,#ddd);border:1px solid #888;position:relative"><span style="position:absolute;inset:4px;background:linear-gradient(45deg,transparent 42%,#c33 42%,#c33 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#c33 42%,#c33 58%,transparent 58%)"></span></span></span>
-    <span class="btn"><span class="sq" style="background:linear-gradient(#fff,#ddd);border:1px solid #888;position:relative"><span style="position:absolute;inset:4px;border:2px solid #2b7b1d;border-radius:50%;border-right-color:transparent"></span></span></span>
-    <span class="btn"><span class="sq" style="background:linear-gradient(#ffe39a,#d9a12c);border:1px solid #9a6a10"></span></span>
-    <span class="sep"></span>
-    <span class="btn"><span class="sq" style="background:radial-gradient(circle at 40% 40%,#fff 30%,#88a 32%,#88a 46%,transparent 48%)"></span>搜索</span>
-    <span class="btn"><span class="sq" style="background:linear-gradient(#ffe86b,#e0a800);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)"></span>收藏夹</span>
-    <span class="btn"><span class="sq" style="background:radial-gradient(circle,#6fbf4a 30%,#2a8c1e 70%)"></span></span>
-    <span class="sep"></span>
-    <span class="btn"><span class="sq" style="background:linear-gradient(#fff,#e4e4e4);border:1px solid #888"></span></span>
-    <span class="btn"><span class="sq" style="background:linear-gradient(#cfe0f8,#7fa2d8);border:1px solid #4a6fa8"></span></span>
+  <div class="tb"><span class="ic"></span><span class="tt" id="tt">摆渡一下，你就知道 · 网窗</span>
+    <span class="b mn"></span><span class="b mx"></span><span class="b x"></span></div>
+
+  <div class="tabs">
+    <div class="tab"><span id="tabtt">摆渡一下，你就知道</span><i>×</i></div>
+    <div class="tabnew">+</div>
+    <div class="cmds"><span>主页</span><span>RSS</span><span>打印</span><span>页面</span><span>工具</span><span>帮助</span></div>
   </div>
-  <div class="addr"><span>地址(D)</span><div class="box"><span class="pg"></span><span id="url">http://www.duchuan.cn/</span></div><span class="dd"></span><span class="go"><i></i>转到</span><span style="color:#000;margin-left:6px">链接 »</span></div>
+
+  <div class="addr">
+    <span class="btn"><span class="circ back"></span>后退</span>
+    <span class="btn dis"><span class="circ fwd"></span>前进</span>
+    <div class="box"><span class="pg"></span><span class="u" id="url">http://www.duchuan.cn/</span><span class="cr"></span></div>
+    <span class="btn"><span class="sq" style="background:radial-gradient(circle at 40% 30%,#dff0ff,#2f7fc8 72%);position:relative"><span style="position:absolute;inset:3px;border:1.6px solid #fff;border-radius:50%;border-right-color:transparent"></span></span>刷新</span>
+    <span class="btn dis"><span class="sq" style="background:radial-gradient(circle at 40% 30%,#f6d9d2,#c85a3c 72%);position:relative"><span style="position:absolute;inset:3px;border:1.6px solid #fff;border-radius:50%;border-bottom-color:transparent"></span></span>停止</span>
+    <div class="search"><div class="sbox">摆渡搜索</div><div class="sbtn">搜索</div></div>
+  </div>
+
   <div class="view"><iframe id="fr" src="about:blank" scrolling="no"></iframe></div>
-  <div class="status"><span class="c" id="st">完成</span><span class="s"></span><span class="s"></span><span class="z"><i></i>Internet</span></div>
+
+  <div class="status"><span class="c" id="st">完成</span>
+    <span class="z"><i></i>Internet</span><span class="p">100%</span></div>
 </div>
 <div id="anns"></div>
 <script>
 var site=(location.search.match(/site=(\w+)/)||[])[1]||'home';
 var M={
- home:['http://www.duchuan.cn/','摆渡一下，你就知道 - 网窗浏览器'],
- result:['http://www.duchuan.cn/s?wd=%CB%C9%E1%B0+%C3%DE%B7%C4%B3%A7','摆渡搜索_松岚 棉纺厂 二号楼 304 - 网窗浏览器'],
- snapshot:['http://cache.duchuan.cn/c?m=9f65cb4a8c8507ed4fece7631046893b4c4380143fd3d1027fa3c215cc79','西头周转房 1998 年 6 月清点情况说明 - 网窗浏览器'],
- ba:['http://ba.duchuan.cn/f?kz=113260417','105 的钥匙是不是换过_松岚吧_摆渡吧 - 网窗浏览器'],
- news:['http://news.xinlanw.cn/s/2009-04-17/142317.shtml','松岚县棉纺厂旧院启动房屋交接_新澜网 - 网窗浏览器']
+ home:['http://www.duchuan.cn/','摆渡一下，你就知道'],
+ result:['http://www.duchuan.cn/s?wd=%CB%C9%E1%B0+%C3%DE%B7%C4%B3%A7','摆渡搜索_松岚 棉纺厂 二号楼 304'],
+ snapshot:['http://cache.duchuan.cn/c?m=9f65cb4a8c8507ed4fece7631046893b4c4380143fd3d1027fa3c215cc79','西头周转房 1998 年 6 月清点情况说明'],
+ ba:['http://ba.duchuan.cn/f?kz=113260417','105 的钥匙是不是换过_松岚吧_摆渡吧'],
+ news:['http://news.xinlanw.cn/s/2009-04-17/142317.shtml','松岚县棉纺厂旧院启动房屋交接_新澜网']
 };
 var m=M[site]||M.home;
 document.getElementById('url').textContent=m[0];
-document.getElementById('tt').textContent=m[1];
+document.getElementById('tt').textContent=m[1]+' · 网窗';
+document.getElementById('tabtt').textContent=m[1];
 document.getElementById('fr').src='sites.html?p='+site;
 var A={
  home:[],

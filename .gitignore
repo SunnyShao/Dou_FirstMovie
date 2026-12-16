@@ -10,3 +10,6 @@ node_modules/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 验收截图
+_shots/

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>剧中网站样张</title>
+<!-- 剧中虚构网站的样张。?p=home | result | snapshot | ba | news
+     字体全部用可商用的思源（Noto）字体。正片不得出现真实品牌名、标志与域名。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@400;700&display=swap">
+<style>
+:root{--link:#0000cc;--visited:#551a8b;--green:#008000;--gray:#666;--hl:#c60a00;
+  --sans:"Noto Sans SC","Source Han Sans SC",sans-serif;--serif:"Noto Serif SC","Source Han Serif SC",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000}
+body{width:1024px;height:768px;overflow:hidden;font:13px/1.55 var(--sans)}
+a{color:var(--link)}
+.hide{display:none}
+
+/* ---------- 摆渡 标志（原创：一叶小船 + 字标，配色与任何真实搜索引擎区分） ---------- */
+.logo{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.logo svg{display:block}
+.logo b{font:700 38px/1 var(--serif);color:#0b5d63;letter-spacing:2px}
+.logo i{font:italic 700 15px/1 var(--sans);color:#e07a1f;margin-left:2px;align-self:flex-end;padding-bottom:4px}
+.logo.sm b{font-size:24px}.logo.sm i{font-size:11px;padding-bottom:2px}
+
+/* 首页 */
+#home{padding-top:44px;text-align:center}
+#home .top{position:absolute;right:12px;top:6px;font-size:12px}
+.nav{font-size:14px;margin:56px 0 6px;display:flex;gap:22px;justify-content:center;transform:translateX(-46px)}
+.nav b{font-weight:700}
+.sbox{display:flex;gap:4px;justify-content:center;align-items:center}
+.sbox input{width:430px;height:28px;border:2px solid #3b6e72;font:15px var(--sans);padding:0 6px}
+.sbox button{height:28px;padding:0 12px;font:14px var(--sans);background:linear-gradient(#fbfbfb,#dedede);border:1px solid #8a8a8a;border-radius:2px}
+.sbox .side{font-size:12px;line-height:1.35;text-align:left;margin-left:4px}
+.quick{margin-top:40px;font-size:14px}
+.foot{margin-top:96px;font-size:12px;line-height:2}
+.foot .c{color:#7a7aa8}
+
+/* 结果页 */
+#result .hd{display:flex;align-items:flex-end;gap:14px;padding:10px 10px 6px}
+#result .hd .nav2{font-size:14px;display:flex;gap:14px;margin-bottom:6px}
+#result .bar{background:#e8eefa;border-top:1px solid #c9d7f1;font-size:12px;padding:3px 10px;display:flex;justify-content:space-between}
+.res{display:flex;gap:30px;padding:8px 10px}
+.list{width:520px}
+.item{margin:0 0 15px}
+.item .t{font-size:16px;line-height:1.3}
+.item .t em,.item .d em{color:var(--hl);font-style:normal}
+.item .d{font-size:13px;line-height:1.55;margin:2px 0}
+.item .u{color:var(--green);font-size:13px}
+.item .u a{color:var(--gray)}
+.item.gone .t a{color:#7a7a7a}
+.ad{width:260px;font-size:13px;border-left:1px solid #e0e0e0;padding-left:14px}
+.ad h4{margin:0 0 8px;font:14px var(--sans);color:#666}
+.pager{font-size:14px;margin-top:6px}
+.mark{outline:2px solid #e07a1f;outline-offset:2px;background:#fff6e8}
+
+/* 快照页 */
+#snapshot .snaphd{background:#fffbe6;border-bottom:1px solid #e3d79a;padding:8px 12px;font-size:12px;line-height:1.7;color:#333}
+#snapshot .snaphd b{color:#000}
+#snapshot .body{padding:16px 22px;font:14px/1.9 var(--serif)}
+#snapshot h2{font:700 20px var(--serif);margin:0 0 6px}
+
+/* 摆渡吧 */
+#ba .hd{display:flex;align-items:center;gap:18px;padding:10px 14px;border-bottom:1px solid #ddd}
+#ba .bname{font:700 20px var(--sans);color:#0b5d63}
+#ba .crumb{font-size:12px;color:#666;padding:6px 14px}
+#ba .thread{margin:0 14px;border:1px solid #cfdbe0}
+#ba .th{background:#eef5f6;padding:8px 12px;font:700 15px var(--sans);border-bottom:1px solid #cfdbe0}
+.floor{display:flex;border-bottom:1px solid #e3e3e3}
+.floor .who{width:130px;background:#f7fafa;padding:10px;font-size:12px;color:#0b5d63;border-right:1px solid #e3e3e3}
+.floor .who .av{width:56px;height:56px;background:#d6e4e6;border:1px solid #b9cfd2;display:flex;align-items:center;justify-content:center;font:700 22px var(--serif);color:#527a7f;margin-bottom:6px}
+.floor .txt{flex:1;padding:10px 14px;font-size:14px;line-height:1.8}
+.floor .meta{font-size:12px;color:#888;margin-top:8px;display:flex;justify-content:space-between}
+
+/* 新澜新闻 */
+#news .hd{display:flex;align-items:center;gap:16px;padding:8px 12px;background:#fff;border-bottom:3px solid #b8241c}
+#news .nl{font:700 26px var(--serif);color:#b8241c;letter-spacing:2px}
+#news .nl small{font:12px var(--sans);color:#666;letter-spacing:0;margin-left:6px}
+#news .chs{font-size:13px;display:flex;gap:12px}
+#news .art{width:640px;margin:18px auto}
+#news h1{font:700 24px/1.4 var(--serif);text-align:center;margin:0 0 6px}
+#news .src{text-align:center;font-size:12px;color:#666;border-bottom:1px solid #ddd;padding-bottom:8px}
+#news p{font:15px/2 var(--serif);text-indent:2em;margin:10px 0}
+#news .cmt{text-align:right;font-size:13px}
+</style></head><body>
+
+<!-- ========== 首页 ========== -->
+<div id="home" class="hide">
+  <div class="top"><a href="#">登录</a></div>
+  <a class="logo" href="#">
+    <svg width="58" height="40" viewBox="0 0 58 40"><path d="M4 24h50l-8 10H13z" fill="#0b5d63"/><path d="M29 4v20" stroke="#0b5d63" stroke-width="3"/><path d="M31 6l14 16H31z" fill="#e07a1f"/><path d="M2 37c6-3 12 3 18 0s12-3 18 0 12 3 18 0" stroke="#7fb3b8" stroke-width="2" fill="none"/></svg>
+    <b>摆渡</b>
+  </a>
+  <div class="nav"><a href="#">新闻</a><b>网页</b><a href="#">摆渡吧</a><a href="#">问问</a><a href="#">MP3</a><a href="#">图片</a><a href="#">视频</a></div>
+  <div class="sbox"><input value=""><button>摆渡一下</button><div class="side"><a href="#">设置</a><br><a href="#">高级</a></div></div>
+  <div class="quick"><a href="#">空间</a>　<a href="#">网址大全</a>　|　<a href="#">更多&gt;&gt;</a></div>
+  <div class="foot"><a href="#">把摆渡设为主页</a><br><a href="#">加入摆渡推广</a> | <a href="#">搜索风向榜</a> | <a href="#">关于摆渡</a><br><span class="c">&copy;2009 www.duchuan.cn　<a href="#">使用摆渡前必读</a>　松ICP备09000417号</span></div>
+</div>
+
+<!-- ========== 结果页 ========== -->
+<div id="result" class="hide">
+  <div class="hd">
+    <a class="logo sm" href="#"><svg width="38" height="27" viewBox="0 0 58 40"><path d="M4 24h50l-8 10H13z" fill="#0b5d63"/><path d="M29 4v20" stroke="#0b5d63" stroke-width="3"/><path d="M31 6l14 16H31z" fill="#e07a1f"/></svg><b>摆渡</b></a>
+    <div>
+      <div class="nav2"><a href="#">新闻</a><b>网页</b><a href="#">摆渡吧</a><a href="#">问问</a><a href="#">MP3</a><a href="#">图片</a><a href="#">视频</a></div>
+      <div class="sbox" style="justify-content:flex-start"><input value="松岚 棉纺厂 二号楼 304" style="width:380px"><button>摆渡一下</button><button>结果中找</button></div>
+    </div>
+  </div>
+  <div class="bar"><span><a href="#">把摆渡设为主页</a></span><span>摆渡一下，找到相关网页约 3,870 篇，用时 0.031 秒</span></div>
+  <div class="res"><div class="list">
+    <div class="item"><div class="t"><a href="#"><em>松岚</em>县<em>棉纺厂</em>家属院 · 生活缴费</a></div>
+      <div class="d">物业服务中心 本月应缴查询 楼号 房号 ……<em>二号楼</em>管网改造期间水费照常结算，如有疑问请到物业窗口核对原始底单……</div>
+      <div class="u">www.slmfwy.cn/shufei/ 12K 2009-4-17 - <a href="#">摆渡快照</a></div></div>
+    <div class="item gone mark"><div class="t"><a href="#"><em>棉纺厂</em>西头周转房 1998 年清点情况说明</a></div>
+      <div class="d">……6 月 11 日夜……<em>二号楼</em>西头 302 至 <em>304</em> 按底册确认已迁出，首次回查范围……</div>
+      <div class="u">www.slmfwy.cn/gonggao/1998... 8K 2009-3-2 - <a href="#">摆渡快照</a>　<span style="color:#c60a00">（原网页已删除）</span></div></div>
+    <div class="item"><div class="t"><a href="#"><em>松岚</em>吧_摆渡吧</a></div>
+      <div class="d"><em>松岚</em>吧共有主题 2,316 个，帖子 41,557 篇。※ 【求助】<em>棉纺厂</em>家属院水费怎么一直多两块</div>
+      <div class="u">ba.duchuan.cn/f?kw=松岚 2009-4-16</div></div>
+    <div class="item"><div class="t"><a href="#"><em>松岚</em>县城关镇 旧城改造 房屋交接公示</a></div>
+      <div class="d">……<em>棉纺厂</em>旧院 自 2009 年 4 月 17 日起开展房屋交接预录入，4 月 24 日统一审核……</div>
+      <div class="u">zf.songlan.gov.cn/gs/0417.htm 6K 2009-4-15 - <a href="#">摆渡快照</a></div></div>
+    <div class="pager">1 <a href="#">2</a> <a href="#">3</a> <a href="#">4</a> <a href="#">5</a> <a href="#">下一页&gt;</a></div>
+  </div>
+  <div class="ad"><h4>相关搜索</h4><a href="#">松岚县 棉纺厂 拆迁</a><br><a href="#">共用水表 分摊</a><br><a href="#">房屋交接 并列留档</a><br><a href="#">查无此户 什么意思</a></div></div>
+</div>
+
+<!-- ========== 快照页 ========== -->
+<div id="snapshot" class="hide">
+  <div class="snaphd">这是 <a href="#">www.slmfwy.cn/gonggao/1998_0612.htm</a> 的摆渡快照。摆渡和网页 www.slmfwy.cn/gonggao/1998_0612.htm 的作者无关，不对其内容负责。<br>
+  摆渡快照谨为网络故障时之索引，不代表被搜索网站的即时页面。<b>快照日期：2009-3-2</b>　以下关键词已高亮：<span style="background:#ff6">棉纺厂</span> <span style="background:#aff">304</span></div>
+  <div class="body"><h2>西头周转房 1998 年 6 月清点情况说明</h2>
+  <span style="background:#ff6">棉纺厂</span>后勤科：6 月 11 日夜间暴雨，值班室按住宿底册逐户确认。二号楼西头 302、303、<span style="background:#aff">304</span> 按底册确认已迁出，不列入首次回查范围。……经办：赵　　复核：（空）</div>
+</div>
+
+<!-- ========== 摆渡吧帖子 ========== -->
+<div id="ba" class="hide">
+  <div class="hd"><a class="logo sm" href="#"><svg width="38" height="27" viewBox="0 0 58 40"><path d="M4 24h50l-8 10H13z" fill="#0b5d63"/><path d="M29 4v20" stroke="#0b5d63" stroke-width="3"/><path d="M31 6l14 16H31z" fill="#e07a1f"/></svg><b>摆渡</b></a><span class="bname">松岚吧</span>
+    <div class="sbox"><input value="" style="width:300px;height:24px"><button style="height:24px">进入吧</button></div></div>
+  <div class="crumb">摆渡吧 &gt; 地区 &gt; 松岚吧 &gt; 浏览帖子</div>
+  <div class="thread"><div class="th">105 的钥匙是不是换过</div>
+    <div class="floor"><div class="who"><div class="av">黄</div>黄师傅抄表<br>一级</div><div class="txt">下班回来找不到门。我爸在屋里给我打电话，非说我走错楼了。<div class="meta"><span>1楼　2006-11-03 21:40</span><span><a href="#">回复</a>　<a href="#">只看楼主</a></span></div></div></div>
+    <div class="floor"><div class="who"><div class="av">黄</div>黄师傅抄表<br>一级</div><div class="txt">查表号。以前分摊的纸底单别丢，两户的编号都对上，就能撤回归并。<div class="meta"><span>2楼　2006-11-03 22:15</span><span><a href="#">回复</a></span></div></div></div>
+    <div class="floor"><div class="who"><div class="av">?</div>匿名<br>&nbsp;</div><div class="txt">门怎么会找不到？<div class="meta"><span>4楼　2006-11-05 10:02</span><span><a href="#">回复</a></span></div></div></div>
+  </div>
+</div>
+
+<!-- ========== 新澜新闻 ========== -->
+<div id="news" class="hide">
+  <div class="hd"><span class="nl">新澜网<small>xinlanw.cn</small></span><div class="chs"><a href="#">新闻</a><a href="#">体育</a><a href="#">娱乐</a><a href="#">财经</a><a href="#">科技</a><a href="#">房产</a></div></div>
+  <div class="art"><h1>松岚县棉纺厂旧院启动房屋交接 预计月底完成审核</h1>
+  <div class="src">2009年04月17日 14:23　来源：松岚晚报</div>
+  <p>本报讯 记者从县房屋交接工作组获悉，城关镇棉纺厂旧院自今日起开展房屋交接预录入，住户可通过物业缴费页面核对门牌与水表信息。</p>
+  <p>工作组表示，对门牌或分摊关系有异议的住户，可携带原始缴费凭证到窗口办理核对。4 月 24 日将统一审核。</p>
+  <div class="cmt"><a href="#">我要评论(12)</a></div></div>
+</div>
+
+<script>
+var p=(location.search.match(/p=(\w+)/)||[])[1]||'home';
+var el=document.getElementById(p); if(el) el.classList.remove('hide');
+</script>
+</body></html>

@@ -1,6 +1,6 @@
 <title>查无此户 · 桌面原型</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="一个用于《查无此户》短剧的桌面引擎原型。画面是一台 2009 年的 Windows XP 电脑，QQ 聊天窗口和 IE 缴费页面在 1080×1920 的竖屏里自动播放开场两分半：偷菜、钥匙、七块钱水费、查无此户、楼道照片。带时间轴拖动和播放暂停，用来检验字体、窗口比例与阅读节奏。同题材的规则怪谈短剧、中文桌面电影、QQ 聊天叙事。">
+<meta name="claude:search" content="一个用于《查无此户》短剧的桌面引擎原型。画面是一台 2009 年风格的电脑，OO 聊天窗口和网窗缴费页面在 1080×1920 的竖屏里自动播放开场两分半：偷菜、钥匙、七块钱水费、查无此户、楼道照片。带时间轴拖动和播放暂停，用来检验字体、窗口比例与阅读节奏。同题材的规则怪谈短剧、中文桌面电影、OO 聊天叙事。">
 <style>
 :root{
   --bg:#0b0c0f;
@@ -85,7 +85,7 @@ body{
 .ico span{font:20px/1.2 "SimSun","宋体",serif;color:#eef4fa;text-shadow:0 1px 2px rgba(0,0,0,.85);
   white-space:nowrap;letter-spacing:.02em}
 
-/* ---------- 迅雷悬浮窗 ---------- */
+/* ---------- 迅点悬浮窗 ---------- */
 #xunlei{position:absolute;right:24px;top:120px;width:372px;
   background:linear-gradient(180deg,#f2f7fd,#dfe9f4);
   border:1px solid #6a86a8;border-radius:6px;overflow:hidden;
@@ -128,7 +128,7 @@ body{
 .ctl i.x::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:3px;
   background:#fff;opacity:.92;transform:translate(-50%,-50%) rotate(-45deg)}
 
-/* ---------- QQ ---------- */
+/* ---------- OO ---------- */
 #qq{left:28px;top:230px;width:1024px;height:1520px}
 .qtools{flex:0 0 52px;display:flex;align-items:center;gap:18px;padding:0 20px;
   background:linear-gradient(180deg,#f7fafd,#e6eef7);border-bottom:1px solid #b9c8da;
@@ -302,7 +302,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   </div>
 
   <div id="xunlei">
-    <div class="xh">迅雷 5</div>
+    <div class="xh">迅点</div>
     <div class="xb">
       <div class="fname">[电影].DVDRip.rmvb</div>
       <div class="track"><div class="fill" id="xlfill"></div></div>
@@ -310,7 +310,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     </div>
   </div>
 
-  <!-- QQ -->
+  <!-- OO -->
   <div class="win act on" id="qq">
     <div class="tb"><div class="tbic"></div><div class="tt">小满</div>
       <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
@@ -350,7 +350,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="btn on"><svg viewBox="0 0 30 26"><rect x="3" y="4" width="24" height="18" rx="2" fill="#dfe8f2" stroke="#6b7d92"/><path d="M6 8h18" stroke="#6b7d92"/></svg>刷新</div>
       <div class="addr">
         <div class="box"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2" fill="#3b7fd4"/><rect x="5" y="7" width="14" height="2" fill="#cfe2ff"/><rect x="5" y="11" width="14" height="2" fill="#cfe2ff"/><rect x="5" y="15" width="9" height="2" fill="#cfe2ff"/></svg>
-          <span id="url">http://wy.songlan.gov.cn/shufei/</span></div>
+          <span id="url">http://www.slmfwy.cn/shufei/</span></div>
         <div class="btn on" style="width:auto;opacity:1"><span style="font:20px/1 'SimSun',serif">转到</span></div>
       </div>
     </div>
@@ -360,7 +360,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <!-- 图片查看器 -->
   <div class="win" id="viewer">
-    <div class="tb"><div class="tbic"></div><div class="tt">IMG_0417.JPG - Windows 图片和传真查看器</div>
+    <div class="tb"><div class="tbic"></div><div class="tt">IMG_0417.JPG - 图像查看器</div>
       <div class="ctl"><i class="m"></i><i class="f"></i><i class="x"></i></div></div>
     <div class="body"><div id="photo"></div></div>
     <div class="foot"><button>◀</button><button>▶</button><button>+</button><button>−</button><button>实际大小</button><span>IMG_0417.JPG　1600×1200　1.2 MB</span></div>
@@ -369,8 +369,8 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
   <div id="ime"><div class="pin" id="imepin">qiao</div><div class="cands" id="imec"></div></div>
 
   <div id="taskbar">
-    <div id="start"><svg viewBox="0 0 34 34"><rect x="2" y="2" width="14" height="14" fill="#f35325"/><rect x="18" y="2" width="14" height="14" fill="#81bc06"/><rect x="2" y="18" width="14" height="14" fill="#05a6f0"/><rect x="18" y="18" width="14" height="14" fill="#ffba08"/></svg>开始</div>
-    <div class="tbtn" id="tq"><svg viewBox="0 0 26 26"><ellipse cx="13" cy="15" rx="8" ry="9" fill="#1b1b1b"/><ellipse cx="13" cy="17" rx="5" ry="6" fill="#fff"/><circle cx="10" cy="10" r="2.4" fill="#fff"/><circle cx="16" cy="10" r="2.4" fill="#fff"/><circle cx="10" cy="10" r="1.1" fill="#111"/><circle cx="16" cy="10" r="1.1" fill="#111"/></svg>小满</div>
+    <div id="start"><svg viewBox="0 0 34 34"><rect x="2" y="2" width="14" height="14" rx="2" fill="#eaf6f4"/><rect x="18" y="2" width="14" height="14" rx="2" fill="#cfe6e2"/><rect x="2" y="18" width="14" height="14" rx="2" fill="#cfe6e2"/><rect x="18" y="18" width="14" height="14" rx="2" fill="#9dc9c3"/></svg>开始</div>
+    <div class="tbtn" id="tq"><span style="width:26px;height:26px;flex:0 0 26px;border-radius:4px;background:#b5473a;color:#fff;font:700 17px/26px SimHei,sans-serif;text-align:center">满</span>小满</div>
     <div class="tbtn act" id="ti"><svg viewBox="0 0 26 26"><rect x="2" y="3" width="22" height="20" rx="2" fill="#2f6fa8"/><path d="M5 8h16M5 12h16M5 16h10" stroke="#cfe2ff" stroke-width="1.6"/></svg>生活缴费</div>
     <div class="tray">
       <svg class="ic" viewBox="0 0 26 26"><path d="M3 22 12 6l4 7 3-5 6 14z" fill="#8fdcff" opacity=".85"/></svg>
@@ -429,7 +429,7 @@ var MAN=[
  [31.4,'m','多少号'],
  [33.0,'t','……你隔壁'],
  [34.6,'m','逗我 303 我知道'],
- [35.8,'t','http://wy.songlan.gov.cn/shufei/'],
+ [35.8,'t','http://www.slmfwy.cn/shufei/'],
  [58.4,'m','找着了 你家七块 记我家账上了'],
  [61.2,'t','那你别替我交'],
  [62.6,'t','我妈回来看见更说不清'],
@@ -638,7 +638,7 @@ var screenEl=$('#screen'), qqEl=$('#qq'), ieEl=$('#ie'), wangEl=$('#wang'),
     imeEl=$('#ime'), darkEl=$('#dim'), blackEl=$('#black'),
     xlfill=$('#xlfill'), xlpct=$('#xlpct');
 
-var AV='<svg viewBox="0 0 26 26"><ellipse cx="13" cy="15.5" rx="8" ry="9" fill="#1b1b1b"/><ellipse cx="13" cy="17.5" rx="5" ry="6" fill="#fff"/><circle cx="10" cy="10.5" r="2.4" fill="#fff"/><circle cx="16" cy="10.5" r="2.4" fill="#fff"/><circle cx="10" cy="10.5" r="1.1" fill="#111"/><circle cx="16" cy="10.5" r="1.1" fill="#111"/><path d="M11 13.4h4l-2 1.8z" fill="#f0a020"/></svg>';
+var AV='';
 
 var sig='';
 
@@ -659,7 +659,7 @@ function renderChat(host,t,data,meName,themName,first){
       body=esc(body);
     }
     out+='<div class="m'+(mine?' r':'')+'">'
-      +'<div class="av">'+AV+'</div>'
+      +'<div class="av">'+avatarFor(mine?meName:themName)+'</div>'
       +'<div class="b"><div class="meta"><span class="nick">'+(mine?meName:themName)+'</span>'
       +'<span class="ts">'+chatTime(d[0])+'</span></div>'
       +'<div class="txt">'+body+'</div></div></div>';
@@ -669,6 +669,11 @@ function renderChat(host,t,data,meName,themName,first){
   return {n:n,lastT:lastT};
 }
 
+function avatarFor(n){
+  var ch={'陆遥':'遥','小满':'满','王姐':'王'}[n]||n.charAt(0);
+  var bg={'遥':'#2f6f8f','满':'#b5473a','王':'#7a6a3a'}[ch]||'#556';
+  return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:'+bg+';color:#fff;font:700 34px/1 SimHei,sans-serif">'+ch+'</div>';
+}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
 /* ---------- IE 页面 ---------- */
@@ -677,7 +682,7 @@ function pageHTML(id,t){
   if(id==='blank') return '';
 
   var banner='<div class="banner"><h1>松岚县棉纺厂家属院 · 生活缴费</h1>'
-    +'<p>物业服务中心　服务电话 0371-8827xxx　查询时间 8:00—18:00</p></div>'
+    +'<p>物业服务中心　服务电话 内线 8727　查询时间 8:00—18:00</p></div>'
     +'<div class="ticker">通知：二号楼管网改造期间水费照常结算，如有疑问请到物业窗口核对原始底单。</div>';
 
   if(id==='form'||id==='res'||id==='detail'||id==='nf'){
@@ -812,7 +817,7 @@ var FOOT='<div class="pfoot">'
   +'本页数据每日 8:00 同步一次，以物业服务窗口的原始底单为准。<br>'
   +'家属院二号楼管网改造期间，缴费查询如显示异常，请携原始凭证到东门物业窗口核对。<br>'
   +'松岚县棉纺厂物业管理服务中心　地址：松岚县城关镇棉纺路 12 号　邮编：4735xx<br>'
-  +'建议使用 IE6.0 以上版本、1024×768 分辨率浏览'
+  +'建议使用 1024×768 分辨率浏览'
   +'</div>';
 
 function renderIE(t){
@@ -822,7 +827,7 @@ function renderIE(t){
   var h=pageHTML(p,t);
   if(p!=='blank') h+=FOOT;
   if(iepage._sig!==p+'|'+Math.floor(t*4)){ iepage.innerHTML=h; iepage._sig=p+'|'+Math.floor(t*4); }
-  var u='http://wy.songlan.gov.cn/shufei/';
+  var u='http://www.slmfwy.cn/shufei/';
   if(p==='nf'||p==='res'||p==='detail') u+='query.jsp?bld=2&room=302';
   if(p==='hist') u+='change.jsp?meter=017';
   urlEl.textContent=u;

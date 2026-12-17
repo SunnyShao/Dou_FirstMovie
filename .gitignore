@@ -15,7 +15,7 @@ desktop.ini
 _shots/
 
 # 导出中间产物与大字体（字体见 README 的下载说明）
-prototype/fonts/*.ttf
-prototype/snd.json
-prototype/*.wav
-prototype/photo/check_*.jpg
+v1/prototype/fonts/*.ttf
+v1/prototype/snd.json
+v1/prototype/*.wav
+v1/prototype/photo/check_*.jpg

@@ -24,4 +24,4 @@
 
 ## 重出静帧
 
-Windows 本地 Chrome 打开 index.html，地址后加 #boot、#desktop、 #menu、#music、#notes、#ime、#oo 或 #web。按钮仅展示。仓库根目录运行 node redesign/art/render.cjs，依赖 prototype/node_modules 下的 puppeteer-core，可通过 CHROME 指定浏览器路径。源文件 ui.js 管内容，ui.css 管布局。
+Windows 本地 Chrome 打开 index.html，地址后加 #boot、#desktop、 #menu、#music、#notes、#ime、#oo 或 #web。按钮仅展示。在本目录运行 npm ci，再运行 node render.cjs 重出验收图。第二版独立安装 puppeteer-core，可通过 CHROME 指定浏览器路径。源文件 ui.js 管内容，ui.css 管布局。

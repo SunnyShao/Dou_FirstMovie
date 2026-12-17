@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>查无此户　全季分镜</title>
+<style>
+*{box-sizing:border-box}body{--ink:#182e35;--green:#086756;--tan:#a34224;--line:#d6d9ce;background:#faf9f5;color:var(--ink);margin:0;font-family:"Microsoft YaHei",sans-serif}button,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;padding:9px}button:hover,a:hover{color:var(--green);background:#e7f2ee}button:disabled{opacity:.35;cursor:default}header{background:#132e35;color:#fbf8f0;padding:15px 3%;display:flex;align-items:center;gap:22px}header b{font:700 23px SimSun,serif;letter-spacing:4px}header span{font-size:14px;color:#c7ded8}header small{margin-left:auto;color:#cbdbd8}
+body>div{display:grid;grid-template-columns:282px minmax(0,1fr);max-width:1560px;margin:auto}aside{padding:23px 16px;border-right:1px solid var(--line);height:calc(100vh - 60px);position:sticky;top:0;display:flex;flex-direction:column;gap:8px}aside>*{font-size:14px}input{min-width:0;width:100%;cursor:text}aside div{display:flex;gap:6px}aside div select{flex:1}nav{overflow-y:auto}a{cursor:pointer;color:inherit;text-decoration:none}nav a,nav b{display:flex;padding:9px 10px;gap:6px;align-items:center}nav b{color:var(--tan);font-size:12px;padding-top:18px}nav a small{margin-left:auto;color:#587378}nav a.on{background:#dceddf;color:var(--green);font-weight:bold;border-radius:4px}main{padding:34px clamp(18px,4vw,66px) 100px;min-width:0}
+h1,h2{font-family:SimSun,serif}h1{font-size:33px;margin:10px 0}h2{margin-bottom:0}p{line-height:1.8}label,footer{display:flex;gap:12px;align-items:center;color:var(--green);font-size:14px}label a,footer button+button{margin-left:auto}label a{border-bottom:1px dotted}summary{cursor:pointer;color:var(--tan)}details{font-size:14px;line-height:1.9;padding:10px 0}article{border-top:1px solid var(--line);display:grid;grid-template-columns:148px minmax(0,1fr) 25%;gap:2.5%;padding:20px 4px;line-height:1.85;scroll-margin-top:15px}article:target,article.hit{background:#fff1cc}article a{font-size:15px;font-weight:bold;line-height:1.55;overflow-wrap:anywhere}article small{display:block;color:var(--green);font:14px/1.65 Consolas,monospace}article span{white-space:pre-line}article i{font-style:normal;font-size:14px;color:#5c7371}article em{font-style:normal;color:#854027}footer{margin:15px 0}mark{background:#ffe097;color:inherit}#desktop{color:var(--green);font-size:14px}#desktop img{max-width:100%;max-height:540px;display:block;margin:10px 0}#pick{display:none}#count{padding:5px 10px;color:#56706d;font-size:12px}
+@media(max-width:980px){article{grid-template-columns:124px 1fr;gap:9px}article i{grid-column:2}body>div{grid-template-columns:228px 1fr}}
+@media(max-width:740px){body>div{display:block}aside{height:auto;position:static;border-bottom:1px solid var(--line);padding:12px}nav{display:none}#pick{display:block}header small{display:none}article{display:block}article a,article i{display:block}article i{margin-top:8px}article small{display:inline;margin-right:12px}main{padding-top:22px}label{flex-wrap:wrap}h1{font-size:27px}}
+@media print{header,aside,footer,#desktop{display:none}body>div{display:block}main{padding:0}article{break-inside:avoid;font-size:11pt}}
+
+#timing{position:sticky;top:0;display:flex;align-items:center;gap:8px;background:#faf9f5;z-index:2;border-block:1px solid var(--line);padding:8px 0;font-size:13px;flex-wrap:wrap}
+#timing button{padding:6px 10px}#clock{font-variant-numeric:tabular-nums}
+#clock strong{color:#8f381e}#timer-start,#advance{background:#145c51;color:white}
+article.reading{outline:2px solid #16816f;background:#edf5eb}
+article{scroll-margin-top:110px}
+@media print{#timing{display:none}}
+</style>
+<header><b>查无此户</b><span>第二版　全季分镜</span><small id="summary"></small></header>
+<div><aside><input type="search" id="q" placeholder="搜对白、物件或镜号" aria-label="查找镜组"><div><select id="who" aria-label="电脑视角"><option value="">全部视角</option></select><button id="reset">清除</button></div><select id="track" aria-label="线索"><option value="">按剧情顺序</option></select><select id="pick" aria-label="选集"></select><span id="count"></span><nav></nav></aside><main></main></div>
+<script>
+const {list,arcs,tracks}=/*DATA*/;
+const $=s=>document.querySelector(s),q=$('#q'),person=$('#who'),track=$('#track'),pick=$('#pick'),main=$('main')
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const groups=list.flatMap(e=>e.rows.map(r=>({e,r})))
+$('#summary').textContent=list.length+' 集分镜　'+groups.length+' 个镜组　2009 年春'
+for(let w of new Set(list.map(x=>x.who)))person.add(new Option(w,w))
+for(let t in tracks)track.add(new Option(t,t))
+const images={'01-01':'boot-1024','01-02':'music-1024','01-05':'ime-1024','01-06':'oo-1024','01-16':'IMG_0417','03-11':'notes-1024','04-03':'web-1024','07-05':'IMG_0417','27-02':'IMG_0417'}
+function repaint(){
+ const id=location.hash.slice(1),active=list.find(x=>x.id===id.slice(0,2))||list[0],term=q.value.trim(),route=track.value
+ const keep=e=>!person.value||e.who===person.value
+ const chosen=groups.filter(({e,r})=>keep(e)&&(!term||(e.title+r.join(' ')).includes(term))&&(!route||tracks[route].split(' ').includes(r[0])))
+ const eps=list.filter(e=>chosen.some(g=>g.e===e))
+ $('#count').textContent=eps.length+' 集　'+chosen.length+' 个镜组'
+ pick.replaceChildren(new Option('跳转到分镜…',''))
+ $('nav').innerHTML=eps.map(e=>{pick.add(new Option(e.title,e.id));let a=arcs.find(t=>t.startsWith(e.id));return (a?'<b>'+a.slice(3)+'</b>':'')+'<a class="'+(e===active?'on':'')+'" href="#'+e.id+'">'+esc(e.title)+'<small>'+e.who+'</small></a>'}).join('')
+ let multi=term||route||person.value; if(session&& !session.paused)freeze()
+ let row=({e,r})=>{
+ let show=s=>{let v=esc(s);return term?v.split(esc(term)).join('<mark>'+esc(term)+'</mark>'):v}
+ let img=images[r[0]]
+ return '<article id="'+r[0]+'"><a href="#'+r[0]+'"><small>'+r[0]+'</small>'+(multi?e.title+'<br>':'')+show(r[1])+'</a><span>'+show(r[2]).replace(/「([^」]+)」/g,'<em>「$1」</em>')+(img?'<details id="art'+r[0]+'"><summary>查看内部样张</summary><img style="width:100%" loading="lazy" src="art/'+img+'.png" alt="美术参考"></details>':'')+'</span><i>'+show(r[3])+'</i></article>'
+ }
+ if(multi){main.innerHTML='<label>跨集核对</label><h1>'+esc(route||person.value||term)+'</h1><p>点镜号返回该集完整上下文。</p>'+(chosen.map(row).join('')||'<p>没有匹配的镜组。</p>');return}
+ pick.value=active.id
+ const p=+active.id
+ main.innerHTML='<label>'+active.time+'　'+active.who+'的电脑<a href="storyboards/'+active.file+'">分镜源稿</a></label><h1>'+active.title+'</h1><p>'+active.ask+'</p><details open><summary>连续性</summary>'+active.rule+'</details><div id=timing></div>'+active.rows.map(r=>row({e:active,r})).join('')+'<footer><button id="back">上一集</button><button id="next">下一集</button></footer>'
+ timerUI(active);$('#back').disabled=p===1;$('#next').disabled=p===40
+ $('#back').onclick=()=>go(list[p-2].id);$('#next').onclick=()=>go(list[p].id)
+}
+function go(id){
+ q.value=track.value=person.value=''
+ history.replaceState(null,'','#'+id)
+ repaint()
+ window.scrollTo(0,0)
+ const a=document.getElementById(id)
+ if(a)a.scrollIntoView({block:'center'})
+ const item=$('.on');if(item)$('nav').scrollTop=item.offsetTop-240
+}
+for(let el of [q,person,track])el.oninput=()=>{repaint();window.scrollTo(0,0)}
+$('#reset').onclick=()=>go(location.hash.slice(1,3)||'01')
+pick.onchange=()=>{if(pick.value)go(pick.value)}
+document.addEventListener('click',ev=>{let a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();go(a.hash.slice(1))}})
+window.onhashchange=()=>go(location.hash.slice(1))
+
+let session=null,elapsed=()=>session.saved+(session.paused?0:performance.now()-session.started)
+const fmt=x=>String(Math.floor(x/60000)).padStart(2,'0')+':'+String(Math.floor(x/1000)%60).padStart(2,'0')
+function freeze(){
+ if(!session||session.paused)return
+ session.saved=elapsed();session.paused=true
+}
+function timerUI(ep){
+ const panel=$('#timing')
+ if(!panel)return
+ if(!session||session.ep!==ep){
+ panel.innerHTML='<button id=timer-start>开始走读</button><span>逐组计时，切换视角自动暂停</span>'
+ $('#timer-start').onclick=()=>{
+ if(session&&!session.done&&!confirm('当前试读尚未结束，放弃这次计时吗？'))return
+ session={ep,idx:0,parts:[],started:performance.now(),saved:0,paused:false,done:false};focusRow()
+ };return
+ }
+ panel.innerHTML='<span id=clock></span>'+(session.done?'<button id=again>结束走读</button>':'<button id=pause>'+(session.paused?'继续':'暂停')+'</button><button id=advance>'+(session.idx===ep.rows.length-1?'完成计时':'下一镜组')+'</button>')+'<button id=download>导出记录</button>'
+ tick()
+ if(session.done)$('#again').onclick=()=>{session=null;timerUI(ep)}
+ else{
+ document.getElementById(ep.rows[session.idx][0]).classList.add('reading')
+ $('#pause').onclick=()=>{if(session.paused){session.started=performance.now();session.paused=false;focusRow()}else{freeze();timerUI(ep)}}
+ $('#advance').disabled=session.paused
+ $('#advance').onclick=()=>{
+  const t=elapsed();session.parts.push(t-session.parts.reduce((a,b)=>a+b,0))
+  if(++session.idx===ep.rows.length){session.saved=t;session.paused=session.done=true}
+  focusRow()
+ }
+ }
+ $('#download').onclick=()=>{
+ const tsv=['镜号\t取景\t走读秒数',...session.parts.map((t,i)=>ep.rows[i].slice(0,2).join('\t')+'\t'+(t/1000).toFixed(2))].join('\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+tsv],{type:'text/tab-separated-values;charset=utf-8'}));a.download=ep.id+'-走读.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+}
+function focusRow(){
+ const e=session.ep;document.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));timerUI(e)
+ if(!session.done)document.getElementById(e.rows[session.idx][0]).scrollIntoView({block:'center'})
+}
+function tick(){if(!session||!$('#clock'))return
+ const t=elapsed(),sum=session.parts.reduce((a,b)=>a+b,0)
+ $('#clock').innerHTML=session.done?'走读 '+fmt(t)+(t<300000?'　<strong>不足五分钟，检查合读</strong>':'　待试映'):'镜组 '+session.ep.rows[session.idx][0]+'　'+fmt(t-sum)+'　累计 '+fmt(t)
+}
+setInterval(tick,250)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.paused){freeze();if($('#clock'))timerUI(session.ep)}})
+go(location.hash.slice(1)||'01')
+</script></html>

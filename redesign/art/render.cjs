@@ -1,4 +1,4 @@
-const path=require('path'),{pathToFileURL}=require('url'),pp=require('../../prototype/node_modules/puppeteer-core');
+const path=require('path'),{pathToFileURL}=require('url'),pp=require('puppeteer-core');
 (async()=>{
 const browser=await pp.launch({executablePath:process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 try{

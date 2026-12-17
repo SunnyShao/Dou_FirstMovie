@@ -4,9 +4,6 @@ const browser=await pp.launch({executablePath:process.env.CHROME||'C:/Program Fi
 try{
 const page=await browser.newPage();
 page.on('pageerror',console.error);
-await page.setViewport({width:1280,height:800});
-await page.goto(pathToFileURL(path.join(__dirname,'wall.html')).href);
-await page.screenshot({path:path.join(__dirname,'wall-302.png'),fullPage:true});
 for(const [width,height] of [[1280,800],[1024,768]]){
 for(const id of ['boot','desktop','menu','oo','ime','music','notes','web']){
 await page.setViewport({width,height,deviceScaleFactor:1});

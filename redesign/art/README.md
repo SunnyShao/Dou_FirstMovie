@@ -6,6 +6,8 @@
 |---|---|---|---|
 |开机|[全图](boot-1280.png)|[全图](boot-1024.png)|微软发布的 XP 开机图，保留比例|
 |桌面|[全图](desktop-1280.png)|[全图](desktop-1024.png)|三月票据目录、中文 XP 风格、绿色开始键与单行时钟|
+|轻听音乐|[全图](music-1280.png)|[全图](music-1024.png)|01 段，听歌后最小化，去门口前暂停|
+|问罗姨|[全图](notes-1280.png)|[全图](notes-1024.png)|03 段，问的是钥匙，答的是门|
 |拼音选词|[输入](ime-1280.png)|[输入](ime-1024.png)|选词前，小满最后一句尚未到达|
 |OO2009|[全图](oo-1280.png)|[全图](oo-1024.png)|01 段。小满已回敲门暗号，遥的半句还在输入区。右上为好友头像，右下显示同期实机截图的默认秀|
 |网窗与摆渡|[全图](web-1280.png)|[全图](web-1024.png)|04 段。经办人给通知标题后再搜。暂拟「松岚棉纺厂　钥匙交接登记须知」，须与聊天和旧帖一致|
@@ -22,4 +24,4 @@
 
 ## 重出静帧
 
-Windows 本地 Chrome 打开 index.html，地址后加 #boot、#desktop、#menu、 #ime、#oo 或 #web。按钮仅展示。仓库根目录运行 node redesign/art/render.cjs，依赖 prototype/node_modules 下的 puppeteer-core，可通过 CHROME 指定浏览器路径。源文件 ui.js 管内容，ui.css 管布局。
+Windows 本地 Chrome 打开 index.html，地址后加 #boot、#desktop、 #menu、#music、#notes、#ime、#oo 或 #web。按钮仅展示。仓库根目录运行 node redesign/art/render.cjs，依赖 prototype/node_modules 下的 puppeteer-core，可通过 CHROME 指定浏览器路径。源文件 ui.js 管内容，ui.css 管布局。

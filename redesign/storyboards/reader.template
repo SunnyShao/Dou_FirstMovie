@@ -16,11 +16,23 @@ article{scroll-margin-top:110px}
 body.in-trial aside{display:none}body.in-trial>div{display:block;max-width:920px;margin:auto}body.in-trial main{padding-top:18px}
 .prompt button{margin:6px 8px 0 0}.cue{padding:4px 0 0}.cue details{padding:0}.trial article{grid-template-columns:90px 1fr}.trial p{color:#465b61;margin:5px 0 0}.prompt{padding:20px;background:#e5f1ea;line-height:1.6}.prompt h2{font-size:20px;margin-top:6px}.prompt button{color:white;background:#145c51}#timing{scroll-margin-top:15px}
 @media(max-width:740px){#timing{font-size:12px;gap:4px}.prompt{padding:15px}.trial article{padding:12px 0}}
+.storylink{color:var(--green);font-weight:bold;padding:10px 4px;border-bottom:1px solid var(--line)}
+body.in-story aside{display:none}body.in-story>div{display:block;max-width:820px;margin:auto}
+body.in-story main{padding-top:0}
+.storybar{background:#faf9f5;position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.storybar a{flex:none;color:var(--green)}.storybar select{min-width:0;flex:1}
+.chapter{font:18px/2 "Source Han Serif SC","Songti SC",SimSun,serif;color:#1a282d;scroll-margin-top:80px;padding:3em 0 2em;border-bottom:1px solid var(--line)}
+.chapter h2{font-size:1.54em;line-height:1.55;margin:0 0 1.25em;letter-spacing:.03em}
+.chapter p{margin:.84em 0;line-height:inherit;text-wrap:pretty}.chapter a{color:#52706b;font:14px "Microsoft YaHei",sans-serif}
+.chapter blockquote{border-left:3px solid #478a81;margin:1.25em 0;background:#eef3ee;color:#184942;padding:.6em 1.2em;line-height:1.95;font-family:"Microsoft YaHei",sans-serif;font-size:.94em}
+.chapter small{display:block;letter-spacing:.12em;color:#977048;font:14px/2 "Microsoft YaHei",sans-serif;margin-bottom:8px}
+@media(max-width:740px){.chapter{font-size:17px;padding-top:1.75em}.storybar{gap:9px;font-size:13px}body.in-story header span{display:none}}
+@media print{.storybar,.chapter a{display:none}.chapter h2{break-after:avoid}.chapter{font-size:12pt}.chapter blockquote{break-inside:avoid}}
 </style>
 <header><b>查无此户</b><span>第二版　全季分镜</span><small id="summary"></small></header>
-<div><aside><input type="search" id="q" placeholder="搜对白、物件或镜号" aria-label="查找镜组"><div><select id="who" aria-label="电脑视角"><option value="">全部视角</option></select><button id="reset">清除</button></div><select id="track" aria-label="线索"><option value="">按剧情顺序</option></select><select id="pick" aria-label="选集"></select><span id="count"></span><nav></nav></aside><main></main></div>
+<div><aside><a class="storylink" href="#story">全季故事　十章连读</a><input type="search" id="q" placeholder="搜对白、物件或镜号" aria-label="查找镜组"><div><select id="who" aria-label="电脑视角"><option value="">全部视角</option></select><button id="reset">清除</button></div><select id="track" aria-label="线索"><option value="">按剧情顺序</option></select><select id="pick" aria-label="选集"></select><span id="count"></span><nav></nav></aside><main></main></div>
 <script>
-const {list,arcs,tracks}=/*DATA*/;
+const {list,arcs,tracks,chapters}=/*DATA*/;
 const $=s=>document.querySelector(s),q=$('#q'),person=$('#who'),track=$('#track'),pick=$('#pick'),main=$('main')
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const groups=list.flatMap(e=>e.rows.map(r=>({e,r})))
@@ -71,7 +83,26 @@ function repaint(){
  timerUI(active);$('#back').disabled=p===1;$('#next').disabled=p===40
  $('#back').onclick=()=>go(list[p-2].id);$('#next').onclick=()=>go(list[p].id)
 }
+function storyView(id){
+ freeze();trial=null
+ document.body.classList.remove('in-trial')
+ document.body.classList.add('in-story')
+ const index=chapters.findIndex(c=>id==='story-'+c.first)
+ history.replaceState(null,'','#'+(index<0?'story':id))
+ const format=para=>{const s=esc(para).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+ return s.startsWith('&gt;')?'<blockquote>'+s.split('\n').map(x=>x.replace(/^&gt; ?/,'')).filter(Boolean).join('<br>')+'</blockquote>':'<p>'+s+'</p>'}
+ main.innerHTML='<section class="storybar"><a href="#01">回到分镜</a><select id="chapter" aria-label="跳转到章节"><option value="story">全季故事 · 十章</option>'+chapters.map(c=>'<option value="story-'+c.first+'">'+esc(c.title)+'</option>').join('')+'</select><a href="01-全季设计.md">查看原稿</a></section>'+
+ chapters.map(c=>'<section class="chapter" id="story-'+c.first+'"><small>查无此户　／　全季故事</small><h2>'+esc(c.title)+'</h2>'+c.body.map(format).join('')+'<a href="#'+c.first+'">对照第 '+c.first+' 集起的分镜 ↗</a></section>').join('')+
+ '<footer><a href="#story">回到开篇</a><a href="#trial-01">从第一集试读</a></footer>'
+ const pickChapter=$('#chapter')
+ pickChapter.onchange=()=>go(pickChapter.value)
+ pickChapter.value=index<0?'story':id
+ if(index<0)window.scrollTo(0,0)
+ else document.getElementById(id).scrollIntoView({block:'start'})
+}
 function go(id){
+ if(/^story(?:-\d{2})?$/.test(id)){storyView(id);return}
+ document.body.classList.remove('in-story')
  q.value=track.value=person.value=''
  const trialEp=id.startsWith('trial-')&&list.find(x=>x.id===id.slice(6))
  if(trialEp&&session?.ep!==trialEp){

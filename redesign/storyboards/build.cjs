@@ -38,6 +38,8 @@ const tracks={
  '满的联络与自救':'02-09 06-07 13-04 18-02 21-07 22-07 23-04 24-01 25-03 26-07 27-01 28-01 29-02 30-01 31-04 32-01 33-08 34-01 35-10 36-06 37-05 38-02 39-05 40-03',
  '追查领取期限':'11-04 11-05 11-06 11-09 12-04 15-07 20-03 32-10 33-01 33-02 33-03 33-04 33-05',
  '三次递纸':'17-07 18-04 22-06 22-08 22-09 22-10 23-01 23-04 23-07 23-09 29-07 37-02 38-08 39-01 39-03 39-04 39-05 39-09',
+ '谁在等回话':'01-05 06-04 06-05 12-05 18-02 18-09 19-10 20-06 27-10 28-07 28-08 28-09 29-01 32-05 38-10 39-06 40-08 40-10 40-11',
+ '救满为什么要查旧案':'13-08 15-05 21-06 22-03 22-06 23-07 24-07 24-08 25-07 28-03 28-07 28-10 29-05 30-02 30-08 35-08 35-09 35-10 36-04 36-07 36-08 38-06 39-07',
  '试读停点':list.flatMap(e=>e.stops.map(s=>e.rows[s.idx][0])).join(' '),
  '每集最后一镜':list.map(e=>e.rows.at(-1)[0]).join(' ')
 }
@@ -48,7 +50,7 @@ assert.deepEqual(groups.flatMap(label=>{
  const [a,b=a]=label.split('-').map(Number)
  return Array.from({length:b-a+1},(_,i)=>pad(a+i))
 }),list.map(e=>e.id),'合读顺序应覆盖所有分镜且无重复')
-let index='# 第二版全季分镜\n\n[从第一集分段试读](../全季分镜审读.html#trial-01)　[打开离线审读本](../全季分镜审读.html)　[通读前先看连续性约定](../05-全季校核.md)　[回到第二版](../README.md)\n\n全季精修第一轮，含 '+list.length+' 份分镜，'+shots.length+' 组，'+list.flatMap(e=>e.stops).length+' 个试读停点。每集的试读问题和核对要点供主创使用，不进入正片。表头时刻为剧内时间。行内按从左至右、从上至下逐个动作表演。每个镜组包含多个鼠标、键盘、读屏或离机动作。末组留给 20 至 40 秒的结尾变化，读完即切，合并时去掉中间切黑。对白引号内为拟上屏原句，口述或座机另标。人名简写只供制作组使用。\n\n'
+let index='# 第二版全季分镜\n\n[全季故事 · 十章连读](../全季分镜审读.html#story)　[从第一集分段试读](../全季分镜审读.html#trial-01)　[打开离线审读本](../全季分镜审读.html)　[通读前先看连续性约定](../05-全季校核.md)　[回到第二版](../README.md)\n\n全季精修第二轮，含 '+list.length+' 份分镜，'+shots.length+' 组，'+list.flatMap(e=>e.stops).length+' 个试读停点。每集的试读问题和核对要点供主创使用，不进入正片。表头时刻为剧内时间。行内按从左至右、从上至下逐个动作表演。每个镜组包含多个鼠标、键盘、读屏或离机动作。末组留给 20 至 40 秒的结尾变化，读完即切，合并时去掉中间切黑。对白引号内为拟上屏原句，口述或座机另标。人名简写只供制作组使用。\n\n'
 for (const ep of list){
  const arc=arcs.find(a=>a.startsWith(ep.id))
  if(arc)index+='\n## '+arc.slice(3)+'\n\n|分镜|电脑|剧内时间|镜组|这一集先问什么|\n|---|---|---|---|---|\n'
@@ -56,8 +58,18 @@ for (const ep of list){
 }
 index+='\n## 反向读法\n\n按镜号在审读本中跳转。先用「每集最后一镜」看问题是否越来越具体，再逐条看每份证据何时出现、谁能拿到。\n\n'
 for(const [key,ids] of Object.entries(tracks))index+='- **'+key+'**　'+ids.split(' ').map(x=>'['+x+'](../全季分镜审读.html#'+x+')').join(' → ')+'\n'
-index+='\n## 排片实验\n\n参照[合读接法和必留镜头](../05-全季校核.md)先逐份计读。低于五分钟时，优先试相邻合读，以下只给剪辑候选，不能据此认定已经达到五分钟。单独达到时保留原切点。\n\n'+groups.join('　')+'\n\n编辑编号 Markdown 后，运行 node redesign/storyboards/build.cjs 更新目录和审读本。脚本校验全季标题、文件、列数、镜号和路径。\n'
+index+='\n## 排片实验\n\n参照[合读接法和必留镜头](../05-全季校核.md)先逐份计读。低于五分钟时，优先试相邻合读，以下只给剪辑候选，不能据此认定已经达到五分钟。单独达到时保留原切点。\n\n'+groups.join('　')+'\n\n编辑全季故事、逐集总纲、校核或分镜源稿后，运行 node redesign/storyboards/build.cjs 更新目录和审读本。脚本校验全季标题、文件、列数、镜号和路径。\n'
 write('README.md',index)
-const data=JSON.stringify({list,arcs,tracks}).replaceAll('<','\\u003c')
+const manuscript=read('../01-全季设计.md')
+const storyText=manuscript.split('## 全季故事\n')[1].split('\n---\n')[0].trim()
+const firstShots=['01','02','07','13','17','22','28','29','36','40']
+const chapters=storyText.split(/^### /m).slice(1).map((section,i)=>{
+ const [title,...body]=section.trim().split(/\n\n+/)
+ assert(title&&body.length&&firstShots[i])
+ return {title,body,first:firstShots[i]}
+})
+assert.equal(chapters.length,firstShots.length)
+assert.equal(chapters.at(-1).body.at(-1),'> 接到了')
+const data=JSON.stringify({list,arcs,tracks,chapters}).replaceAll('<','\\u003c')
 write('../全季分镜审读.html',read('reader.template').replace('/*DATA*/',()=>data))
 console.log(list.length+' 份分镜 / '+shots.length+' 镜组 / '+list.flatMap(e=>e.stops).length+' 处试读 / '+Object.keys(tracks).length+' 条线索')

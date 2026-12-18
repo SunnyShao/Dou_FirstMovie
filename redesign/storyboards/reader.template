@@ -13,6 +13,9 @@ h1,h2{font-family:SimSun,serif}h1{font-size:33px;margin:10px 0}h2{margin-bottom:
 article.reading{outline:2px solid #16816f;background:#edf5eb}
 article{scroll-margin-top:110px}
 @media print{#timing{display:none}}
+body.in-trial aside{display:none}body.in-trial>div{display:block;max-width:920px;margin:auto}body.in-trial main{padding-top:18px}
+.prompt button{margin:6px 8px 0 0}.cue{padding:4px 0 0}.cue details{padding:0}.trial article{grid-template-columns:90px 1fr}.trial p{color:#465b61;margin:5px 0 0}.prompt{padding:20px;background:#e5f1ea;line-height:1.6}.prompt h2{font-size:20px;margin-top:6px}.prompt button{color:white;background:#145c51}#timing{scroll-margin-top:15px}
+@media(max-width:740px){#timing{font-size:12px;gap:4px}.prompt{padding:15px}.trial article{padding:12px 0}}
 </style>
 <header><b>查无此户</b><span>第二版　全季分镜</span><small id="summary"></small></header>
 <div><aside><input type="search" id="q" placeholder="搜对白、物件或镜号" aria-label="查找镜组"><div><select id="who" aria-label="电脑视角"><option value="">全部视角</option></select><button id="reset">清除</button></div><select id="track" aria-label="线索"><option value="">按剧情顺序</option></select><select id="pick" aria-label="选集"></select><span id="count"></span><nav></nav></aside><main></main></div>
@@ -25,7 +28,27 @@ $('#summary').textContent=list.length+' 集分镜　'+groups.length+' 个镜组�
 for(let w of new Set(list.map(x=>x.who)))person.add(new Option(w,w))
 for(let t in tracks)track.add(new Option(t,t))
 const images={'01-01':'boot-1024','01-02':'music-1024','01-05':'ime-1024','01-06':'oo-1024','01-16':'IMG_0417','03-11':'notes-1024','04-03':'web-1024','07-05':'IMG_0417','27-02':'IMG_0417'}
+let trial=null
+function trialView(ep){
+ document.body.classList.add('in-trial')
+ const stop=ep.stops[trial.step],last=stop?stop.idx:ep.rows.length-1
+ const start=trial.step?ep.stops[trial.step-1].idx+1:0
+ const stage=t=>esc(t.replace(/〔[^〕]+〕/g,'').trim())
+ const read=ep.rows.slice(0,last+1).map(r=>'<article id="'+r[0]+'"><small>'+r[0]+'</small><div>'+esc(r[2]).replace(/「([^」]+)」/g,'<em>「$1」</em>')+(stage(r[3])?'<p>'+stage(r[3])+'</p>':'')+'</div></article>').join('')
+ main.innerHTML='<label>'+esc(ep.time)+'　'+esc(ep.who)+'的电脑</label><h1>'+esc(ep.title)+'</h1><div id="timing"><button id="exitTrial">回到分镜</button>分段试读 · 本次不计时</div><section class="trial">'+read+'</section><section class="prompt">'+(stop?'<small>读到 '+ep.rows[last][0]+' 就停</small><h2>'+esc(stop.question)+'</h2><details><summary>答完再看核对要点</summary>'+esc(stop.check)+'</details><button id="reveal">'+(last===ep.rows.length-1?'结束试读':'往下读')+'</button>':'<button id="reveal">结束试读</button>')+'</section>'
+ if(last===ep.rows.length-1&&+ep.id<list.length){
+  const next=document.createElement('button');next.textContent='下一集试读';next.id='trial-next'
+  next.onclick=()=>go('trial-'+list[+ep.id].id);$('.prompt').append(next)
+ }
+ const end=()=>go(ep.rows[last][0])
+ $('#exitTrial').onclick=end
+ $('#reveal').onclick=()=>{if(!stop||last===ep.rows.length-1){end();return}trial.step++;trialView(ep)}
+ if(start)document.getElementById(ep.rows[start][0]).scrollIntoView({block:'start'})
+ else window.scrollTo(0,0)
+}
 function repaint(){
+ document.body.classList.remove('in-trial')
+ trial=null
  const id=location.hash.slice(1),active=list.find(x=>x.id===id.slice(0,2))||list[0],term=q.value.trim(),route=track.value
  const keep=e=>!person.value||e.who===person.value
  const chosen=groups.filter(({e,r})=>keep(e)&&(!term||(e.title+r.join(' ')).includes(term))&&(!route||tracks[route].split(' ').includes(r[0])))
@@ -37,17 +60,24 @@ function repaint(){
  let row=({e,r})=>{
  let show=s=>{let v=esc(s);return term?v.split(esc(term)).join('<mark>'+esc(term)+'</mark>'):v}
  let img=images[r[0]]
- return '<article id="'+r[0]+'"><a href="#'+r[0]+'"><small>'+r[0]+'</small>'+(multi?e.title+'<br>':'')+show(r[1])+'</a><span>'+show(r[2]).replace(/「([^」]+)」/g,'<em>「$1」</em>')+(img?'<details id="art'+r[0]+'"><summary>查看内部样张</summary><img style="width:100%" loading="lazy" src="art/'+img+'.png" alt="美术参考"></details>':'')+'</span><i>'+show(r[3])+'</i></article>'
+ const stop=e.stops.find(s=>e.rows[s.idx][0]===r[0])
+ const prompt=stop?'<details class="cue"><summary>试读问题</summary>'+esc(stop.question)+'<details><summary>核对要点</summary>'+esc(stop.check)+'</details></details>':''
+ return '<article id="'+r[0]+'"><a href="#'+r[0]+'"><small>'+r[0]+'</small>'+(multi?e.title+'<br>':'')+show(r[1])+'</a><span>'+show(r[2]).replace(/「([^」]+)」/g,'<em>「$1」</em>')+(img?'<details id="art'+r[0]+'"><summary>查看内部样张</summary><img style="width:100%" loading="lazy" src="art/'+img+'.png" alt="美术参考"></details>':'') +prompt+'</span><i>'+show(r[3])+'</i></article>'
  }
  if(multi){main.innerHTML='<label>跨集核对</label><h1>'+esc(route||person.value||term)+'</h1><p>点镜号返回该集完整上下文。</p>'+(chosen.map(row).join('')||'<p>没有匹配的镜组。</p>');return}
  pick.value=active.id
  const p=+active.id
- main.innerHTML='<label>'+active.time+'　'+active.who+'的电脑<a href="storyboards/'+active.file+'">分镜源稿</a></label><h1>'+active.title+'</h1><p>'+active.ask+'</p><details open><summary>连续性</summary>'+active.rule+'</details><div id=timing></div>'+active.rows.map(r=>row({e:active,r})).join('')+'<footer><button id="back">上一集</button><button id="next">下一集</button></footer>'
+ main.innerHTML='<label>'+active.time+'　'+active.who+'的电脑<a href="storyboards/'+active.file+'">分镜源稿</a></label><h1>'+active.title+'</h1><p>'+active.ask+'</p><details><summary>连续性</summary>'+active.rule+'</details><div id=timing></div>'+active.rows.map(r=>row({e:active,r})).join('')+'<footer><button id="back">上一集</button><button id="next">下一集</button></footer>'
  timerUI(active);$('#back').disabled=p===1;$('#next').disabled=p===40
  $('#back').onclick=()=>go(list[p-2].id);$('#next').onclick=()=>go(list[p].id)
 }
 function go(id){
  q.value=track.value=person.value=''
+ const trialEp=id.startsWith('trial-')&&list.find(x=>x.id===id.slice(6))
+ if(trialEp&&session?.ep!==trialEp){
+  freeze();history.replaceState(null,'','#'+id);trial={step:0};trialView(trialEp);return
+ }
+ if(trialEp)id=trialEp.id
  history.replaceState(null,'','#'+id)
  repaint()
  window.scrollTo(0,0)
@@ -71,7 +101,8 @@ function timerUI(ep){
  const panel=$('#timing')
  if(!panel)return
  if(!session||session.ep!==ep){
- panel.innerHTML='<button id=timer-start>开始走读</button><span>逐组计时，切换视角自动暂停</span>'
+ panel.innerHTML='<button id=trial-start>分段试读</button><button id=timer-start>开始走读</button><span>分段试读会遮住后文。走读按镜组计时。</span>'
+ $('#trial-start').onclick=()=>go('trial-'+ep.id)
  $('#timer-start').onclick=()=>{
  if(session&&!session.done&&!confirm('当前试读尚未结束，放弃这次计时吗？'))return
  session={ep,idx:0,parts:[],started:performance.now(),saved:0,paused:false,done:false};focusRow()

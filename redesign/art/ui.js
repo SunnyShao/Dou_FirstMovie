@@ -25,8 +25,7 @@ cut:'<path stroke="#acb1be" stroke-width="3" d="M2 2L20 22M30 2L12 22"/><g fill=
 boat:'<g stroke="none"><path fill="#00766d" d="M16 1L4 21H16ZM0 22Q16 26 32 19Q22 36 0 22"/><path fill="#e68523" d="M18 5L28 18L18 20Z"/></g>'
 }
 const icon=(key,n=16)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 32 32" stroke="#245075" stroke-width=".7" class="icon">'+glyph[key]+'</svg>'
-const faces=['','','pear','rain']
-const face=n=>'<i class="face '+faces[n]+'"></i>'
+const face=name=>'<i class="face '+name+'"></i>'
 const buttons='<div class="controls"><b>–</b><b>□</b><b>×</b></div>'
 main.innerHTML='<svg style="position:absolute;width:0;height:0"><defs><linearGradient id="sky" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".4" stop-color="#46d6fa"/><stop offset="1" stop-color="#0054ba"/></linearGradient><linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#fffedf"/><stop offset=".45" stop-color="#ffdc46"/><stop offset="1" stop-color="#e87c09"/></linearGradient></defs></svg>'+
 
@@ -38,16 +37,15 @@ main.querySelector('aside').innerHTML=apps.map(([k,s,link],i)=>'<div class="'+(l
 const audio=scene=='music'||scene=='oo'
 const time=['desktop','music','menu'].includes(scene)?'15':scene=='notes'?'39':scene=='web'?'48':'16'
 
-const mark=''
 const task=(k,t,active)=>'<span class="'+(active?'active':'')+'">'+icon(k,17)+' '+t+'</span>'
-main.insertAdjacentHTML('beforeend','<footer><b>'+mark+'开始</b><div class="quick">'+icon('pc')+icon('web')+icon('play')+'</div>'+
+main.insertAdjacentHTML('beforeend','<footer><b>开始</b><div class="quick">'+icon('pc')+icon('web')+icon('play')+'</div>'+
 (audio?task('play','轻听 - 靠窗的位置',scene=='music'):'')+
 (scene=='notes'?task('oo','OO2009')+task('oo','交接值班')+task('paper','问罗姨.txt - 记事本',true):(scene=='oo'?task('oo','OO2009')+task('oo','二号楼居民群 (1)')+task('oo','小满',true):scene=='web'?task('oo','OO2009')+task('web','摆渡搜索 - 网窗',true):''))+
 '<div class="tray">中　'+icon('sound')+' '+icon('pc')+' '+(icon('oo'))+'　20:'+time+'</div></footer>')
 if(scene=='boot')main.innerHTML='<img class=boot src=reference/start.jpg>'
 if(scene=='menu'){
 const items=(names,icons)=>names.map((s,i)=>'<div>'+icon(icons[i],28)+s+'</div>').join('')
-main.insertAdjacentHTML('beforeend','<section class="start"><header>'+face(2)+'陆遥</header><div class="apps">'+items(['网窗浏览器','电子邮件','OO2009','记事本','计算器','画图','轻听音乐','写字板'],['web','mail','oo','note','calc','pic','play','paper'])+'<strong>所有程序(P)　▶</strong></div><div class="links">'+items(['我的文档','我最近的文档　▸','图片收藏','我的音乐','我的电脑','控制面板','打印机和传真','帮助和支持','搜索','运行…'],['folder','paper','pic','play','pc','calc','paper','web','find','pc'])+'</div><div class="logout"><b>➜</b> 注销(L)　 <b><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0V8 M5 3A6 6 0 1 0 11 3" fill="none" stroke="white" stroke-width="2"/></svg></b> 关闭计算机(U)</div></section>')
+main.insertAdjacentHTML('beforeend','<section class="start"><header>'+face('pear')+'陆遥</header><div class="apps">'+items(['网窗浏览器','电子邮件','OO2009','记事本','计算器','画图','轻听音乐','写字板'],['web','mail','oo','note','calc','pic','play','paper'])+'<strong>所有程序(P)　▶</strong></div><div class="links">'+items(['我的文档','我最近的文档　▸','图片收藏','我的音乐','我的电脑','控制面板','打印机和传真','帮助和支持','搜索','运行…'],['folder','paper','pic','play','pc','calc','paper','web','find','pc'])+'</div><div class="logout"><b>➜</b> 注销(L)　 <b><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0V8 M5 3A6 6 0 1 0 11 3" fill="none" stroke="white" stroke-width="2"/></svg></b> 关闭计算机(U)</div></section>')
 }
 const showCard='<div class="showcard"></div>'
 const draft=ime?'我戴<span class="anchor"><div class="ime"><div>er&#39;ji<i></i><em>摆渡搜索</em></div><b>1.耳机</b> 2.二级 3.耳际 4.二极 5.耳疾 ◂ ▸</div></span>':'我戴耳机'
@@ -59,9 +57,9 @@ let me=i==2||i==4
 return (i==1?'<div class="date">2009-04-17</div>':'')+'<div class="msg"><span class="'+(me?'mine':'')+'">'+(me?'阿遥':'小满')+'　'+['22:31:08','20:15:39','20:15:43','20:15:46','20:15:53','20:16:00','20:16:06'][i]+'</span><div>'+s+'</div></div>'
 }).join('')
 const tool=(names,n=17,sep=' ' )=>names.split(' ').map(k=>icon(k,n)).join(sep)
-const friends=['小满','晓芸','阿良','小白'].map((s,i)=>'<div class="friend f'+i+'">'+(i==0?face(3):i==1?'<div class=flower>✿</div>':icon(i==2?'person':'pic',40))+'<div>'+s+'<br><span>'+['下雨了。。。','明天休息 ^_^','在外地',''][i]+'</span></div></div>').join('')
-main.insertAdjacentHTML('beforeend','<section class="blue panel">'+buttons+'<b class="brand">OO2009</b><div class="profile">'+face(2)+'<div><b>●</b> ▾　阿遥　[我在线上]<br>　慢慢来。</div><i class="sun"></i></div><div class="mail">'+icon('mail')+'<em>'+icon('oo')+' 1　'+icon('pic')+'</em></div><div class="search">查找联系人、群、讨论组 <em>◀　▾</em></div><div class="tabs">'+tool('person oo mail star',20,'')+'</div><div class="buddies"><div class="rail">'+icon('person',23)+icon('star',18)+'</div><article>▼ 常用联系人 [2/4]'+friends+'<p>▶ 我的好友 [8/35]</p><p>▶ 同学 [3/16]</p><p>▶ 家人 [0/3]</p><p>▶ 陌生人 [0/1]</p><p>▶ 黑名单 [0/0]</p></article></div><div class="bottom">'+icon('oo',33)+'　⚙　'+icon('sound')+'　'+icon('find')+' 查找</div></section>'+
-'<section class="blue private">'+buttons+'<header>'+face(3)+'<div><strong>小满</strong>　'+icon('star',12)+'<br>下雨了。。。</div></header><div class="actions">'+tool('video mic folder pc mail person',24,' ▾　')+' ▾　»</div><div class="portraits">'+face(3)+showCard+'</div><div class="left"><div class="tip">ⓘ 交谈中请勿轻信汇款、中奖信息，勿轻易拨打陌生电话。</div><div class="log">'+chat+'</div><div class="tools"><b>A</b>　'+tool('smile pic note folder cut',16,'　')+' ▾　│ '+icon('mail')+' 消息记录 ▾</div><div class="draft">'+draft+'<i></i></div><div class="send"><span>关闭(C)</span><span>发送(S)　│ ▾</span></div></div></section>')
+const friends=['小满','晓芸','阿良','小白'].map((s,i)=>'<div class="friend f'+i+'">'+(i==0?face('rain'):i==1?'<div class=flower>✿</div>':icon(i==2?'person':'pic',40))+'<div>'+s+'<br><span>'+['下雨了。。。','明天休息 ^_^','在外地',''][i]+'</span></div></div>').join('')
+main.insertAdjacentHTML('beforeend','<section class="blue panel">'+buttons+'<b class="brand">OO2009</b><div class="profile">'+face('pear')+'<div><b>●</b> ▾　阿遥　[我在线上]<br>　慢慢来。</div><i class="sun"></i></div><div class="mail">'+icon('mail')+'<em>'+icon('oo')+' 1　'+icon('pic')+'</em></div><div class="search">查找联系人、群、讨论组 <em>◀　▾</em></div><div class="tabs">'+tool('person oo mail star',20,'')+'</div><div class="buddies"><div class="rail">'+icon('person',23)+icon('star',18)+'</div><article>▼ 常用联系人 [2/4]'+friends+'<p>▶ 我的好友 [8/35]</p><p>▶ 同学 [3/16]</p><p>▶ 家人 [0/3]</p><p>▶ 陌生人 [0/1]</p><p>▶ 黑名单 [0/0]</p></article></div><div class="bottom">'+icon('oo',33)+'　⚙　'+icon('sound')+'　'+icon('find')+' 查找</div></section>'+
+'<section class="blue private">'+buttons+'<header>'+face('rain')+'<div><strong>小满</strong>　'+icon('star',12)+'<br>下雨了。。。</div></header><div class="actions">'+tool('video mic folder pc mail person',24,' ▾　')+' ▾　»</div><div class="portraits">'+face('rain')+showCard+'</div><div class="left"><div class="tip">ⓘ 交谈中请勿轻信汇款、中奖信息，勿轻易拨打陌生电话。</div><div class="log">'+chat+'</div><div class="tools"><b>A</b>　'+tool('smile pic note folder cut',16,'　')+' ▾　│ '+icon('mail')+' 消息记录 ▾</div><div class="draft">'+draft+'<i></i></div><div class="send"><span>关闭(C)</span><span>发送(S)　│ ▾</span></div></div></section>')
 }
 if(scene=='web'){
 const link=s=>s.split(' ').map(t=>'<a>'+t+'</a>').join('　')

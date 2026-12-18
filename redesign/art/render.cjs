@@ -8,7 +8,7 @@ for(const [width,height] of [[1280,800],[1024,768]]){
 for(const id of ['boot','desktop','menu','oo','ime','music','notes','web']){
 await page.setViewport({width,height,deviceScaleFactor:1});
 await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href+'?'+width+id+'#'+id);
-await page.evaluate(async()=>{await document.fonts.ready; await Promise.all(['reference/bliss.jpg','reference/start.jpg','reference/qq09.jpg','faces.png'].map(src=>{let i=new Image;i.src=src;return i.decode()}))});
+await page.evaluate(async()=>{await document.fonts.ready; await Promise.all(['reference/bliss.jpg','reference/start.jpg','reference/qq09.jpg','avatar-pear.png','avatar-rain.png'].map(src=>{let i=new Image;i.src=src;return i.decode()}))});
 await page.screenshot({path:path.join(__dirname,id+'-'+width+'.png')});
 }
 }

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>查无此户 · 前两集无旁白试读</title>
+<base href="./art/">
+<link rel="stylesheet" href="ui.css">
+<style>
+body{background:#121e28;color:#132132;display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh;place-items:center;margin:0;overflow:auto}
+#case{min-width:0;width:min(1040px,100%);padding:0 12px}
+#top,#controls{color:#d9e3e9;display:flex;align-items:center;gap:10px;min-height:60px;font:14px/1.5 "Microsoft YaHei",sans-serif}
+#top strong{font:600 20px SimSun,serif;letter-spacing:.08em;color:white}
+#top #desc{font-size:12px;color:#aabcc7}
+#top select{font:inherit;border:0;color:#daedf9;background:#213648;padding:7px;border-radius:4px;margin-left:auto}
+#controls button{font:inherit;cursor:pointer;border:1px solid #516677;color:white;background:transparent;padding:7px 14px;border-radius:5px}
+#controls #next{background:#d2ecff;border-color:#d2ecff;color:#0e324c;min-width:100px;font-weight:600}
+#controls button:disabled{opacity:.4;cursor:default}
+#controls #read{font:13px Consolas,monospace;min-width:54px;text-align:center}
+#position{width:0;flex:1;min-width:24px;accent-color:#a5ccea}
+#controls #tip{font-size:12px;color:#adc4d3}
+main{width:100%;height:clamp(562px,calc(100dvh - 138px),729px);overflow:hidden;isolation:isolate;background-size:cover;box-shadow:0 0 0 1px #4d6479,0 10px 36px #0003}
+main .panel{height:min(644px,calc(100% - 58px));top:14px;right:16px}
+main .panel article{overflow:hidden}
+main .panel{display:flex;flex-direction:column}main .panel>*{flex:none}
+main .panel .buddies{flex:1;min-height:0;overflow:hidden}
+#bareLabel{display:flex;gap:5px;align-items:center;cursor:pointer;font:13px "Microsoft YaHei",sans-serif;color:#dceaf4;white-space:nowrap}
+#bare{margin:0;border:0;width:15px;height:15px;accent-color:#a7d8ff}
+#top select{max-width:44%}
+main .msg{overflow-wrap:anywhere}
+main .panel .bottom{padding:4px 10px}
+main .tray{flex-shrink:0}
+main .private{left:14%;top:6%;width:min(59%,588px);height:calc(89% - 28px);min-height:0;display:flex;flex-direction:column}
+.private header{display:flex;align-items:center;gap:10px;flex:none}
+.private .actions{flex:none}
+.private .portraits{position:absolute;top:81px;bottom:7px;height:auto;right:2px}
+.private .left{display:flex;flex-direction:column;min-height:0;flex:1;margin-bottom:6px}
+.private .left>*{flex:none}
+.private .log{flex:1;min-height:0;height:auto;overflow-y:auto;padding:4px 10px 6px;scrollbar-width:thin}
+.private .msg{padding:2px 0 3px}
+.private .msg span{display:block;font:12px/17px Tahoma,SimSun}
+.private .msg div{font:17px/23px SimSun,"Microsoft YaHei",sans-serif;color:#111;overflow-wrap:anywhere;padding-left:17px}
+.private .draft{font:17px/24px SimSun,sans-serif;height:55px;white-space:pre-wrap}
+.private .tip{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.private .date{font:12px/22px Tahoma,SimSun}
+.private .tools{overflow:hidden;white-space:nowrap}
+.private .tools b{font-weight:bold}
+main .cursor{display:none}
+#extra{display:none}
+main .blue.panel .profile{white-space:nowrap}
+main .tray{white-space:nowrap}
+main .slip{display:none}
+main.hasSlip .panel,main.hasSlip aside{display:none}
+main.hasSlip .portraits{display:none}
+main.hasSlip .private{width:38%;left:auto;right:1.1%;top:7%;height:82%}
+main.hasSlip .private .left{margin-right:6px}
+main.hasSlip .slip{display:flex;flex-direction:column;left:1.1%;top:5%;width:59%;max-height:85%;background:#1457cd;border:1px solid #1048b7;padding:0 3px 3px;border-radius:7px 7px 2px 2px;overflow:hidden;box-shadow:0 3px 12px #102b4966}
+.slip .cap{color:white;line-height:27px;height:27px;flex:none;white-space:nowrap;overflow:hidden;padding:0 6px;font-weight:bold;background:linear-gradient(#287df2,#0455db 52%,#166cea)}
+.slip .cap b{float:right;background:#ce4828;color:white;border:1px solid white;height:19px;width:21px;margin-top:4px;line-height:17px;text-align:center;border-radius:2px}
+.slip .doc{min-height:0;background:#fff;overflow:auto}
+.slip img{display:block;width:100%;height:auto;max-height:calc(70dvh - 44px);object-fit:contain;background:#f2f2ee;cursor:zoom-in}
+.slip .menu{background:#efede1;padding:5px 8px;border-bottom:1px solid #b8b4a5;line-height:18px}
+.slip .url{background:white;padding:2px 6px;border:1px solid #7e9fbb;color:#111;display:inline-block}
+.slip .form{margin:24px auto 12px;width:90%;text-align:center;font:16px/1.7 SimSun,sans-serif;padding-bottom:78px}
+.slip h3{font:bold 19px/30px SimSun;color:#22498c;text-align:center;border-bottom:3px double #7695c6;margin:0 0 18px;padding-bottom:7px}
+.slip .field{border:1px inset #bbb;background:white;padding:1px 7px}
+.slip .btn{background:#eee9d9;border:2px outset #bbb;padding:1px 7px}
+.slip table{border-collapse:collapse;width:100%;letter-spacing:.02em;font:inherit;margin-top:16px}
+.slip td,.slip th{border:1px solid #92aeca;padding:5px;text-align:center;color:#121212}
+.slip th{background:#dae7f7;color:#123e75;font-weight:normal}
+.slip .error{color:#b40000;font-weight:bold;margin:30px 0}
+.slip .total{text-align:right;padding:4px 0}
+.slip .sendfile{padding:22px;font:15px/2 SimSun,sans-serif;background:#f1f8ff}
+.slip .caption{background:#eeecdf;color:#21344d;padding:6px 10px;letter-spacing:1px}
+#big{background:#0e1620ef;position:fixed;inset:0;z-index:20;cursor:zoom-out;display:flex;justify-content:center;align-items:center}
+#big[hidden]{display:none}
+#big img{max-width:100vw;max-height:94dvh}
+@media(max-width:976px){
+main .panel,main aside{display:none}main .private{width:min(94%,620px);left:50%;transform:translateX(-50%);height:calc(94% - 30px);top:3%}
+main.hasSlip .private{transform:none}footer span{max-width:127px;overflow:hidden;white-space:nowrap}
+main.hasSlip .slip{width:53%}main.hasSlip .private{width:44%}.slip .form{font-size:14px}
+}
+@media(min-width:741px) and (max-height:745px){
+main .private .msg{padding:1px 0}
+main .private{top:4%;height:calc(92% - 26px)}
+}
+#receive,.slip .drill{cursor:pointer;color:#003099}
+#receive:hover,.slip .drill:hover{color:#b00000}
+@media(max-width:740px){
+#case{padding:0}#top,#controls{padding:0 10px;gap:7px;min-height:49px}#top strong{font-size:16px}
+#desc,#tip,.quick,main .portraits,.private .left:after{display:none}
+#controls #next{min-width:88px}#controls button{padding:6px 9px}
+main{height:calc(100dvh - 101px);min-height:530px}
+main .private,main.hasSlip .private{transform:none;left:1%;width:98%;top:7px;height:calc(100% - 44px)}
+main .private .left{margin-right:6px}
+main .private .draft{height:50px}
+main .private .msg{padding:2px 0}
+main.hasSlip .slip{top:3px;left:1%;width:98%;height:42%;max-height:none}
+main.hasSlip .private{top:calc(42% + 9px);height:calc(58% - 44px)}
+main.hasSlip .private .tip,main.hasSlip .private .actions,main.hasSlip .private .tools,main.hasSlip .send,main.hasSlip .caption{display:none}
+main.hasSlip .private .draft{height:33px;background:#f5fbff;border-top:1px solid #a9c5d8}
+main.hasSlip .private header{padding:5px 10px 5px;height:36px}
+main.hasSlip .private header br,main.hasSlip .sign{display:none}
+main.hasSlip .private .msg span{line-height:15px}
+main.hasSlip .private .msg div{font-size:16px;line-height:20px}
+main.hasSlip .private header .face{width:23px;height:23px}
+.slip .doc{flex:1}
+.slip .menu{font-size:11px;white-space:nowrap;padding:1px 3px;overflow:hidden}
+.slip .form{margin:5px auto 0;width:96%;font-size:14px;padding-bottom:5px}
+.slip h3{font-size:16px;margin:0 0 5px;line-height:22px;padding:0}
+.slip table{margin-top:5px}
+.slip td,.slip th{padding:1px}
+.slip .total{padding:0}
+.slip img{height:100%;max-height:none}
+#top{gap:5px}#top select{font-size:13px;padding:6px 2px}#bareLabel{font-size:12px}
+main .private .log{padding-inline:7px}
+main.hasSlip .private .msg div{padding-left:10px}
+main.hasSlip footer span{overflow:hidden;text-overflow:ellipsis}
+main.hasSlip footer span.track{display:none}
+@media(max-height:670px){
+main.hasSlip .slip{height:38%}main.hasSlip .private{top:calc(38% + 8px);height:calc(62% - 44px)}
+.slip .form{margin-top:1px;font-size:13px}
+.slip h3{font-size:14px;line-height:19px;margin-bottom:2px}
+.slip .total{display:none}
+main.hasSlip .private .msg{padding:0}
+}
+.slip .sendfile{padding:8px;line-height:1.75}
+footer b{padding:0 10px;font-size:14px}
+footer span{width:auto;flex:1;max-width:120px;overflow:hidden}
+footer .tray{font-size:11px;padding:0 5px}
+footer .tray svg:first-of-type{display:none}
+}
+@media(max-width:355px){
+#top,#controls{padding-inline:5px;gap:4px}
+#top strong{letter-spacing:0;font-size:14px}#controls #next{min-width:76px}#controls button{padding:5px}
+main .private .tools>*:nth-last-child(-n+2){display:none}
+footer .tray{padding:0 3px}footer .tray svg{display:none}
+}
+</style>
+<div id="case">
+<div id="top"><strong>查无此户</strong><span id="desc">前两集 · 无旁白试读　/　内部排演</span>
+<select id="episode" aria-label="选择试读段落"><option value="1">01　备用钥匙</option><option value="2">02　翻过来</option></select><label id="bareLabel"><input id="bare" type="checkbox">只看私聊</label></div>
+<main></main>
+<div id="controls"><button id="prev">上一屏</button><input type="range" id="position" min="1" value="1" aria-label="试读进度"><span id="read"></span><span id="tip">← → 翻屏　·　点照片放大</span><button id="next">下一屏</button></div>
+</div>
+<div id="big" role="button" aria-label="收起照片" hidden><img src="IMG_0417.png" alt="王姐传来的楼道照片"></div>
+<script>
+const refurl=new URL(location.href);refurl.hash='oo'
+history.replaceState(null,'',refurl)
+</script>
+<script src="ui.js"></script>
+<script>
+/* 一次独立试读，不替换正稿。每一步只包含能在这台电脑上看到的消息、草稿或窗口。 */
+const pages=[
+['22:31:08','满你给我的那把钥匙不对吧','满303没开　倒把302打开了','遥我说我家门怎么响了','满出来拿　还你'],
+['20:15:39','满我家那把备用钥匙还在你那吧','遥在啊','满我妈说下了夜班去你家摊上拿'],
+['20:16:00','遥下雨　我妈早收摊了','满啊','满那我现在给她送厂里去吧'],
+['20:16:26','遥她回来你给她开门呗','满上回我妈敲了半天','满把隔壁的你都敲醒了　我没醒'],
+['20:16:52','满你这回可别又拿你家的给我了啊','遥红胶布的　对吧','满嗯','遥我给你写个满字得了','满写大点  - -'],
+['20:17:20','满我来拿啊','遥你来了使劲敲',{draft:'我戴耳机'}],
+['20:17:31','满两短一长　知道啦','满又听歌呢吧',{draft:'我戴耳机'}],
+['20:17:45','遥嘿嘿','满对了　群里水费那张出来没','遥刚发　你又不肯加回来'],
+['20:18:05','满我妈在里面啊　我说啥她都管','满她刚打来说在厂里排队补水费呢','满你帮我看看我家真还欠七块么'],
+['20:18:38','遥等下',{slip:'nf'}],
+['20:18:57','遥你家咋查不着','满你别又把我家当你家了啊','遥我打的303',{slip:'nf'}],
+['20:19:19','满你查查你家能查到不',{slip:'bill'}],
+['20:19:33','遥我家十六？','遥我妈明明说是九块','满十六减九……',{slip:'bill'}],
+['20:19:48','满快点　排到我妈了',{slip:'split'}],
+['20:19:57','遥快叫你妈别交了','遥你家那七块算我家来了','满我给她打个电话'],
+['20:20:44','满还好没给钱','满他们那儿也找不着303','遥明天拿票去问问','满我过来了啊'],
+['20:21:26','遥你人呢','满你过来一下','遥？','满我家门打不开了'],
+['20:21:55','遥你往里带一下再拧','满试过了','满你拿红的那把　从外头试试','遥等我'],
+['20:23:04','满你拿的是红的吧','满遥？','满怎么一点动静都没',{draft:'你家门呢'}],
+['20:23:21','遥我刚敲了两下','满敲哪儿了','遥你门边那根水管','满你敲水管干嘛　敲门啊'],
+['20:23:57','遥你家门口那双拖鞋还在不','满在啊','满我刚才还怕开门碰着呢','遥我问问对门王姐'],
+['20:24:29','满你问她干嘛','遥站她家门口能看见咱俩家','遥我让她拍张照','满你到底看见啥了啊'],
+['20:25:18','遥你先别拧了　我叫王姐找楼管了','满我给我妈留了段话','满你也帮我往厂里打一个吧'],
+['20:26:46','遥打了　说这就喊她回来','满你看见那双拖鞋没','满水管右边　靠着我家门那双',{slip:'transfer'}],
+['20:27:11',{slip:'wall'}],
+['20:27:27','满你是不是推了一下','满能开条缝了',{slip:'wall'}],
+['20:27:42','遥你先离门远点','满哎　遥',{draft:'你家门',slip:'wall'}],
+['20:27:55','满你家水壶往里挪挪','满要掉了',{draft:'你家门',slip:'wall'}],
+// 从小满的电脑读到同一段会话，不带走遥的草稿和照片。
+['20:28:04',{ep:2,draft:'我怎么能看见你家'}],
+['20:28:14','满挪了没','满遥？'],
+['20:28:41','遥刚拿下来　差点碰掉了','遥你怎么知道的','满我能看见啊'],
+['20:29:00','遥从哪儿看','满就刚才我家门开那点缝','遥你家门口不是楼道么','满我也想问你啊'],
+['20:29:17','遥那你现在看见啥','满你家灶台　蓝边儿那个壶','遥那壶家家都有　你看见的是我家？'],
+['20:29:39','满你把厨房灯关了试试','遥你先去门缝那儿等着','遥看完了回来告诉我'],
+['20:30:10','满先黑了','满亮了一下　又黑了'],
+['20:30:23','遥……','满你拉了几下','遥我拉了三下　关开关'],
+['20:30:43','满你先把灯给我开回来啊','遥好　我再去动一样东西','满你别说是啥啊'],
+['20:31:17','满你把壶盖翻过来了','满里头黑了一块'],
+['20:31:31','遥上回给我妈熬药糊的','遥我刚反过来扣的','满那你能看见我不'],
+['20:31:52','遥不能　我这边灶台后面就是墙','满我手都伸不过去','遥别伸手','遥楼管到了　王姐陪他下楼看窗户了'],
+['20:32:17','遥你去卧室窗户那儿挥下毛巾','满你先别下线啊','遥在'],
+['20:32:43','满你说的是我床边那扇窗吧','遥对啊　你把帘子拉开','满拉了'],
+['20:32:59','满帘子后面是瓷砖','遥先回来　你妈到楼下了','满她给我打电话了'],
+['20:33:17',{draft:'我妈跟值班室说找不着我家门了'}],
+['20:33:30','满遥　我家那把钥匙还在你手上吧','遥在啊　上头还写了个满呢'],
+['20:33:41','满我妈说刚才在厂里看见303了','遥水费那张？'],
+['20:33:50','满不是','满交钥匙那张','满她问我什么时候交的',{draft:'没交啊'}]
+]
+const findEl=s=>document.querySelector(s)
+const dialog=findEl('.private'),logBox=dialog.querySelector('.log'),draftBox=dialog.querySelector('.draft')
+const caption=dialog.querySelector('header'),clockEl=findEl('.tray'),oldClock=clockEl.innerHTML
+const side=document.createElement('section');side.className='slip';main.appendChild(side)
+const first=pages.findIndex(row=>row.some(t=>t.ep===2))
+const player=findEl('#position'),switcher=findEl('#episode'),photo=findEl('#big')
+const state=[]
+const conversation=[]
+const two=n=>String(n).padStart(2,'0')
+pages.forEach(([start,...entries],index)=>{
+ const opts=entries.find(e=>typeof e==='object')||{}
+ const episode=index<first?1:2
+ if(index===0||index===1)conversation.push({date:index===0?'2009-04-16':'2009-04-17'})
+ let [hour,minute,second]=start.split(':').map(Number)
+ for(const line of entries){
+  if(typeof line!=='string')continue
+  const who=line[0],body=line.slice(1)
+  conversation.push({who,body,stamp:[two(hour),two(minute+Math.floor(second/60)),two(second%60)].join(':')})
+  second+=body.length>11?6:4
+ }
+ state.push({episode,hideable:entries.length===1&&!!opts.slip,slip:opts.slip,draft:opts.draft||'',records:[...conversation],clock:hour===22?'20:15':(entries.every(e=>typeof e==='object')?start:conversation.at(-1).stamp).slice(0,5)})
+})
+function insertWindow(kind){
+ main.classList.toggle('hasSlip',!!kind)
+ if(!kind){side.replaceChildren();return}
+ let title='',inside=''
+ if(kind==='wall'){
+  title='IMG_0417.JPG　-　图片查看器'
+  inside='<img id="snapshot" src="IMG_0417.png" alt="王姐从对门拍的楼道"><div class="caption">　◀　　▶　　　－　　＋　　　　　适合窗口</div>'
+ }else if(kind==='transfer'){
+  title='OO2009　-　接收文件'
+  inside='<div class="sendfile">小王办保险（301） 向您发送文件<br><b>IMG_0417.JPG</b><br>保存到　桌面<br><span style="color:#173b96">　<u id="receive">[接收]</u>　　　[另存为]　　　[拒绝]</span></div>'
+ }else{
+  title='二号楼水费查询　-　网窗'
+  const nf=kind==='nf'
+  const content=nf?'<div class="error">303　查无此户</div>':kind==='bill'?'<table><tr><th>门牌</th><th>四月应缴</th><th></th></tr><tr><td>302</td><td>16.00 元</td><td><u class="drill">查看明细</u></td></tr></table>':'<table><tr><th>原分户</th><th>四月水费</th><th>计入</th></tr><tr><td>302</td><td>9.00 元</td><td>302</td></tr><tr><td>303</td><td>7.00 元</td><td>302</td></tr></table><div class="total">合计　16.00 元</div>'
+  inside='<div class="menu">后退　前进　刷新　│　地址 <span class="url">http://slmf.example/sf/</span></div><div class="form"><h3>松岚棉纺厂　家属院水费查询</h3>二号楼　门牌 <span class="field">'+(nf?'303':'302')+'</span>　<span class="btn">查 询</span>'+content+'</div>'
+ }
+ side.innerHTML='<div class="cap"><b>×</b>'+title+'</div><div class="doc">'+inside+'</div>'
+ if(kind==='transfer')findEl('#receive').onclick=()=>step(1)
+ if(kind==='bill')findEl('.drill').onclick=()=>render(state.findIndex(s=>s.slip==='split'))
+ if(kind==='wall')findEl('#snapshot').onclick=()=>{photo.hidden=false}
+}
+const bare=findEl('#bare')
+let at=0
+function step(direction){
+ let i=at+direction
+ if(bare.checked)while(state[i]?.hideable)i+=direction
+ if(i>=state.length)i=0
+ render(Math.max(0,i))
+}
+bare.onchange=()=>render(at)
+function render(i){
+ at=Math.max(0,Math.min(i,state.length-1))
+ const s=state[at],left=s.episode===1,partner=left?'小满':'阿遥',me=left?'阿遥':'小满'
+ const pic=left?'rain':'pear',link=left?'下雨了。。。':'慢慢来。'
+ caption.innerHTML=face(pic)+'<div><strong>'+partner+'</strong>　'+icon('star',12)+'<br><span class="sign">'+link+'</span></div>'
+ findEl('.portraits .face').className='face '+pic
+ const meEl=findEl('.profile div')
+ meEl.innerHTML='<b>●</b> ▾　'+me+'　[我在线上]<br>　'+(left?'慢慢来。':'下雨了。。。')
+ findEl('.profile .face').className='face '+(left?'pear':'rain')
+ findEl('.friend.f0').innerHTML=face(pic)+'<div>'+partner+'<br><span>'+link+'</span></div>'
+ insertWindow(bare.checked?null:s.slip)
+ logBox.innerHTML=s.records.map(row=>row.date?'<div class="date">'+row.date+'</div>':'<div class="msg"><span class="'+((row.who==='遥')===left?'mine':'')+'">'+(row.who==='遥'?'阿遥':'小满')+'　'+row.stamp+'</span><div>'+row.body+'</div></div>').join('')
+ logBox.scrollTop=logBox.scrollHeight
+ draftBox.textContent=s.draft;draftBox.appendChild(document.createElement('i'))
+ const music=left&&at<18?task('play',s.clock<'20:19'?'轻听 - 靠窗的位置':'轻听 - 晚班车',false):''
+ const app=!bare.checked&&s.slip?task(s.slip==='wall'?'pic':s.slip==='transfer'?'oo':'web',s.slip==='wall'?'IMG_0417.JPG':s.slip==='transfer'?'接收文件':'二号楼水费查询',true):''
+ const bar=findEl('main footer')
+ bar.innerHTML='<b>开始</b>'+music+task('oo',partner,!app)+app+'<div class="tray">'+oldClock.replace(/20:\d\d/,s.clock)+'</div>'
+ if(music)bar.querySelector('span').classList.add('track')
+ const start=left?0:first,length=left?first:state.length-first
+ switcher.value=String(s.episode);player.max=length;player.value=at-start+1
+ findEl('#read').textContent=two(at-start+1)+' / '+length
+ findEl('#prev').disabled=!at
+ findEl('#next').textContent=at===first-1?'接第二集':at===pages.length-1?'回到开头':'下一屏'
+ photo.hidden=true
+}
+photo.onclick=()=>{photo.hidden=true}
+findEl('#next').onclick=()=>step(1)
+findEl('#prev').onclick=()=>step(-1)
+player.oninput=()=>render((switcher.value==='1'?0:first)+Number(player.value)-1)
+switcher.onchange=()=>{render(switcher.value==='1'?0:first);switcher.blur()}
+addEventListener('keydown',e=>{
+ if(!photo.hidden){if(e.key==='Escape'||e.key===' '||e.key==='Enter')photo.hidden=true;return}
+ if(e.target===switcher||e.target===bare&&e.key===' ')return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key===' '){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+})
+addEventListener('resize',()=>{logBox.scrollTop=logBox.scrollHeight})
+render(refurl.searchParams.get('ep')==='2'?first:0)
+</script>
+</html>

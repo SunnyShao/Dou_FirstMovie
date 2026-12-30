@@ -1,0 +1,178 @@
+body{background:#121e28;color:#132132;display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh;place-items:center;margin:0;overflow:auto}
+#case{min-width:0;width:min(1040px,100%);padding:0 12px}
+#top,#controls{color:#d9e3e9;display:flex;align-items:center;gap:10px;min-height:60px;font:14px/1.5 "Microsoft YaHei",sans-serif}
+#top strong{font:600 20px SimSun,serif;letter-spacing:.08em;color:white}
+#top #desc{font-size:12px;color:#aabcc7}
+#top select{font:inherit;border:0;color:#daedf9;background:#213648;padding:7px;border-radius:4px;margin-left:auto}
+#controls button{font:inherit;cursor:pointer;border:1px solid #516677;color:white;background:transparent;padding:7px 14px;border-radius:5px}
+#controls #next{background:#d2ecff;border-color:#d2ecff;color:#0e324c;min-width:100px;font-weight:600}
+#controls button:disabled{opacity:.4;cursor:default}
+#controls #read{font:13px Consolas,monospace;min-width:54px;text-align:center}
+#position{width:0;flex:1;min-width:24px;accent-color:#a5ccea}
+#controls #tip{font-size:12px;color:#adc4d3}
+main{width:100%;height:clamp(562px,calc(100dvh - 138px),729px);overflow:hidden;isolation:isolate;background-size:cover;box-shadow:0 0 0 1px #4d6479,0 10px 36px #0003}
+main .panel{height:min(644px,calc(100% - 58px));top:14px;right:16px}
+main .panel article{overflow:hidden}
+main .panel{display:flex;flex-direction:column}main .panel>*{flex:none}
+main .panel .buddies{flex:1;min-height:0;overflow:hidden}
+#bareLabel{display:flex;gap:5px;align-items:center;cursor:pointer;font:13px "Microsoft YaHei",sans-serif;color:#dceaf4;white-space:nowrap}
+#bare{margin:0;border:0;width:15px;height:15px;accent-color:#a7d8ff}
+#top select{max-width:44%}
+main .msg{overflow-wrap:anywhere}
+main .panel .bottom{padding:4px 10px}
+main .tray{flex-shrink:0}
+main .private{left:14%;top:6%;width:min(59%,588px);height:calc(89% - 28px);min-height:0;display:flex;flex-direction:column}
+.private header{display:flex;align-items:center;gap:10px;flex:none}
+.private .actions{flex:none}
+.private .portraits{position:absolute;top:81px;bottom:7px;height:auto;right:2px}
+.private .left{display:flex;flex-direction:column;min-height:0;flex:1;margin-bottom:6px}
+.private .left>*{flex:none}
+.private .log{flex:1;min-height:0;height:auto;overflow-y:auto;padding:4px 10px 6px;scrollbar-width:thin}
+.private .msg{padding:2px 0 3px}
+.private .msg span{display:block;font:12px/17px Tahoma,SimSun}
+.private .msg div{font:17px/23px SimSun,"Microsoft YaHei",sans-serif;color:#111;overflow-wrap:anywhere;padding-left:17px}
+.private .draft{font:17px/24px SimSun,sans-serif;height:55px;white-space:pre-wrap}
+.private .tip{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.private .date{font:12px/22px Tahoma,SimSun}
+.private .tools{overflow:hidden;white-space:nowrap}
+.private .tools b{font-weight:bold}
+main .cursor{display:none}
+#extra{display:none}
+main .blue.panel .profile{white-space:nowrap}
+main .tray{white-space:nowrap}
+main .slip{display:none}
+main.hasSlip .panel,main.hasSlip aside{display:none}
+main.hasSlip .portraits{display:none}
+main.hasSlip .private{width:38%;left:auto;right:1.1%;top:7%;height:82%}
+main.hasSlip .private .left{margin-right:6px}
+main.hasSlip .slip{display:flex;flex-direction:column;left:1.1%;top:5%;width:59%;max-height:85%;background:#1457cd;border:1px solid #1048b7;padding:0 3px 3px;border-radius:7px 7px 2px 2px;overflow:hidden;box-shadow:0 3px 12px #102b4966}
+.slip .cap{color:white;line-height:27px;height:27px;flex:none;white-space:nowrap;overflow:hidden;padding:0 6px;font-weight:bold;background:linear-gradient(#287df2,#0455db 52%,#166cea)}
+.slip .cap b{float:right;background:#ce4828;color:white;border:1px solid white;height:19px;width:21px;margin-top:4px;line-height:17px;text-align:center;border-radius:2px}
+.slip .doc{min-height:0;background:#fff;overflow:auto}
+.slip img{display:block;width:100%;height:auto;max-height:calc(70dvh - 44px);object-fit:contain;background:#f2f2ee;cursor:zoom-in}
+.slip .caption{background:#eeecdf;color:#21344d;padding:6px 10px;letter-spacing:1px}
+#big{background:#0e1620ef;position:fixed;inset:0;z-index:20;cursor:zoom-out;display:flex;justify-content:center;align-items:center}
+#big[hidden]{display:none}
+#big img{max-width:100vw;max-height:94dvh}
+@media(max-width:976px){
+main .panel,main aside{display:none}main .private{width:min(94%,620px);left:50%;transform:translateX(-50%);height:calc(94% - 30px);top:3%}
+main.hasSlip .private{transform:none}footer span{max-width:127px;overflow:hidden;white-space:nowrap}
+main.hasSlip .slip{width:53%}main.hasSlip .private{width:44%}.slip .form{font-size:14px}
+}
+@media(min-width:741px) and (max-height:745px){
+main .private .msg{padding:1px 0}
+main .private{top:4%;height:calc(92% - 26px)}
+}
+@media(max-width:740px){
+#case{padding:0}#top,#controls{padding:0 10px;gap:7px;min-height:49px}#top strong{font-size:16px}
+#desc,#tip,.quick,main .portraits,.private .left:after{display:none}
+#controls #next{min-width:88px}#controls button{padding:6px 9px}
+main{height:calc(100dvh - 101px);min-height:530px}
+main .private,main.hasSlip .private{transform:none;left:1%;width:98%;top:7px;height:calc(100% - 44px)}
+main .private .left{margin-right:6px}
+main .private .draft{height:50px}
+main .private .msg{padding:2px 0}
+main.hasSlip .slip{top:3px;left:1%;width:98%;height:42%;max-height:none}
+main.hasSlip .private{top:calc(42% + 9px);height:calc(58% - 44px)}
+main.hasSlip .private .tip,main.hasSlip .private .actions,main.hasSlip .private .tools,main.hasSlip .send,main.hasSlip .caption{display:none}
+main.hasSlip .private .draft{height:33px;background:#f5fbff;border-top:1px solid #a9c5d8}
+main.hasSlip .private header{padding:5px 10px 5px;height:36px}
+main.hasSlip .private header br,main.hasSlip .sign{display:none}
+main.hasSlip .private .msg span{line-height:15px}
+main.hasSlip .private .msg div{font-size:16px;line-height:20px}
+main.hasSlip .private header .face{width:23px;height:23px}
+.slip .doc{flex:1}
+.slip img{height:100%;max-height:none}
+#top{gap:5px}#top select{font-size:13px;padding:6px 2px}#bareLabel{font-size:12px}
+main .private .log{padding-inline:7px}
+main.hasSlip .private .msg div{padding-left:10px}
+main.hasSlip footer span{overflow:hidden;text-overflow:ellipsis}
+main.hasSlip footer span.track{display:none}
+@media(max-height:670px){
+main.hasSlip .slip{height:38%}main.hasSlip .private{top:calc(38% + 8px);height:calc(62% - 44px)}
+main.hasSlip .private .msg{padding:0}
+}
+footer b{padding:0 10px;font-size:14px}
+footer span{width:auto;flex:1;max-width:120px;overflow:hidden}
+footer .tray{font-size:11px;padding:0 5px}
+footer .tray svg:first-of-type{display:none}
+}
+@media(max-width:355px){
+#top,#controls{padding-inline:5px;gap:4px}
+#top strong{letter-spacing:0;font-size:14px}#controls #next{min-width:76px}#controls button{padding:5px}
+main .private .tools>*:nth-last-child(-n+2){display:none}
+footer .tray{padding:0 3px}footer .tray svg{display:none}
+}
+/* 剧情审读外壳与剧中 2009 年窗口分开。 */
+#top strong{white-space:nowrap}#top #desc{font-size:13px;letter-spacing:.04em}
+#top select,#speed{cursor:pointer;max-width:32%;outline-offset:3px}
+#controls #tip{white-space:nowrap;font:13px Consolas,monospace}
+#controls #play{color:#edfbf3;border-color:#61897f}
+#controls select{font:13px Tahoma,sans-serif;background:#233440;color:white;border:0;height:34px;border-radius:4px}
+#top .me{font-weight:500;color:#fff;white-space:nowrap;padding:0 3px}
+#read{white-space:nowrap}
+#case{width:min(1100px,100%)}.private .log .date{background:#edf5fd;color:#4d7590}
+.private .msg div{font-size:18px;line-height:24px}
+main .private{left:15.6%}
+main .face.plain{background:linear-gradient(135deg,#c7edf5,#eeeedc);display:grid;place-items:center;color:#28637c;font:600 17px SimSun}
+main .profile .face.plain{font-size:21px}.portraits .face.plain{font-size:46px;color:#678ca0}
+main .face.p王{background:linear-gradient(135deg,#fff8c1,#cdaf74)}
+main .face.p罗{background:linear-gradient(135deg,#eaf2d4,#72bdae)}
+main .face.p顾{background:linear-gradient(135deg,#b4ccdc,#8992ad)}
+main .face.p周{background:#e9e9f2;color:#111}.tray{white-space:nowrap}
+main .slip{position:absolute}
+.slip .doc{color:#101010;line-height:1.55;font:18px/1.7 SimSun,serif}
+.slip .toolrow{font:13px/25px SimSun;white-space:nowrap;background:#f0eddf;color:#182539;border-bottom:1px solid #c7c6bc;padding:0 8px}
+.slip .paper{padding:20px 23px 34px;min-height:270px;overflow-wrap:anywhere}
+.slip .r{margin:7px 0;white-space:pre-wrap}
+.slip .r.rowtitle{color:#1f5695;text-align:center;border-bottom:2px solid #8faed5;font-weight:bold}
+.slip .scanned{background:linear-gradient(87deg,#dcd8c8,#faf7eb 2.5%,#f6f4ed);padding:26px 28px;color:#423931}
+.slip .scanned .r{border-bottom:1px solid #b3afa3;padding:4px 0}
+.slip .notes{font:18px/1.6 SimSun,monospace;padding:8px 14px}
+.slip .notes .r:last-child:after{content:'│'}
+.slip .archive .r{border-bottom:1px dotted #91b7cf}
+.slip .record .r{color:#175984}
+.slip .sheetpage .r:not(.rowtitle){border:1px solid #a8bbd6;background:#f8fbff;padding:4px 6px}
+.slip .r.searchbar{display:flex;align-items:center;color:#2b7284;gap:10px;margin-bottom:14px}
+.slip .searchbar b{font:bold 24px SimSun}.slip .searchbar span{color:#111;border:1px inset #99aabc;flex:1;padding:0 4px}
+.slip .searchres .r:not(.searchbar){color:#00c;text-decoration:underline}
+.slip .searchres.snapshot{background:#fffbea}
+.slip .r.hit{color:#9b0e15}
+.slip .local{background:#eef5fa}.slip .local .r:first-child{color:#123782}
+.slip .trackinfo{background:#1d2c37;color:#bcf0d9;font-family:Consolas,SimSun}
+#big{padding:10px}#big .paper{background:white;max-width:780px;max-height:92dvh;overflow:auto;padding:24px;font:clamp(17px,3.8vw,25px)/2 SimSun;white-space:pre-wrap;overflow-wrap:anywhere}
+#big .paper b{display:block;color:#144a85;border-bottom:2px solid #9cb4d4}
+.slip .doc{cursor:zoom-in}
+main.hasSlip .private{width:42%}main.hasSlip .slip{width:55%}
+#top #desc:empty{display:none}
+@media(max-width:1024px){main:not(.hasSlip) .private{left:11%}}
+@media(max-width:976px){main:not(.hasSlip) .private{left:50%}main.hasSlip .slip{width:52%}main.hasSlip .private{width:45%}#controls #tip{display:none}#top #desc{display:none}.slip .paper{padding:15px}.slip .doc{font-size:16px}}
+@media(max-width:740px){
+main:not(.hasSlip) .private,main.hasSlip .private,main.hasSlip .slip{width:98%;left:1%}
+#top select{max-width:38%;padding:4px 1px;font-size:12px}
+#top .me{font-size:12px;padding:0}#top strong{letter-spacing:0;font-size:15px}
+#top,#controls{padding:0 6px;gap:5px}#controls #read{min-width:44px;font-size:11px}
+#controls #next{min-width:58px}#controls button{font-size:13px;white-space:nowrap;padding:5px 7px}
+#controls select{font-size:11px;height:31px;width:47px}
+.slip .toolrow{display:none}.slip .doc{font-size:16px;line-height:1.48}
+.slip .paper,.slip .scanned{padding:8px 12px;min-height:100%}
+.slip .r{margin:3px 0}.slip .r.searchbar{gap:3px;margin-bottom:5px}.slip .searchbar b{font-size:18px}
+.slip .searchbar svg{width:22px}.slip .scanned .r,.slip .sheetpage .r:not(.rowtitle){padding:1px 2px}
+main.hasSlip .private .draft{height:auto;min-height:29px;line-height:21px;padding:3px 6px;font-size:16px}
+main.hasSlip .private .log{padding-block:2px}
+main .private .msg div{font-size:17px;line-height:23px}
+}
+@media(max-width:375px){#top strong{display:none}#top select{max-width:48%}.slip .doc{font-size:15px}
+#controls select{display:none}#controls #read{min-width:40px}#top .me{max-width:102px;overflow:hidden}}
+@media(max-height:690px) and (max-width:740px){.slip .doc{font-size:14px}.slip .paper{padding:4px 6px}
+main.hasSlip .private .msg div{line-height:19px}main.hasSlip .private .msg span{font-size:11px;line-height:13px}
+}
+.slip .billpair{display:flex;position:relative;height:92px;margin-top:17px;text-align:center;font:17px/88px SimSun}
+.slip .billstub{border:1px solid #98a79e;color:#3a5e64;width:50%;background:#fffdf5}
+.slip .half .billstub{border-right:1px dashed #ae9275}
+.slip .seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border:4px double #b5312f;color:#ba3a32;opacity:.87;width:67px;height:67px;line-height:1;font-size:39px;border-radius:50%}
+.slip .half .seal{clip-path:inset(0 50% 0 0)}
+.slip .joined .billstub:first-child{border-right:1px dashed #ae9275}
+.slip del{text-decoration:line-through 2px #453f36}
+@media(max-width:740px){.slip .billpair{height:61px;line-height:58px;font-size:14px;margin-top:8px}
+.slip .seal{width:47px;height:47px;font-size:28px}}
